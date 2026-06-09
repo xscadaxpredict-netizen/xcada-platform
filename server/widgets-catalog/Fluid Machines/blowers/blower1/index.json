@@ -1,0 +1,11 @@
+{
+  "name": "blower1",
+  "type": "blower1",
+  "group": "Fluid Machines",
+  "version": "1.0",
+
+  "preview": "blower3.svg",
+  "widget": "blower3.svg"
+
+  
+}

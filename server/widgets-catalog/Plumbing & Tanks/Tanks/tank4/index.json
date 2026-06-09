@@ -1,0 +1,9 @@
+{
+    "name":"Tank4",
+    "type":"Tank4",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"tank_3d_v5.svg",
+    "widget":"tank_3d_v5.svg"
+}

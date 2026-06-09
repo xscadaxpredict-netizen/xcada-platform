@@ -1,0 +1,9 @@
+{
+    "name":"Generator",
+    "type":"Generator",
+    "group": "Thermal Systems",
+    "version":"1.0",
+
+    "preview":"generator_1.svg",
+    "widget":"generator_1.svg"
+}

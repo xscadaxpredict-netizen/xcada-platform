@@ -1,0 +1,9 @@
+{
+    "name":"valve1",
+    "type":"valve1",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"valve_1path_down.svg",
+    "widget":"valve_1path_down.svg"
+}

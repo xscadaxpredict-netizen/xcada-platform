@@ -1,0 +1,18 @@
+{
+  "name": "Red Beacon",
+  "type": "beacon-red",
+  "group": "Electrical",
+  "version": "1.0",
+
+  "preview": "beacon_red.svg",
+  "widget": "beacon_red.svg",
+
+  "properties": {
+    "tag": "",
+    "mode": "limit",
+    "limit": 80,
+    "onColor": "#ff0000",
+    "offColor": "#5a0a0a",
+    "blink": true
+  }
+}

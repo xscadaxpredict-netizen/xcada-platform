@@ -1,0 +1,9 @@
+{
+    "name":"flowmeter",
+    "type":"flowmeter",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"flowmeter.svg",
+    "widget":"flowmeter.svg"
+}

@@ -30,7 +30,6 @@ function init(_settings, log, _runtime) {
     logger = log;
     runtime = _runtime;
 
-    // Init Project database
     return new Promise(function (resolve, reject) {
         prjstorage.init(settings, logger).then(result => {
             logger.info('project.prjstorage-init-successful!', true);
@@ -703,7 +702,7 @@ function setProject(prjcontent) {
                             }
                         }
                     } else {
-                        // charts, graphs, version
+                        // charts, graphs, version, name, id
                         scs.push({ table: prjstorage.TableType.GENERAL, name: key, value: prjcontent[key] });
                     }
                 });
@@ -728,6 +727,10 @@ function setProject(prjcontent) {
  */
 function getDevices() {
     return data.devices;
+}
+
+function getProjectData() {
+    return data;
 }
 
 /**
@@ -913,6 +916,7 @@ function setDeviceProperty(query) {
     });
 }
 
+
 /**
  * Return Project demo from file
  */
@@ -1059,6 +1063,49 @@ const ProjectDataCmdType = {
     DelMapsLocation: 'del-maps-location',
 }
 
+function setBlueprint(data) {
+    return new Promise(function (resolve, reject) {
+        var section = { table: prjstorage.TableType.BLUEPRINTS, name: data.id, value: data };
+        prjstorage.setSection(section).then(result => {
+            resolve(true);
+        }).catch(function (err) {
+            logger.error(`prjstorage.setBlueprint failed!`);
+            reject(err);
+        });
+    });
+}
+
+function getBlueprints() {
+    return new Promise(function (resolve, reject) {
+        prjstorage.getSection(prjstorage.TableType.BLUEPRINTS).then(drows => {
+            if (drows.length > 0) {
+                var blueprints = [];
+                for (var id = 0; id < drows.length; id++) {
+                    blueprints.push(JSON.parse(drows[id].value));
+                }
+                resolve(blueprints);
+            } else {
+                resolve([]);
+            }
+        }).catch(function (err) {
+            logger.error(`project.prjstorage.getBlueprints failed!`);
+            reject(err);
+        });
+    });
+}
+
+function deleteBlueprint(id) {
+    return new Promise(function (resolve, reject) {
+        var section = { table: prjstorage.TableType.BLUEPRINTS, name: id };
+        prjstorage.deleteSection(section).then(result => {
+            resolve(true);
+        }).catch(function (err) {
+            logger.error(`prjstorage.deleteBlueprint failed!`);
+            reject(err);
+        });
+    });
+}
+
 module.exports = {
     init: init,
     load: load,
@@ -1071,8 +1118,12 @@ module.exports = {
     getDeviceProperty: getDeviceProperty,
     setDeviceProperty: setDeviceProperty,
     setProjectData: setProjectData,
+    getProjectData: getProjectData,
     getProject: getProject,
     setProject: setProject,
     getProjectDemo: getProjectDemo,
+    setBlueprint: setBlueprint,
+    getBlueprints: getBlueprints,
+    deleteBlueprint: deleteBlueprint,
     ProjectDataCmdType, ProjectDataCmdType,
 };

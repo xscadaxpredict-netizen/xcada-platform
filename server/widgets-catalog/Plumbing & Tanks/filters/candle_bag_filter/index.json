@@ -1,0 +1,9 @@
+{
+    "name":"candle filter",
+    "type":"filter",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"candle filter.svg",
+    "widget":"candle filter.svg"
+}

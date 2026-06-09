@@ -40,3 +40,7 @@
     background-color: rgba(68,138,255, 0);
     /* background-color: rgba(0,0,0,0.9); */
 }
+
+.hidden {
+  display: none !important;
+}

@@ -89,3 +89,24 @@ server/_appdata
 #client/package-lock.json
 
 server/_widgets
+
+# Databases
+*.db
+*.db-journal
+
+# Angular Build Output
+dist/
+client/dist/
+
+# Angular Cache
+.angular/
+
+# Environment Files
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Runtime
+runtime-data/

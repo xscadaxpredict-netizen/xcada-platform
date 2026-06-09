@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { Device } from '../../_models/device';
-import { ProjectData, ProjectDataCmdType, UploadFile } from '../../_models/project';
+import { Project, ProjectData, ProjectDataCmdType, UploadFile } from '../../_models/project';
 import { AlarmBaseType, AlarmQuery, AlarmsFilter } from '../../_models/alarm';
 import { DaqQuery } from '../../_models/hmi';
 import { CommanType } from '../command.service';
@@ -39,6 +39,8 @@ export abstract class ResourceStorageService {
     public abstract setAlarmAck(name: string): Observable<any>;
 
     public abstract checkServer(): Observable<any>;
+
+    public abstract getPlatformUsage(): Observable<any>;
 
     public abstract getAppId(): string;
 
@@ -101,4 +103,16 @@ export abstract class ResourceStorageService {
         destination.tags = Object.values(destination.tags);
         return destination;
     }
+
+    // add project to db
+    public abstract setServerProjects(project: Project): Observable<any>;
+
+    // Return all saved projects as lightweight summaries.
+    public abstract getServerProjects(): Observable<ProjectData[]>;
+
+    public abstract removeServerProject(project: ProjectData): Observable<any>;
+
+    public abstract getBlueprints(): Observable<any[]>;
+    public abstract setBlueprint(blueprint: any): Observable<any>;
+    public abstract removeBlueprint(id: string): Observable<any>;
 }

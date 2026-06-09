@@ -1,0 +1,155 @@
+<svg width="150"
+     height="150"
+     viewBox="0 0 150 150"
+     xmlns="http://www.w3.org/2000/svg"
+     preserveAspectRatio="none">
+
+  <defs>
+
+    <!-- SETTLER CLIP -->
+    <clipPath id="settlerClip">
+
+      <path d="
+        M 20 20
+        L 130 20
+        L 95 80
+        L 55 140
+        L 20 85
+        Z
+      "/>
+
+    </clipPath>
+
+  </defs>
+
+  <!-- WATER -->
+  <path id="waterShape"
+        fill="#4da6ff"
+        clip-path="url(#settlerClip)"
+        d="" />
+
+  <!-- WATER BORDER -->
+  <path id="waterShapeBorder"
+        fill="none"
+        stroke="#2b7cd3"
+        stroke-width="3"
+        clip-path="url(#settlerClip)"
+        d="" />
+
+  <!-- SETTLER BORDER -->
+  <path id="settlerBorder"
+        d="
+          M 20 20
+          L 130 20
+          L 95 80
+          L 55 140
+          L 20 85
+          Z
+        "
+        fill="none"
+        stroke="#888"
+        stroke-width="4"
+        stroke-linejoin="round"/>
+
+  <!-- TEXT -->
+  <text id="tankText"
+        x="75"
+        y="80"
+        text-anchor="middle"
+        font-size="24"
+        fill="#000">
+        30%
+  </text>
+
+  <script>
+  <![CDATA[
+
+    let value = 30;
+
+    function updateWaterLevel(pct) {
+
+      const water =
+        document.getElementById('waterShape');
+
+      const waterBorder =
+        document.getElementById('waterShapeBorder');
+
+      document.getElementById('tankText')
+        .textContent = pct + '%';
+
+      /*
+        TANK AREA
+      */
+
+      const left = 15;
+      const right = 135;
+
+      const top = 20;
+      const bottom = 140;
+
+      const totalHeight =
+        bottom - top;
+
+      const fillHeight =
+        (pct / 100) * totalHeight;
+
+      const waterTop =
+        bottom - fillHeight;
+
+      /*
+        WAVE
+      */
+
+      const waveCount = 4;
+      const amp = 3;
+
+      const width =
+        right - left;
+
+      const waveWidth =
+        width / waveCount;
+
+      let d =
+        `M ${left} ${waterTop}`;
+
+      for(let i=0; i<waveCount; i++) {
+
+        const x1 =
+          left + (i * waveWidth);
+
+        const xm =
+          x1 + waveWidth/2;
+
+        const x2 =
+          x1 + waveWidth;
+
+        const yc =
+          waterTop +
+          (i % 2 ? amp : -amp);
+
+        d += `
+          Q ${xm} ${yc},
+            ${x2} ${waterTop}
+        `;
+      }
+
+      /*
+        CLOSE BELOW
+      */
+
+      d += `
+        L ${right} ${bottom}
+        L ${left} ${bottom}
+        Z
+      `;
+
+      water.setAttribute('d', d);
+      waterBorder.setAttribute('d', d);
+    }
+
+    updateWaterLevel(value);
+
+  ]]>
+  </script>
+
+</svg>

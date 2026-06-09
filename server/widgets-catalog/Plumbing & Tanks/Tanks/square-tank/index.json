@@ -1,0 +1,9 @@
+{
+    "name":"Square tank",
+    "type":"tank",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"squareTankLevel-v2.svg",
+    "widget":"squareTankLevel-v2.svg"
+}

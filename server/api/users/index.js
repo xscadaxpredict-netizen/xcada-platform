@@ -32,7 +32,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api get users: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.haveAdminPermission(permission) ) {
                 res.status(401).json({error:"unauthorized_error", message: "Unauthorized!"});
                 runtime.logger.error("api get users: Unauthorized!");
             } else {
@@ -63,7 +63,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api post users: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.haveAdminPermission(permission) ) {
                 res.status(401).json({error:"unauthorized_error", message: "Unauthorized!"});
                 runtime.logger.error("api post users: Unauthorized");
             } else {
@@ -88,7 +88,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api delete users: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.haveAdminPermission(permission) ) {
                 res.status(401).json({error:"unauthorized_error", message: "Unauthorized!"});
                 runtime.logger.error("api delete users: Unauthorized");
             } else {
@@ -113,7 +113,6 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api get roles: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
                 res.status(401).json({error:"unauthorized_error", message: "Unauthorized!"});
                 runtime.logger.error("api get user roles: Unauthorized!");
             } else {
@@ -142,7 +141,6 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api post roles: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
                 res.status(401).json({error:"unauthorized_error", message: "Unauthorized!"});
                 runtime.logger.error("api post roles: Unauthorized");
             } else {
@@ -167,7 +165,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api delete roles: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.haveAdminPermission(permission) ) {
                 res.status(401).json({error:"unauthorized_error", message: "Unauthorized!"});
                 runtime.logger.error("api delete roles: Unauthorized");
             } else {

@@ -1,0 +1,60 @@
+{
+  "name": "Circular Tank Level",
+  "type": "indicator",
+  "group": "Water Tank",
+  "version": "1.0.0",
+
+  "preview": "circularTankLevel-v2.svg",
+  "entry": "circularTankLevel-v2.svg",
+
+  "properties": {
+    "_pn_value": {
+      "type": "tag",
+      "dataType": "number",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "description": "Tank level value (%)"
+    },
+
+    "_pn_min": {
+      "type": "number",
+      "default": 0,
+      "description": "Minimum tank level"
+    },
+
+    "_pn_max": {
+      "type": "number",
+      "default": 100,
+      "description": "Maximum tank level"
+    },
+
+    "_pc_borderColor": {
+      "type": "color",
+      "default": "#898989"
+    },
+
+    "_pc_waterColor": {
+      "type": "color",
+      "default": "#74b1e6"
+    },
+
+    "_pc_waterBorderColor": {
+      "type": "color",
+      "default": "#3781d8"
+    },
+
+    "_pc_textColor": {
+      "type": "color",
+      "default": "#000000"
+    },
+
+    "_pn_textSize": {
+      "type": "number",
+      "default": 24,
+      "min": 10,
+      "max": 60,
+      "description": "Percentage text size"
+    }
+  }
+}

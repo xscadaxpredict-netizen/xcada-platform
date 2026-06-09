@@ -73,6 +73,15 @@ export class AuthService {
         }
         return false;
     }
+	// custom added
+	// isEngineer(): boolean{
+	// 	if (this.currentUser && (this.currentUser.groups & UserGroups.ENGINEER)!==0){
+	// 		return true;
+	// 	}
+	// 	return false;
+
+
+	// }
 
 	setNewToken(token: string) {
 		this.currentUser.token = token;

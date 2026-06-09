@@ -1,0 +1,9 @@
+{
+    "name":"opened valve",
+    "type":"opened valve",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"valve_3d_h2_open.svg",
+    "widget":"valve_3d_h2_open.svg"
+}

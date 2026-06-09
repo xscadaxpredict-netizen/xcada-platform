@@ -1,0 +1,9 @@
+{
+    "name":"bend reverse",
+    "type":"bend reverse",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"piperedirect1_flipped.svg",
+    "widget":"piperedirect1_flipped.svg"
+}

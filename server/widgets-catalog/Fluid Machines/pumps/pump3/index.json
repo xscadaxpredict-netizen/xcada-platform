@@ -1,0 +1,11 @@
+{
+  "name": "pump3",
+  "type": "pump3",
+  "group": "Fluid Machines",
+  "version": "1.0",
+
+  "preview": "pump_3d_straight1.svg",
+  "widget": "pump_3d_straight1.svg"
+
+  
+}

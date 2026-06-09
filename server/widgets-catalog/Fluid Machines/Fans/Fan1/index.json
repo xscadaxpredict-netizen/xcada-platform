@@ -1,0 +1,11 @@
+{
+  "name": "Fan",
+  "type": "Fan",
+  "group": "Fluid Machines",
+  "version": "1.0",
+
+  "preview": "fanblades.svg",
+  "widget": "fanblades.svg"
+
+  
+}

@@ -1,0 +1,9 @@
+{
+    "name":"4way valve",
+    "type":"4way valve",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"valve_3d_4way1.svg",
+    "widget":"valve_3d_4way1.svg"
+}

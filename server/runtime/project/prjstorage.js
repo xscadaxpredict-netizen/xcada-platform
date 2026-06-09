@@ -5,6 +5,7 @@
 
 'use strict';
 
+const { log } = require('console');
 const fs = require('fs');
 const path = require('path');
 var sqlite3 = require('sqlite3').verbose();
@@ -36,7 +37,16 @@ function _bind() {
             if (err) {
                 logger.error(`prjstorage.bind failed! ${err}`);
                 reject();
+                return;
             }
+
+            // ✅ IMPORTANT: enable WAL + timeout
+            db_prj.serialize(() => {
+                db_prj.run('PRAGMA journal_mode=WAL;');
+                db_prj.run('PRAGMA synchronous=NORMAL;');
+                db_prj.run('PRAGMA busy_timeout = 5000;');
+            });
+
             logger.info(`prjstorage.connected-to ${dbfile} database`, true);
         });
         // prepare query
@@ -50,6 +60,7 @@ function _bind() {
         sql += "CREATE TABLE if not exists scripts (name TEXT PRIMARY KEY, value TEXT);";
         sql += "CREATE TABLE if not exists reports (name TEXT PRIMARY KEY, value TEXT);";
         sql += "CREATE TABLE if not exists locations (name TEXT PRIMARY KEY, value TEXT);";
+        sql += "CREATE TABLE if not exists blueprints (name TEXT PRIMARY KEY, value TEXT);";
         db_prj.exec(sql, function (err) {
             if (err) {
                 logger.error(`prjstorage.bind failed! ${err}`);
@@ -84,19 +95,29 @@ function setDefault() {
  */
 function setSections(sections) {
     return new Promise(function (resolve, reject) {
-        // prepare query
-        var sql = "";
-        for(var i = 0; i < sections.length; i++) {
-            var value = JSON.stringify(sections[i].value).replace(/\'/g,"''");
-            sql += "INSERT OR REPLACE INTO " + sections[i].table + " (name, value) VALUES('" + sections[i].name + "','"+ value + "');";
-        }
-        db_prj.exec(sql, function (err) {
-            if (err) {
-                logger.error(`prjstorage.set failed! ${err}`);
-                reject();
-            } else {
-                resolve();
+        db_prj.serialize(() => {
+            db_prj.run('BEGIN TRANSACTION');
+            const stmtCache = {};
+
+            for (let i = 0; i < sections.length; i++) {
+                const s = sections[i];
+                const value = JSON.stringify(s.value);
+
+                if (!stmtCache[s.table]) {
+                    stmtCache[s.table] = db_prj.prepare(
+                        `INSERT OR REPLACE INTO ${s.table} (name, value) VALUES (?, ?)`
+                    );
+                }
+
+                stmtCache[s.table].run([s.name, value]);
             }
+
+            Object.values(stmtCache).forEach(stmt => stmt.finalize());
+
+            db_prj.run('COMMIT', err => {
+                if (err) reject(err);
+                else resolve();
+            });
         });
     });
 }
@@ -108,15 +129,18 @@ function setSections(sections) {
  */
 function setSection(section) {
     return new Promise(function (resolve, reject) {
-        var value = JSON.stringify(section.value).replace(/\'/g,"''");
-        var sql = "INSERT OR REPLACE INTO " + section.table + " (name, value) VALUES('" + section.name + "','"+ value + "');";
-        db_prj.exec(sql, function (err) {
-            if (err) {
-                logger.error(`prjstorage.set failed! ${err}`);
-                reject();
-            } else {
-                resolve();
-            }
+        db_prj.serialize(() => {
+            const value = JSON.stringify(section.value);
+            const sql = `INSERT OR REPLACE INTO ${section.table} (name, value) VALUES (?, ?)`;
+
+            db_prj.run(sql, [section.name, value], function (err) {
+                if (err) {
+                    logger.error(`prjstorage.set failed! ${err}`);
+                    reject(err);
+                } else {
+                    resolve();
+                }
+            });
         });
     });
 }
@@ -150,13 +174,16 @@ function getSection(table, name) {
  */
 function deleteSection(section) {
     return new Promise(function (resolve, reject) {
-        var sql = "DELETE FROM " + section.table + " WHERE name = '" + section.name + "'";
-        db_prj.run(sql, function (err, rows) {
-            if (err) {
-                reject(err);
-            } else {
-                resolve();
-            }
+        db_prj.serialize(() => {
+            const sql = `DELETE FROM ${section.table} WHERE name = ?`;
+            db_prj.run(sql, [section.name], function (err) {
+                if (err) {
+                    logger.error(`prjs.storage.record-delete.${section.table} failed. ${err}`);
+                    reject(err);
+                } else {
+                    resolve();
+                }
+            });
         });
     });
 }
@@ -185,6 +212,7 @@ function clearAll() {
         sql += "DELETE FROM scripts;";
         sql += "DELETE FROM reports;";
         sql += "DELETE FROM locations;";
+        sql += "DELETE FROM blueprints;";
         db_prj.exec(sql, function (err) {
             if (err) {
                 logger.error(`prjstorage.clear failed! ${err}`);
@@ -210,6 +238,7 @@ const TableType = {
     SCRIPTS: 'scripts',
     REPORTS: 'reports',
     LOCATIONS: 'locations',
+    BLUEPRINTS: 'blueprints',
 }
 
 module.exports = {

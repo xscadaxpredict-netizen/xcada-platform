@@ -1,8 +1,10 @@
-﻿import { Routes, RouterModule } from '@angular/router';
+import { Routes, RouterModule } from '@angular/router';
 
 import { AuthGuard } from './auth.guard';
 
 import { HomeComponent } from './home/home.component';
+// custom page 
+import { LandingComponent } from './landingpage/landing.component';
 import { EditorComponent } from './editor/editor.component';
 import { DeviceComponent } from './device/device.component';
 import { LabComponent } from './lab/lab.component';
@@ -18,9 +20,13 @@ import { ReportListComponent } from './reports/report-list/report-list.component
 import { UsersRolesComponent } from './users/users-roles/users-roles.component';
 import { MapsLocationListComponent } from './maps/maps-location-list/maps-location-list.component';
 import { LanguageTextListComponent } from './language/language-text-list/language-text-list.component';
+import { ViewListComponent } from './view/view-list/view-list.component';
+// custom
 
-const appRoutes: Routes = [
-    { path: '', component: HomeComponent},//, canActivate: [AuthGuard] },
+const appRoutes: Routes = [ 
+    // custom page 
+    { path: '', component: LandingComponent},
+    { path: 'viewList', component: ViewListComponent, canActivate: [AuthGuard] },
     { path: 'home', component: HomeComponent},//, canActivate: [AuthGuard] },
     { path: 'home/:viewName', component: HomeComponent},//, canActivate: [AuthGuard] },
     { path: 'editor', component: EditorComponent, canActivate: [AuthGuard]},

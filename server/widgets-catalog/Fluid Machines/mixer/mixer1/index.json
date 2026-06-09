@@ -1,0 +1,11 @@
+{
+  "name": "mixer",
+  "type": "mixer",
+  "group": "Fluid Machines",
+  "version": "1.0",
+
+  "preview": "mixer1.svg",
+  "widget": "mixer1.svg"
+
+  
+}

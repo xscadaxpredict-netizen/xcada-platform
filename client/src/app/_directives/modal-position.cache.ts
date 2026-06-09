@@ -18,3 +18,4 @@ export class ModalPositionCache {
         return this._cache.get(dialog);
     }
 }
+    

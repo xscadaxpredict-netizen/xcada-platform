@@ -198,7 +198,10 @@ export class DeviceListComponent implements OnInit, AfterViewInit {
         this.editTagOptions([row]);
     }
 
-    onAddTag() {
+    async onAddTag() {
+        if (!await this.projectService.canCreatePlatformResource('tags')) {
+            return;
+        }
         if (this.deviceSelected.type === DeviceType.OPCUA || this.deviceSelected.type === DeviceType.BACnet || this.deviceSelected.type === DeviceType.WebAPI) {
             this.addOpcTags();
         } else if (this.deviceSelected.type === DeviceType.MQTTclient) {

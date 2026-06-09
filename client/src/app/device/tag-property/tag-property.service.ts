@@ -3,7 +3,7 @@ import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
 import { Device, TAG_PREFIX, Tag, ServerTagType } from '../../_models/device';
 import { Utils } from '../../_helpers/utils';
 import { TagPropertyEditS7Component } from './tag-property-edit-s7/tag-property-edit-s7.component';
-import { Observable, map } from 'rxjs';
+import { Observable, map, mergeMap } from 'rxjs';
 import { ProjectService } from '../../_services/project.service';
 import { TagPropertyEditServerComponent } from './tag-property-edit-server/tag-property-edit-server.component';
 import { TagPropertyEditModbusComponent } from './tag-property-edit-modbus/tag-property-edit-modbus.component';
@@ -30,6 +30,10 @@ export class TagPropertyService {
         private toastService: ToastrService,
         private projectService: ProjectService) { }
 
+    private async canApplyTagCreate(checkToAdd: boolean, count = 1): Promise<boolean> {
+        return !checkToAdd || await this.projectService.canCreatePlatformResource('tags', count);
+    }
+
     public editTagPropertyS7(device: Device, tag: Tag, checkToAdd: boolean): Observable<any> {
         let oldTagId = tag.id;
         let tagToEdit: Tag = Utils.clone(tag);
@@ -43,8 +47,12 @@ export class TagPropertyService {
         });
 
         return dialogRef.componentInstance.result.pipe(
-            map(result => {
+            mergeMap(async result => {
                 if (result) {
+                    if (!await this.canApplyTagCreate(checkToAdd)) {
+                        dialogRef.close();
+                        return null;
+                    }
                     tag.name = result.tagName;
                     tag.type = result.tagType;
                     tag.address = result.tagAddress;
@@ -77,8 +85,12 @@ export class TagPropertyService {
         });
 
         return dialogRef.componentInstance.result.pipe(
-            map(result => {
+            mergeMap(async result => {
                 if (result) {
+                    if (!await this.canApplyTagCreate(checkToAdd)) {
+                        dialogRef.close();
+                        return null;
+                    }
                     tag.name = result.tagName;
                     tag.type = result.tagType;
                     tag.init = result.tagInit;
@@ -112,8 +124,12 @@ export class TagPropertyService {
         });
 
         return dialogRef.componentInstance.result.pipe(
-            map(result => {
+            mergeMap(async result => {
                 if (result) {
+                    if (!await this.canApplyTagCreate(checkToAdd)) {
+                        dialogRef.close();
+                        return null;
+                    }
                     tag.name = result.tagName;
                     tag.type = result.tagType;
                     tag.address = result.tagAddress;
@@ -148,8 +164,12 @@ export class TagPropertyService {
         });
 
         return dialogRef.componentInstance.result.pipe(
-            map(result => {
+            mergeMap(async result => {
                 if (result) {
+                    if (!await this.canApplyTagCreate(checkToAdd)) {
+                        dialogRef.close();
+                        return null;
+                    }
                     tag.name = result.tagName;
                     tag.type = result.tagType;
                     tag.init = result.tagInit;
@@ -183,8 +203,12 @@ export class TagPropertyService {
         });
 
         return dialogRef.componentInstance.result.pipe(
-            map(result => {
+            mergeMap(async result => {
                 if (result) {
+                    if (!await this.canApplyTagCreate(checkToAdd)) {
+                        dialogRef.close();
+                        return null;
+                    }
                     tag.name = result.tagName;
                     tag.address = result.tagAddress;
                     tag.description = result.tagDescription;
@@ -213,7 +237,11 @@ export class TagPropertyService {
         });
 
         return dialogRef.componentInstance.result.pipe(
-            map(result => {
+            mergeMap(async result => {
+                if (result?.nodes?.length && !await this.projectService.canCreatePlatformResource('tags', result.nodes.length)) {
+                    dialogRef.close();
+                    return null;
+                }
                 result?.nodes.forEach((n: Node) => {
                     let tag = new Tag(Utils.getGUID(TAG_PREFIX));
                     tag.name = n.text;
@@ -245,8 +273,12 @@ export class TagPropertyService {
         });
 
         return dialogRef.componentInstance.result.pipe(
-            map(result => {
+            mergeMap(async result => {
                 if (result) {
+                    if (!await this.canApplyTagCreate(checkToAdd)) {
+                        dialogRef.close();
+                        return null;
+                    }
                     tag.type = result.tagType;
                     tag.description = result.tagDescription;
                     if (checkToAdd) {
@@ -274,7 +306,11 @@ export class TagPropertyService {
         });
 
         return dialogRef.componentInstance.result.pipe(
-            map(result => {
+            mergeMap(async result => {
+                if (result?.nodes?.length && !await this.projectService.canCreatePlatformResource('tags', result.nodes.length)) {
+                    dialogRef.close();
+                    return null;
+                }
                 result?.nodes.forEach((n: Node) => {
                     let tag = new Tag(Utils.getGUID(TAG_PREFIX));
                     tag.name = n.text;
@@ -305,7 +341,11 @@ export class TagPropertyService {
         });
 
         return dialogRef.componentInstance.result.pipe(
-            map((result: TagPropertyWebApiData) => {
+            mergeMap(async (result: TagPropertyWebApiData) => {
+                if (result?.nodes?.length && !await this.projectService.canCreatePlatformResource('tags', result.nodes.length)) {
+                    dialogRef.close();
+                    return null;
+                }
                 result?.nodes.forEach((n: Node) => {
                     let tag = new Tag(Utils.getGUID(TAG_PREFIX));
                     tag.name = n.text;
@@ -359,8 +399,12 @@ export class TagPropertyService {
         });
 
         return dialogRef.componentInstance.result.pipe(
-            map(result => {
+            mergeMap(async result => {
                 if (result) {
+                    if (!await this.canApplyTagCreate(checkToAdd)) {
+                        dialogRef.close();
+                        return null;
+                    }
                     tag.name = result.tagName;
                     tag.address = result.tagAddress;
                     tag.type = result.tagType;
@@ -393,8 +437,12 @@ export class TagPropertyService {
         });
 
         return dialogRef.componentInstance.result.pipe(
-            map(result => {
+            mergeMap(async result => {
                 if (result) {
+                    if (!await this.canApplyTagCreate(checkToAdd)) {
+                        dialogRef.close();
+                        return null;
+                    }
                     tag.name = result.tagName;
                     tag.type = result.tagType;
                     tag.init = result.tagInit;
@@ -432,8 +480,12 @@ export class TagPropertyService {
         });
 
         return dialogRef.componentInstance.result.pipe(
-            map(result => {
+            mergeMap(async result => {
                 if (result) {
+                    if (!await this.canApplyTagCreate(checkToAdd)) {
+                        dialogRef.close();
+                        return null;
+                    }
                     tag.name = result.tagName;
                     tag.type = ServerTagType.string;
                     tag.init = result.tagInit;
@@ -480,8 +532,11 @@ export class TagPropertyService {
         return result;
     }
 
-    private addTopicSubscription(device: Device, oldTopic: Tag, topics: Tag[], tagsMap: {}, callbackModify: () => void) {
+    private async addTopicSubscription(device: Device, oldTopic: Tag, topics: Tag[], tagsMap: {}, callbackModify: () => void) {
         if (topics) {
+            if (!oldTopic && !await this.projectService.canCreatePlatformResource('tags', topics.length)) {
+                return;
+            }
             let existNames = Object.values(device.tags).filter((t: Tag) => { if (!oldTopic || t.id !== oldTopic.id) {return t.name;} }).map((t: Tag) => t.name);
             topics.forEach((topic: Tag) => {
                 // check if name exist
@@ -515,8 +570,11 @@ export class TagPropertyService {
         }
     }
 
-    private addTopicToPublish(device: Device, oldTopic: Tag, topic: Tag, tagsMap: {}, callbackModify: () => void) {
+    private async addTopicToPublish(device: Device, oldTopic: Tag, topic: Tag, tagsMap: {}, callbackModify: () => void) {
         if (topic) {
+            if (!oldTopic && !await this.projectService.canCreatePlatformResource('tags')) {
+                return;
+            }
             let existNames = Object.values(device.tags).filter((t: Tag) => { if (!oldTopic || t.id !== oldTopic.id) {return t.name;} }).map((t: Tag) => t.name);
             // check if name exist
             if (existNames.indexOf(topic.name) !== -1) {

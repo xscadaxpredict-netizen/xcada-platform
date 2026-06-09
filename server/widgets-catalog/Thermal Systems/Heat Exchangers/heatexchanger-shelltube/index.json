@@ -1,0 +1,11 @@
+{
+  "name": "Heat Exchanger shelltube",
+  "type": "Heat Exchanger shelltube",
+  "group": "Thermal Systems",
+  "version": "1.0",
+
+  "preview": "heatexchanger_shelltube.svg",
+  "widget": "heatexchanger_shelltube.svg"
+
+  
+}

@@ -1,0 +1,8 @@
+{
+    "name": "Settler",
+    "type": "settler",
+    "group": "Tanks",
+    "version": "1.0",
+    "preview": "settler.svg",
+    "widget": "settler.svg"
+}

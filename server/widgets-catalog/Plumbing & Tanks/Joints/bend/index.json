@@ -1,0 +1,9 @@
+{
+    "name":"bend",
+    "type":"bend",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"piperedirect1.svg",
+    "widget":"piperedirect1.svg"
+}

@@ -1,6 +1,6 @@
 /* eslint-disable @angular-eslint/component-class-suffix */
 /* eslint-disable @angular-eslint/component-selector */
-import { Component, Inject, ViewChild, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component, Inject, ViewChild, AfterViewInit, OnDestroy, OnInit } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 import { MatLegacyDialog as MatDialog, MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from '@angular/material/legacy-dialog';
@@ -12,10 +12,11 @@ import { SetupComponent } from '../editor/setup/setup.component';
 import { ProjectService, SaveMode } from '../_services/project.service';
 import { ThemeService } from '../_services/theme.service';
 
-import { HelpData, DEVICE_READONLY } from '../_models/hmi';
+import { HelpData, DEVICE_READONLY, ViewModuleType } from '../_models/hmi';
 import { TutorialComponent } from '../help/tutorial/tutorial.component';
 import { TranslateService } from '@ngx-translate/core';
 import { EditNameComponent } from '../gui-helpers/edit-name/edit-name.component';
+import { HmiService } from '../_services/hmi.service';
 
 const editorModeRouteKey = ['/editor', '/device', '/messages', '/language', '/users', '/userRoles', '/notifications', '/scripts', '/reports', '/materials', '/logs', '/events', '/mapsLocations'];
 const saveFromEditorRouteKey = ['/device', '/messages', '/language', '/users', '/userRoles', '/notifications', '/scripts', '/reports', '/materials', '/logs', '/events', '/mapsLocations'];
@@ -25,7 +26,7 @@ const saveFromEditorRouteKey = ['/device', '/messages', '/language', '/users', '
     templateUrl: 'header.component.html',
     styleUrls: ['header.component.css']
 })
-export class HeaderComponent implements AfterViewInit, OnDestroy {
+export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
 
     @ViewChild('sidenav', {static: false})sidenav: any;
     @ViewChild('tutorial', {static: false}) tutorial: TutorialComponent;
@@ -34,14 +35,24 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
     darkTheme = true;
     editorMode = false;
     saveFromEditor = false;
+    viewModule: ViewModuleType;
+
+    headerPanel: HeaderPanelVisibilityType = {
+        savePanel: false,
+        editProjectPanel: false,
+    }
     private subscriptionShowHelp: Subscription;
     private subscriptionLoad: Subscription;
+    private subscriptionModule: Subscription;
 
     constructor(private router: Router,
                 public dialog: MatDialog,
                 private translateService: TranslateService,
                 private themeService: ThemeService,
-                private projectService: ProjectService
+                private projectService: ProjectService,
+                /** services start --Rahul-- */
+                private HmiService: HmiService,
+                /**services end --Rahul-- */
     ) {
         this.router.events.pipe(
             filter(val => val instanceof NavigationEnd),
@@ -72,6 +83,36 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
         this.themeService.setTheme(this.projectService.getLayoutTheme());
     }
 
+    /**
+    * ngOnInit -- Rahul Start --
+    */
+    ngOnInit(): void {
+        /**
+        * get selected module on module selection.
+        */
+        this.subscriptionModule = this.HmiService.onModuleSelection.subscribe({
+            next: (module: ViewModuleType)=>{
+                this.viewModule = module;
+                /** 
+                * get module from the local storage. Used only to load the module on reload.
+                */
+                if(this.viewModule === null || this.viewModule === undefined){
+                    this.viewModule = Number(localStorage.getItem('@xcada.webmodule.currentmodule')) as ViewModuleType;
+                }
+                /**
+                * show only module selected panels
+                */
+                this.onHeaderPanelVisibility();
+            },
+            error: (err)=>{
+                console.error(`Error ${err}`);
+            }
+        });
+    }
+    /**
+     * ngOnInit -- Rahul End --
+     */
+
     ngAfterViewInit() {
         this.subscriptionLoad = this.projectService.onLoadHmi.subscribe(load => {
             let theme = this.projectService.getLayoutTheme();
@@ -89,6 +130,9 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
             }
             if (this.subscriptionLoad) {
                 this.subscriptionLoad.unsubscribe();
+            }
+            if(this.subscriptionModule){
+                this.subscriptionModule.unsubscribe();
             }
         } catch (e) {
         }
@@ -158,12 +202,13 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
     }
 
     /**
-     * Aave Project as JSON file and Download in Browser
+     * save Project as JSON file and Download in Browser
      */
     onSaveProjectAs() {
         try {
             if (this.saveFromEditor) {
-                this.projectService.saveAs();
+                // this.projectService.saveAs();
+                this.projectService.saveAsToDB();
             } else {
                 this.projectService.saveProject(SaveMode.SaveAs);
             }
@@ -172,31 +217,31 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
         }
     }
 
-    onOpenProject() {
-        let ele = document.getElementById('projectFileUpload') as HTMLElement;
-        ele.click();
-    }
+    // onOpenProject() {
+    //     let ele = document.getElementById('projectFileUpload') as HTMLElement;
+    //     ele.click();
+    // }
 
     /**
      * open Project event file loaded
      * @param event file resource
      */
-    onFileChangeListener(event) {
-        let input = event.target;
-        let reader = new FileReader();
-        reader.onload = (data) => {
-            let prj = JSON.parse(reader.result.toString());
-            this.projectService.setProject(prj, true);
-        };
+    // onFileChangeListener(event) {
+    //     let input = event.target;
+    //     let reader = new FileReader();
+    //     reader.onload = (data) => {
+    //         let prj = JSON.parse(reader.result.toString());
+    //         this.projectService.setProject(prj, true);
+    //     };
 
-        reader.onerror = function() {
-            let msg = 'Unable to read ' + input.files[0];
-            // this.translateService.get('msg.project-load-error', {value: input.files[0]}).subscribe((txt: string) => { msg = txt });
-            alert(msg);
-        };
-        reader.readAsText(input.files[0]);
-        this.fileImportInput.nativeElement.value = null;
-    }
+    //     reader.onerror = function() {
+    //         let msg = 'Unable to read ' + input.files[0];
+    //         // this.translateService.get('msg.project-load-error', {value: input.files[0]}).subscribe((txt: string) => { msg = txt });
+    //         alert(msg);
+    //     };
+    //     reader.readAsText(input.files[0]);
+    //     this.fileImportInput.nativeElement.value = null;
+    // }
 
     /**
      * save Project and Download in Browser
@@ -230,6 +275,17 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
         });
     }
     //#endregion
+
+    onHeaderPanelVisibility(){
+        if(this.viewModule == ViewModuleType.design){ 
+            this.headerPanel.savePanel = true;
+            this.headerPanel.editProjectPanel = false;
+        }
+        else if(this.viewModule == ViewModuleType.controls){
+            this.headerPanel.savePanel = true;
+            this.headerPanel.editProjectPanel = true;
+        }
+    }
 }
 
 
@@ -245,4 +301,9 @@ export class DialogInfo {
     onNoClick(): void {
         this.dialogRef.close();
     }
+}
+
+export interface HeaderPanelVisibilityType {
+    savePanel: boolean;
+    editProjectPanel: boolean;
 }

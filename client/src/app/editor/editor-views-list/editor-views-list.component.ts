@@ -7,6 +7,7 @@ import { ProjectService } from '../../_services/project.service';
 import { ViewPropertyComponent, ViewPropertyType } from '../view-property/view-property.component';
 import * as FileSaver from 'file-saver';
 import { EditNameComponent, EditNameData } from '../../gui-helpers/edit-name/edit-name.component';
+import { ExportViewDialogComponent } from './export-view-dialog.component';
 
 @Component({
     selector: 'app-editor-views-list',
@@ -135,9 +136,25 @@ export class EditorViewsListComponent {
     }
 
     onExportView(view: View) {
-        let filename = `${view.name}.json`;
-        let content = JSON.stringify(view);
-        let blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-        FileSaver.saveAs(blob, filename);
+        let dialogRef = this.dialog.open(ExportViewDialogComponent, {
+            position: { top: '60px' },
+            data: { name: view.name }
+        });
+
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                let filename = `${view.name}.json`;
+                let content = JSON.stringify(view);
+                let blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                FileSaver.saveAs(blob, filename);
+
+                if (result.saveAsBlueprint) {
+                    this.projectService.setBlueprint(view).subscribe({
+                        next: () => console.log('Blueprint saved successfully'),
+                        error: (err) => console.error('Failed to save blueprint', err)
+                    });
+                }
+            }
+        });
     }
 }

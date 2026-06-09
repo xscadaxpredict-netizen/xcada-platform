@@ -1,0 +1,39 @@
+<div>
+  <h1 mat-dialog-title style="display:inline-block; cursor:move;" mat-dialog-draggable>
+    {{ 'clone-views-dialog.title' | translate }}
+  </h1>
+  <mat-icon (click)="onNoClick()" style="float:right;margin-right:-10px;margin-top:-10px;cursor:pointer;color:gray;">
+    clear
+  </mat-icon>
+  <div mat-dialog-content>
+    <mat-accordion multi="true">
+      <mat-expansion-panel *ngFor="let grp of groups" class="my-expansion-panel clone-views-dialog-panel" [disabled]="!grp.enabled">
+        <mat-expansion-panel-header class="header" [collapsedHeight]="'40px'" [expandedHeight]="'40px'">
+          <mat-panel-title>
+            {{ grp.name }}
+          </mat-panel-title>
+          <mat-panel-description></mat-panel-description>
+        </mat-expansion-panel-header>
+            <div class="views-container">
+                <div class="btn-cards">
+                    <div class="btn-card" *ngFor="let v of grp.views">
+                        <button mat-button class="card-btn" matTooltip="{{ v.name }}"
+                                (click)="onCloneView(v); $event.stopPropagation()">
+                        <div class="card-btn-content">
+                            <mat-icon>web_asset</mat-icon>
+                            <span>{{ v.name }}</span>
+                        </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <div style="display:block; width: 660px; padding-bottom: 20px;"></div>
+  </div>
+
+  <div mat-dialog-actions class="dialog-action">
+    <button mat-raised-button (click)="onNoClick()">{{ 'dlg.cancel' | translate }}</button>
+  </div>
+</div>

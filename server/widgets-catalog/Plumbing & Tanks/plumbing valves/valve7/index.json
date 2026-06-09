@@ -1,0 +1,9 @@
+{
+    "name":"2way valve",
+    "type":"2way valve",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"valve_3d_common4.svg",
+    "widget":"valve_3d_common4.svg"
+}

@@ -1,0 +1,9 @@
+{
+    "name":"Pipe Heat exchange1",
+    "type":"Pipe Heat exchange1",
+    "group": "Thermal Systems",
+    "version":"1.0",
+
+    "preview":"pipe_3d_heatexchange1.svg",
+    "widget":"pipe_3d_heatexchange1.svg"
+}

@@ -36,6 +36,12 @@
     bottom: 0px;
     overflow: auto;
     background-color: var(--workPanelBackground);
+
+    /* background-color: #3f3f3f;
+    background-image: url('/assets/images/xyz.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover; */
 }
 
 .mat-table {

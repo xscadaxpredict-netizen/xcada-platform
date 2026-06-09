@@ -1,0 +1,20 @@
+{
+  "name": "Pilot Lamp",
+  "type": "pilot-lamp",
+  "group": "Electrical",
+  "version": "1.0",
+
+  "preview": "pilot_lamp.svg",
+  "widget": "pilot_lamp.svg",
+
+  "properties": {
+  "current_avg": false,
+  "lsp": false,
+  "dsv": false,
+  "ffp": false,
+
+  "onColor": "#00ff00",
+  "lensOn": "#ccffcc",
+  "lensOff": "#e6e6e6"
+  }
+}

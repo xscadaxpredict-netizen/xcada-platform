@@ -1,0 +1,9 @@
+{
+    "name":"closed valve",
+    "type":"closed valve",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"valve_3d_h2_closed.svg",
+    "widget":"valve_3d_h2_closed.svg"
+}

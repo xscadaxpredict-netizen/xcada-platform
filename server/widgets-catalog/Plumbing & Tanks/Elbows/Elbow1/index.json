@@ -1,0 +1,10 @@
+{
+    "name":"Elbow1",
+    "type":"Elbow1",
+    "group": "Plumbing & Tanks",
+
+    "version":"1.0",
+
+    "preview":"pipe_3d_elbow.svg",
+    "widget":"pipe_3d_elbow.svg"
+}

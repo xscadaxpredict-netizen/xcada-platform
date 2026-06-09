@@ -1,0 +1,11 @@
+{
+  "name": "Turbine1",
+  "type": "Turbine1",
+  "group": "Fluid Machines",
+  "version": "1.0",
+
+  "preview": "turbine1.svg",
+  "widget": "turbine1.svg"
+
+  
+}

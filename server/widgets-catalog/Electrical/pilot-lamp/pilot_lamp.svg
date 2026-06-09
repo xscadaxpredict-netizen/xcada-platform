@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="150" height="200" viewBox="0 0 150 200"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <!-- GLOW BACKLIGHT -->
+  <circle id="glow"
+          cx="75" cy="55" r="45"
+          fill="#00ff00"
+          opacity="0" />
+
+  <!-- LAMP LENS -->
+  <circle id="lens"
+          cx="75" cy="55" r="40"
+          fill="#e6e6e6"
+          stroke="#cccccc"
+          stroke-width="3" />
+
+  <!-- BLACK BODY -->
+  <rect x="40" y="90" width="70" height="50" rx="12" fill="#1a1a1a"/>
+  <rect x="35" y="130" width="80" height="40" rx="10" fill="#111"/>
+
+  <circle cx="55" cy="110" r="5" fill="#333"/>
+  <circle cx="95" cy="110" r="5" fill="#333"/>
+
+<script type="text/javascript">
+<![CDATA[
+    //!export-start
+    let _pb_current_avg = false;
+    let _pb_lsp = false;
+    let _pb_dsv = false;
+    let _pb_ffp = false;
+
+    let _pc_onColor = "#00ff00";     // glow color
+    let _pc_lensOn = "#ccffcc";      // light white lens when ON
+    let _pc_lensOff = "#e6e6e6";     // off lens
+    //!export-end
+
+    function init() {
+       updateLamp();
+    }
+
+    function isAnyActive() {
+       return _pb_current_avg || _pb_lsp || _pb_dsv || _pb_ffp;
+    }
+
+    function updateLamp() {
+       const glow = document.getElementById("glow");
+       const lens = document.getElementById("lens");
+
+       if (isAnyActive()) {
+           glow.setAttribute("opacity", "0.6");
+           glow.setAttribute("fill", _pc_onColor);
+
+           lens.setAttribute("fill", _pc_lensOn);
+       } else {
+           glow.setAttribute("opacity", "0");
+           lens.setAttribute("fill", _pc_lensOff);
+       }
+    }
+
+    /**
+     * Called by FUXA when tags change
+     */
+    function putValue(id, value) {
+        const v = (value === true || value === "true");
+
+        switch(id) {
+            case "_pb_current_avg": _pb_current_avg = v; break;
+            case "_pb_lsp": _pb_lsp = v; break;
+            case "_pb_dsv": _pb_dsv = v; break;
+            case "_pb_ffp": _pb_ffp = v; break;
+
+            case "_pc_onColor": _pc_onColor = value; break;
+            case "_pc_lensOn": _pc_lensOn = value; break;
+            case "_pc_lensOff": _pc_lensOff = value; break;
+        }
+
+        updateLamp();
+    }
+
+    setTimeout(init, 100);
+]]>
+</script>
+</svg>

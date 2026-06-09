@@ -18,6 +18,9 @@ const FUXA = require('./fuxa.js');
 const express = require('express');
 const app = express();
 
+// custom
+
+
 var server;
 var settingsFile;
 
@@ -53,7 +56,13 @@ if (parsedArgs.help) {
 
 // Define directory
 var rootDir = __dirname;
-var workDir = path.resolve(process.cwd(), '_appdata');
+const projectContext = require('./runtime/projectContext.js');
+let project = projectContext.getCurrentProject();
+
+const baseWorkDir = path.resolve(process.cwd(), '_appdata');
+// const projectContext = require('./runtime/projectContext');
+
+var workDir = projectContext.getProjectWorkDir(baseWorkDir);
 
 if (process.env.userDir) {
     rootDir = process.env.userDir;
@@ -68,6 +77,11 @@ if (parsedArgs.userDir) {
 if (parsedArgs.env) {
     require('./envParams.js');
 }
+// console.log('================ RUNTIME DIRECTORY CHECK ================');
+// console.log(`Current Project     : ${project ? project.id : 'NONE (default)'}`);
+// console.log(`Resolved workDir    : ${workDir}`);
+// console.log(`Resolved rootDir    : ${rootDir}`);
+// console.log('=========================================================');
 
 if (!fs.existsSync(workDir)) {
     fs.mkdirSync(workDir);
@@ -316,14 +330,24 @@ app.use('/home', express.static(settings.httpStatic));
 app.use('/home/:viewName', express.static(settings.httpStatic));
 app.use('/lab', express.static(settings.httpStatic));
 app.use('/editor', express.static(settings.httpStatic));
+// custom 
+app.use('/simulationpage', express.static(settings.httpStatic));
 app.use('/device', express.static(settings.httpStatic));
 app.use('/rodevice', express.static(settings.httpStatic));
 app.use('/users', express.static(settings.httpStatic));
 app.use('/view', express.static(settings.httpStatic));
+app.use('/projects', express.static(settings.httpStatic));
+app.use('/viewList', express.static(settings.httpStatic));
 app.use('/' + settings.httpUploadFileStatic, express.static(settings.uploadFileDir));
 app.use('/_images', express.static(settings.imagesFileDir));
-app.use('/_widgets', express.static(settings.widgetsFileDir));
+app.use('/_widgets', (req, res, next) => {
+    logger.info(`[_widgets] Request: ${req.url} (Original: ${req.originalUrl})`);
+    next();
+}, express.static(settings.widgetsFileDir));
 app.use('/snapshots', express.static(settings.webcamSnapShotsDir))
+
+
+
 
 var accessLogStream = fs.createWriteStream(settings.logDir + '/api.log', { flags: 'a' });
 app.use(morgan('combined', {

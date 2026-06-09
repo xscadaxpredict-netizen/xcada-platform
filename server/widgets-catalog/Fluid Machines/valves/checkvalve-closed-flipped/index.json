@@ -1,0 +1,11 @@
+{
+  "name": "check-valve-closed-flipped",
+  "type": "check-valve-closed-flipped",
+  "group": "Fluid Machines",
+  "version": "1.0",
+
+  "preview": "checkvalve_closed_flipped.svg",
+  "widget": "checkvalve_closed_flipped.svg"
+
+  
+}

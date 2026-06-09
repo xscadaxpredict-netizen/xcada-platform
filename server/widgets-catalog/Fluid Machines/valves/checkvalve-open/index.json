@@ -1,0 +1,11 @@
+{
+  "name": "check-valve-open",
+  "type": "check-valve-open",
+  "group": "Fluid Machines",
+  "version": "1.0",
+
+  "preview": "checkvalve_open.svg",
+  "widget": "checkvalve_open.svg"
+
+  
+}

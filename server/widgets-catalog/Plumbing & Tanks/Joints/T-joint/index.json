@@ -1,0 +1,9 @@
+{
+    "name":"T-joint",
+    "type":"T-joint",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"pipe_3d_tjunction.svg",
+    "widget":"pipe_3d_tjunction.svg"
+}

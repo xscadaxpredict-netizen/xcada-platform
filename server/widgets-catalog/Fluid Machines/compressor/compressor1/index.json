@@ -1,0 +1,11 @@
+{
+  "name": "compressor",
+  "type": "compressor",
+  "group": "Fluid Machines",
+  "version": "1.0",
+
+  "preview": "compressor3.svg",
+  "widget": "compressor3.svg"
+
+  
+}

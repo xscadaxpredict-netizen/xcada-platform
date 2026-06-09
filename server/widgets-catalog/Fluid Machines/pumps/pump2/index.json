@@ -1,0 +1,11 @@
+{
+  "name": "pump2",
+  "type": "pump2",
+  "group": "Fluid Machines",
+  "version": "1.0",
+
+  "preview": "pump2.svg",
+  "widget": "pump2.svg"
+
+  
+}

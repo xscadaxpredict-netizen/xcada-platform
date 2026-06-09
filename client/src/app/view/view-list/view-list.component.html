@@ -1,0 +1,68 @@
+<div class="views-outer-container">
+    <div class="views-container leave-header-area">
+        <header class="views-header">
+            <h1 class="views-title">
+                <mat-icon class="views-title__icon">view_list</mat-icon>
+                <span>{{ 'viewList.views-title' | translate }}</span>
+            </h1>
+            <div class="views-actions">
+                <button mat-raised-button color="primary" (click)="onNewView()">
+                    <mat-icon style="margin-right: 4px;">add</mat-icon>
+                    <span>{{ 'viewList-views-new-view' | translate }}</span>
+                </button>
+                <button mat-icon-button title="{{ 'viewList.views-more-options' | translate }}" [matMenuTriggerFor]="mainmenu" #mainmenutrigger="matMenuTrigger" class="more-options">
+                    <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #mainmenu="matMenu" class="leftbar-item-menu header-menu" yPosition="below" [overlapTrigger]="false">
+                    <button mat-menu-item (click)="onProjects()">{{ 'viewList-views-projects' | translate }}</button>
+                    <button mat-menu-item (click)="onSelectModule()">{{ 'viewList.views-module-selection' | translate }}</button>
+                    <button mat-menu-item (click)="onSelectCloneView()">{{ 'viewList.views-clone' | translate }}</button>
+                </mat-menu>
+            </div>
+        </header>
+        <div class="status status--loading" *ngIf="isLoading">
+            <mat-progress-spinner diameter="28" mode="indeterminate">{{ 'viewList-views-Loading' | translate }}</mat-progress-spinner>
+        </div>
+        <div class="status status--error" *ngIf="!isLoading && errorMsg">
+            <mat-icon>error_outline</mat-icon>
+            <span>{{ errorMsg }}</span>
+        </div>
+        <section class="cards" *ngIf="!isLoading && !errorMsg && viewList.length">
+            <mat-card class="card" *ngFor="let v of viewList" [matTooltip]="v.name">
+                <div class="card__header">
+                    <div class="card__avatar">
+                        <mat-icon>web_asset</mat-icon>
+                    </div>
+                    <div class="card__title">
+                        <div class="card__name truncate">{{ v.name }}</div>
+                    </div>
+
+                    <button mat-icon-button [matMenuTriggerFor]="viewmenu" [matMenuTriggerData]="{ view: v }" class="card__menu" aria-label="More actions">
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+                </div>
+
+                <div class="card__thumb">
+                    <div class="card__thumb-inner" [innerHTML]="onGetSvgContent(v)"></div>
+                </div>
+                <div class="card__actions">
+                    <button mat-raised-button color="primary" (click)="onOpenView(v)">
+                            <mat-icon style="margin-right: 5px;">launch</mat-icon>
+                            <span>{{ 'viewList-views-open' | translate }}</span>
+                    </button>
+                    <button mat-raised-button (click)="onDeleteView(v)">
+                        <mat-icon style="margin-right: 4px;" color="warn">delete_outline</mat-icon>
+                        <span>{{ 'viewList-views-delete' | translate }}</span>
+                    </button>
+                </div>
+            </mat-card>
+        </section>
+        <mat-menu #viewmenu="matMenu" class="leftbar-item-menu view-menu" yPosition="below" [overlapTrigger]="false">
+            <ng-template matMenuContent let-view="view">
+                <button mat-menu-item (click)="onRenameView(view)">
+                    {{ 'viewList-views-rename' | translate }}
+                </button>
+            </ng-template>
+        </mat-menu>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+{
+  "name": "Heat Exchanger singlepipetopipe",
+  "type": "Heat Exchanger singlepipetopipe",
+  "group": "Thermal Systems",
+  "version": "1.0",
+
+  "preview": "heatexchanger_singlepipetopipe.svg",
+  "widget": "heatexchanger_singlepipetopipe.svg"
+
+  
+}

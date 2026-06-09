@@ -1,0 +1,9 @@
+{
+    "name":"reducer",
+    "type":"reducer",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"reducer_3d_1.svg",
+    "widget":"reducer_3d_1.svg"
+}

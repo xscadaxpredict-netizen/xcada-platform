@@ -1,0 +1,23 @@
+node_modules
+.git
+dist
+coverage
+runtime-data
+*.db
+*.log
+.angular
+client/node_modules
+client/.angular
+server/node_modules
+**/node_modules
+
+# VERY IMPORTANT FOR FUXA ISOLATION
+server/_db
+server/_appdata
+server/_logs
+server/_images
+
+_db
+_appdata
+_logs
+_images

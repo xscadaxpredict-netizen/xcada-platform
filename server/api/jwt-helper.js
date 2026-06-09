@@ -1,9 +1,8 @@
 'use strict';
-
 const jwt = require('jsonwebtoken');
 
 var secureEnabled = false;
-var secretCode = 'frangoteam751';
+var secretCode = 'XSCADA@789';
 var tokenExpiresIn = 60 * 60;   // 60 minutes
 const adminGroups = [-1, 255];
 
@@ -41,7 +40,7 @@ function verify (token) {
  * @param {*} res
  * @param {*} next
  */
-function verifyToken (req, res, next) {
+function verifyToken (req, res, next) { 
     let token = req.headers['x-access-token'];
 
     if (!token) {
@@ -100,16 +99,15 @@ function getGuestToken() {
         });
     return token;
 }
-
 function haveAdminPermission(permission) {
     if (permission === null || permission === undefined) {
         return false;
     }
-    if (adminGroups.indexOf(permission) !== -1) {
-        return true;
-    }
-    return false;
+    return adminGroups.indexOf(permission) !== -1;
 }
+
+
+
 
 function getTokenExpiresIn() {
     return tokenExpiresIn;
@@ -124,5 +122,6 @@ module.exports = {
     get secretCode() { return secretCode },
     get tokenExpiresIn() { return tokenExpiresIn },
     haveAdminPermission: haveAdminPermission,
+    
     adminGroups: adminGroups
 };

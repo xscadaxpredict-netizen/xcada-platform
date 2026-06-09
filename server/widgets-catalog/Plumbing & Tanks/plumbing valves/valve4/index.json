@@ -1,0 +1,9 @@
+{
+    "name":"angle valve",
+    "type":"angle valve",
+    "group": "Plumbing & Tanks",
+    "version":"1.0",
+
+    "preview":"valve_3d_angled1.svg",
+    "widget":"valve_3d_angled1.svg"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Turbine-rounded",
+  "type": "Turbine-rounded",
+  "group": "Fluid Machines",
+  "version": "1.0",
+
+  "preview": "turbinerounded.svg",
+  "widget": "turbinerounded.svg"
+
+  
+}

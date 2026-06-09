@@ -25,6 +25,13 @@ import { IframeComponent } from './iframe/iframe.component';
 import { ViewComponent } from './view/view.component';
 import { LogsViewComponent } from './logs-view/logs-view.component';
 import { SidenavComponent } from './sidenav/sidenav.component';
+// custom
+import { LandingComponent } from './landingpage/landing.component';
+import { FlexIoComponent } from './gauges/gauge-property/flex-io/flex-io.component';
+import { HidrecComponent } from './gauges/controls/Hidrec-Components/hidrec-components';
+
+
+
 import { EditorComponent, DialogLinkProperty } from './editor/editor.component';
 import { LayoutPropertyComponent } from './editor/layout-property/layout-property.component';
 import { PluginsComponent } from './editor/plugins/plugins.component';
@@ -190,6 +197,8 @@ import { ViewPropertyComponent } from './editor/view-property/view-property.comp
 import { ResizeDirective } from './_directives/resize.directive';
 import { EditorViewsListComponent } from './editor/editor-views-list/editor-views-list.component';
 import { SvgUtils } from './_helpers/svg-utils';
+import { ExportViewDialogComponent } from './editor/editor-views-list/export-view-dialog.component';
+import { ImportViewDialogComponent } from './editor/editor-views-list/import-view-dialog.component';
 import { FlexWidgetPropertyComponent } from './gauges/gauge-property/flex-widget-property/flex-widget-property.component';
 import { GraphSourceEditComponent } from './editor/graph-config/graph-source-edit/graph-source-edit.component';
 import { LibWidgetsComponent } from './resources/lib-widgets/lib-widgets.component';
@@ -223,6 +232,22 @@ import { EditPlaceholderComponent } from './gui-helpers/edit-placeholder/edit-pl
 import { DeviceAdapterService } from './device-adapter/device-adapter.service';
 import { VideoPropertyComponent } from './gauges/controls/html-video/video-property/video-property.component';
 
+import { AddCustomAttrDialogComponent } from './editor/add-custom-attr-dialog/add-custom-attr-dialog.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { BomModalComponent } from './editor/bom/bom-selector.component';
+
+import { MatTableModule } from '@angular/material/table';
+
+// import { MatTabsModule } from '@angular/material/tabs';
+import { ReferenceViewerComponent } from './editor/Reference/reference.component';
+import { NewProjectComponent } from './projects/new-project/new-project.component';
+import { ProjectsListComponent } from './projects/projects-list/projects-list.component';
+import { ViewListComponent } from './view/view-list/view-list.component';
+import { ModuleComponent } from './module/module.component';
+import { CloneViewComponent } from './view/clone-views-dialog/clone-views-dialog.component';
+// import { MatToolbarModule } from '@angular/material/toolbar';
+
+
 export function createTranslateLoader(http: HttpClient) {
     return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
@@ -239,6 +264,18 @@ export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
         EditorComponent,
         HeaderComponent,
         SidenavComponent,
+        // custom added,
+        CloneViewComponent,
+        NewProjectComponent,
+        ProjectsListComponent,
+        ReferenceViewerComponent,
+        ViewListComponent,
+        ModuleComponent,
+
+        BomModalComponent, 
+        HidrecComponent,
+        FlexIoComponent,
+        LandingComponent,
         IframeComponent,
         AppComponent,
         LabComponent,
@@ -394,9 +431,16 @@ export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
         LanguageTextListComponent,
         ClientScriptAccessComponent,
         TagPropertyEditWebcamComponent,
-        VideoPropertyComponent
+        VideoPropertyComponent,
+        AddCustomAttrDialogComponent,
+        ExportViewDialogComponent,
+        ImportViewDialogComponent
     ],
     imports: [
+        MatDialogModule,
+        // MatTableModule,
+        // MatTabsModule,
+        // MatToolbarModule ,
         BrowserModule,
         FormsModule,
         ReactiveFormsModule,

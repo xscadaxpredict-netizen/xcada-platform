@@ -149,7 +149,10 @@ export class DeviceMapComponent implements OnInit, OnDestroy, AfterViewInit {
         }
     }
 
-    addDevice() {
+    async addDevice() {
+        if (!await this.projectService.canCreatePlatformResource('devices')) {
+            return;
+        }
         let device = new Device(Utils.getGUID(DEVICE_PREFIX));
         device.property = new DeviceNetProperty();
         device.enabled = false;
