@@ -19,6 +19,21 @@ export class AuthService {
 		private http: HttpClient,
 		private settings: SettingsService
 	) {
+		const urlParams = new URLSearchParams(window.location.search);
+		const sso = urlParams.get('sso');
+		if (sso) {
+			try {
+				const decodedUser = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(sso)))));
+				if (decodedUser && decodedUser.token) {
+					localStorage.setItem('currentUser', JSON.stringify(decodedUser));
+				}
+				const url = window.location.protocol + "//" + window.location.host + window.location.pathname;
+				window.history.replaceState({ path: url }, '', url);
+			} catch (e) {
+				console.error('SSO parsing error:', e);
+			}
+		}
+
 		let user = JSON.parse(localStorage.getItem('currentUser'));
 		if (user) {
 		  this.currentUser = user;

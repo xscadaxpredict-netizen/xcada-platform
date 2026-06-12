@@ -4,7 +4,7 @@
     "hmi": {},
     "server": {
         "id": "0",
-        "name": "FUXA Server",
+        "name": "XCADA Server",
         "type": "FuxaServer",
         "property": {}
     }

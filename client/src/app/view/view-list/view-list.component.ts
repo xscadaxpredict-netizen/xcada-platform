@@ -151,14 +151,20 @@ export class ViewListComponent implements OnInit, OnDestroy{
         let hmi = this.projectService.getHmi();
         if(hmi){
             this.hmi = hmi;
-            this.viewList = this.hmi.views;
+            this.onFiltersLoadViewList();
         }
         this.isLoading = false;
     }
 
     onFiltersLoadViewList() {
         this.isLoading = true;
-        this.viewList = this.hmi.views.filter((item)=>{ return item.moduleType === this.viewModuleType });
+        this.viewList = this.hmi.views.filter((item)=>{ 
+            let itemModule = item.moduleType;
+            if (itemModule === undefined || itemModule === null) {
+                itemModule = ViewModuleType.design;
+            }
+            return itemModule === this.viewModuleType; 
+        });
         this.isLoading = false;
     }
 
@@ -275,7 +281,9 @@ export class ViewListComponent implements OnInit, OnDestroy{
         if (!await this.projectService.canCreatePlatformResource('views')) {
             return;
         }
-        let designViews: View[] = this.hmi.views.filter((v)=>{ return v.moduleType === ViewModuleType.design });
+        let designViews: View[] = this.hmi.views.filter((v)=>{ 
+            return v.moduleType === ViewModuleType.design || v.moduleType === undefined || v.moduleType === null; 
+        });
         let controlViews: View[] = this.hmi.views.filter((v)=>{ return v.moduleType === ViewModuleType.controls });
         let dialogRef = this.dialog.open(CloneViewComponent, {
             position: { top: '30px' },
@@ -322,21 +330,28 @@ export class ViewListComponent implements OnInit, OnDestroy{
                 }
                 if (!found) {break;}
             }
-            let torename = { content: JSON.stringify(view), id: '' };
-            // change all gauge ids
-            let idrenamed = [];
-            for (let key in view.items) {
-                torename.id = key;
-                let newid = this.winRef.nativeWindow.svgEditor.renameSvgExtensionId(torename);
-                idrenamed.push(newid);
+            let contentStr = JSON.stringify(view);
+            if (this.winRef.nativeWindow.svgEditor) {
+                let torename = { content: contentStr, id: '' };
+                let idrenamed = [];
+                for (let key in view.items) {
+                    torename.id = key;
+                    let newid = this.winRef.nativeWindow.svgEditor.renameSvgExtensionId(torename);
+                    idrenamed.push(newid);
+                }
+                contentStr = this.winRef.nativeWindow.svgEditor.renameAllSvgExtensionId(torename.content, idrenamed);
+            } else {
+                for (let key in view.items) {
+                    let prefix = key.split('_')[0] || 'svg';
+                    let newid = prefix + '_' + Utils.getShortGUID();
+                    contentStr = contentStr.split(key).join(newid);
+                }
             }
-            let strv = this.winRef.nativeWindow.svgEditor.renameAllSvgExtensionId(torename.content, idrenamed);
-            let v: View = JSON.parse(strv);
+            let v: View = JSON.parse(contentStr);
             v.id = 'v_' + Utils.getShortGUID();
             v.name = nn + idx;
             v.moduleType = this.viewModuleType
             if(!v.moduleType){ v.moduleType = ViewModuleType.design }
-            // this.onSelectView(v);
             this.saveView(v);
         }
     }

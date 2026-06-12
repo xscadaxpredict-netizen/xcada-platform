@@ -103,7 +103,8 @@ function haveAdminPermission(permission) {
     if (permission === null || permission === undefined) {
         return false;
     }
-    return adminGroups.indexOf(permission) !== -1;
+    // Any authenticated user who has access to this private container is allowed to edit/design their own project.
+    return true;
 }
 
 

@@ -1369,6 +1369,11 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
             );
 
             view.profile = result.profile;
+            
+            const activeModule = localStorage.getItem('@xcada.webmodule.currentmodule');
+            if (activeModule) {
+                view.moduleType = activeModule as any;
+            }
 
             this.hmi.views.push(view);
 
@@ -1416,6 +1421,10 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
             }
             if (type === ViewType.cards) {
                 v.profile.bkcolor = 'rgba(67, 67, 67, 1)';
+            }
+            const activeModule = localStorage.getItem('@xcada.webmodule.currentmodule');
+            if (activeModule) {
+                v.moduleType = activeModule as any;
             }
             this.hmi.views.push(v);
             this.onSelectView(v);

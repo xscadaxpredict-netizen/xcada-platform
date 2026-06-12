@@ -23,6 +23,7 @@ export class EditorViewsListComponent {
     @Output() selected: EventEmitter<View> = new EventEmitter<View>();
     @Output() viewPropertyChanged: EventEmitter<View> = new EventEmitter<View>();
     @Output() cloneView: EventEmitter<View> = new EventEmitter<View>();
+    @Output() viewsChange: EventEmitter<View[]> = new EventEmitter<View[]>();
 
     currentView: View = null;
 
@@ -68,6 +69,8 @@ export class EditorViewsListComponent {
                 for (var i = 0; i < this.views.length; i++) {
                     if (this.views[i].id === view.id) {
                         this.views.splice(i, 1);
+                        this.views = [...this.views];
+                        this.viewsChange.emit(this.views);
                         if (i > 0 && i < this.views.length) {
                             toselect = this.views[i];
                         }
