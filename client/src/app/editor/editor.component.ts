@@ -229,6 +229,8 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
     panelEventOpenState: boolean;
     panelMarkerOpenState: boolean;
     panelHyperlinkOpenState: boolean;
+
+    private isSavingViewContent = false;
     gaugeSettingsHide: boolean = false;
     gaugeSettingsLock: boolean = false;
 
@@ -973,6 +975,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
      * @param event svg element
      */
     private onSelectedElement(elems) {
+        if (this.isSavingViewContent) return;
         this.selectedElement = null;
         try {
             // to remove some strange effects
@@ -1804,9 +1807,14 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
         dialogRef.afterClosed().subscribe(result => {
             if (result) {
                 callback(result.settings);
+                this.isSavingViewContent = true;
+                if (this.currentView) {
+                    this.currentView.svgcontent = this.getContent();
+                }
                 this.saveView(this.currentView);
                 this.gaugesManager.initInEditor(result.settings, this.resolver, this.viewContainerRef, elementWithLanguageText);
                 this.checkSvgElementsMap(true);
+                setTimeout(() => { this.isSavingViewContent = false; }, 500);
             }
         });
     }
@@ -1852,7 +1860,12 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
                         Utils.changeAttributeValue(gaSettings, 'variableId', tagIdRef.srcId, tagIdRef.destId);
                     });
                 });
+                this.isSavingViewContent = true;
+                if (this.currentView) {
+                    this.currentView.svgcontent = this.getContent();
+                }
                 this.saveView(this.currentView);
+                setTimeout(() => { this.isSavingViewContent = false; }, 500);
             }
         });
     }
@@ -1860,14 +1873,22 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
     onGaugeDialogChanged(settings: any) {
         if (settings) {
             this.setGaugeSettings(settings);
+            this.isSavingViewContent = true;
+            if (this.currentView) {
+                this.currentView.svgcontent = this.getContent();
+            }
             this.saveView(this.currentView);
             let result_gauge = this.gaugesManager.initInEditor(settings, this.resolver, this.viewContainerRef);
             if (result_gauge?.element && result_gauge.element.id !== settings.id) {
                 // by init a path we need to change the id
                 delete this.currentView.items[settings.id];
                 settings.id = result_gauge.element.id;
+                if (this.currentView) {
+                    this.currentView.svgcontent = this.getContent();
+                }
                 this.saveView(this.currentView);
             }
+            setTimeout(() => { this.isSavingViewContent = false; }, 500);
         }
     }
 

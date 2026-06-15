@@ -22030,6 +22030,7 @@ let EditorComponent = class EditorComponent {
   panelEventOpenState;
   panelMarkerOpenState;
   panelHyperlinkOpenState;
+  isSavingViewContent = false;
   gaugeSettingsHide = false;
   gaugeSettingsLock = false;
   dashboard;
@@ -22678,6 +22679,7 @@ let EditorComponent = class EditorComponent {
    * @param event svg element
    */
   onSelectedElement(elems) {
+    if (this.isSavingViewContent) return;
     this.selectedElement = null;
     try {
       // to remove some strange effects
@@ -23504,9 +23506,16 @@ let EditorComponent = class EditorComponent {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         callback(result.settings);
+        this.isSavingViewContent = true;
+        if (this.currentView) {
+          this.currentView.svgcontent = this.getContent();
+        }
         this.saveView(this.currentView);
         this.gaugesManager.initInEditor(result.settings, this.resolver, this.viewContainerRef, elementWithLanguageText);
         this.checkSvgElementsMap(true);
+        setTimeout(() => {
+          this.isSavingViewContent = false;
+        }, 500);
       }
     });
   }
@@ -23555,21 +23564,38 @@ let EditorComponent = class EditorComponent {
             _helpers_utils__WEBPACK_IMPORTED_MODULE_11__.Utils.changeAttributeValue(gaSettings, 'variableId', tagIdRef.srcId, tagIdRef.destId);
           });
         });
+        this.isSavingViewContent = true;
+        if (this.currentView) {
+          this.currentView.svgcontent = this.getContent();
+        }
         this.saveView(this.currentView);
+        setTimeout(() => {
+          this.isSavingViewContent = false;
+        }, 500);
       }
     });
   }
   onGaugeDialogChanged(settings) {
     if (settings) {
       this.setGaugeSettings(settings);
+      this.isSavingViewContent = true;
+      if (this.currentView) {
+        this.currentView.svgcontent = this.getContent();
+      }
       this.saveView(this.currentView);
       let result_gauge = this.gaugesManager.initInEditor(settings, this.resolver, this.viewContainerRef);
       if (result_gauge?.element && result_gauge.element.id !== settings.id) {
         // by init a path we need to change the id
         delete this.currentView.items[settings.id];
         settings.id = result_gauge.element.id;
+        if (this.currentView) {
+          this.currentView.svgcontent = this.getContent();
+        }
         this.saveView(this.currentView);
       }
+      setTimeout(() => {
+        this.isSavingViewContent = false;
+      }, 500);
     }
   }
   getGaugeTitle(type) {
