@@ -69,7 +69,6 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       const hmi = this.projectService.getHmi();
       if (hmi) {
         this.checkSettings();
-        // ✅ Dynamically add Simulation menu if layout exists
         if (this.sidenavComponent && hmi.layout) {
           this.sidenavComponent.setLayout(hmi.layout);
         }
@@ -79,7 +78,6 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
         this.checkSettings();
         this.applyCustomCss();
 
-        // ✅ Set layout to sidenav so Simulation menu is added dynamically
         if (this.sidenavComponent && load?.layout) {
           this.sidenavComponent.setLayout(load.layout);
         }

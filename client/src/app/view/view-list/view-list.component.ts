@@ -17,6 +17,7 @@ import { HmiService } from '../../_services/hmi.service';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { EditNameComponent, EditNameData } from '../../gui-helpers/edit-name/edit-name.component';
 import { CloneViewComponent } from '../clone-views-dialog/clone-views-dialog.component';
+import { ImportViewDialogComponent } from '../../editor/editor-views-list/import-view-dialog.component';
 import { WindowRef } from '../../_helpers/windowref';
 
 @Component({
@@ -35,6 +36,7 @@ export class ViewListComponent implements OnInit, OnDestroy{
     subscriptionLoad: Subscription;
     renderSvg: SafeHtml;
     currentView: View;
+    @ViewChild('viewFileImportInput', {static: false}) viewFileImportInput: any;
     private destroy = new Subject<void>(); 
 
     constructor(
@@ -273,8 +275,21 @@ export class ViewListComponent implements OnInit, OnDestroy{
         return this.sanitizer.bypassSecurityTrustHtml(svgContent);
     }
 
+    private getPlatformBaseUrl() {
+        let hostname = window.location.hostname;
+        hostname = hostname.replace(/^(p|project)-[a-zA-Z0-9_-]+\./i, '');
+        let port = window.location.port ? ':' + window.location.port : '';
+        return window.location.protocol + "//" + hostname + port;
+    }
+
     onProjects(){
-        this.router.navigate(['/projects']);
+        if (window.opener) {
+            window.opener.location.href = this.getPlatformBaseUrl() + "/platform/projects";
+            window.close();
+            window.location.href = this.getPlatformBaseUrl() + "/platform/projects";
+        } else {
+            window.location.href = this.getPlatformBaseUrl() + "/platform/projects";
+        }
     }
 
     async onSelectCloneView(){
@@ -382,6 +397,73 @@ export class ViewListComponent implements OnInit, OnDestroy{
     private saveView(view: View, notify = false) {
         this.projectService.setView(view, notify);
         this.onFiltersLoadViewList();
+    }
+
+    isDesignModule(): boolean {
+        return this.viewModuleType === ViewModuleType.design || this.viewModuleType === undefined || this.viewModuleType === null;
+    }
+
+    onImportView() {
+        let dialogRef = this.dialog.open(ImportViewDialogComponent, {
+            position: { top: '60px' }
+        });
+
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                if (result.type === 'file') {
+                    let ele = document.getElementById('viewFileUpload') as HTMLElement;
+                    ele.click();
+                } else if (result.type === 'blueprint' && result.blueprint) {
+                    this.importBlueprint(result.blueprint);
+                }
+            }
+        });
+    }
+
+    importBlueprint(view: any) {
+        if (this.projectService.verifyView(view)) {
+            let idx = 1;
+            let startname = view.name;
+            let existView = null;
+            while (existView = this.hmi.views.find((v) => v.name === view.name)) {
+                view.name = startname + '_' + idx++;
+            }
+            view.id = 'v_' + Utils.getShortGUID();
+            view.moduleType = this.viewModuleType;
+            if(!view.moduleType){ view.moduleType = ViewModuleType.design }
+            this.hmi.views.push(view);
+            this.saveView(view);
+        }
+    }
+
+    onViewFileChangeListener(event) {
+        let text = [];
+        let files = event.srcElement.files;
+        let input = event.target;
+        let reader = new FileReader();
+        reader.onload = (data) => {
+            let view = JSON.parse(reader.result.toString());
+            if (this.projectService.verifyView(view)) {
+                let idx = 1;
+                let startname = view.name;
+                let existView = null;
+                while (existView = this.hmi.views.find((v) => v.name === view.name)) {
+                    view.name = startname + '_' + idx++;
+                }
+                view.id = 'v_' + Utils.getShortGUID();
+                view.moduleType = this.viewModuleType;
+                if(!view.moduleType){ view.moduleType = ViewModuleType.design }
+                this.hmi.views.push(view);
+                this.saveView(view);
+            }
+        };
+
+        reader.onerror = function() {
+            let msg = 'Unable to read ' + input.files[0];
+            alert(msg);
+        };
+        reader.readAsText(input.files[0]);
+        this.viewFileImportInput.nativeElement.value = null;
     }
 }
 

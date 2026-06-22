@@ -98,17 +98,9 @@ export class ChartPropertyComponent implements OnInit, OnDestroy {
         if (this.chartCtrl.value) {
             this.property.id = this.chartCtrl.value.id;
         }
-        this.onPropChanged.emit(this.data.settings);
-
-        this.data.settings.property = <GaugeChartProperty>{
-            id: null,
-            type: this.chartViewValue,
-            options: JSON.parse(JSON.stringify(this.options)),
-            events: this.property.events
-        };
-        if (this.chartCtrl.value) {
-            this.data.settings.property.id = this.chartCtrl.value.id;
-        }
+        this.property.type = this.chartViewValue;
+        this.property.options = JSON.parse(JSON.stringify(this.options));
+        this.data.settings.property = this.property;
         this.onPropChanged.emit(this.data.settings);
     }
 

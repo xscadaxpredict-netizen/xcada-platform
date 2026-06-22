@@ -21,7 +21,7 @@
     "header.edit-users": "Users settings",
     "header.edit-alarms": "Alarms settings",
     "header.edit-texts": "Texts settings",
-    "header.help": "FUXA Help",
+    "header.help": "XCADA Help",
     "header.help-tutorial": "Tutorial",
     "header.help-info": "About",
     "header.change-thema": "Switch Theme (beta)",
@@ -30,11 +30,13 @@
 
     "project.name": "Project name",
 
-    "sidenav.title": "FUXA",
+    "sidenav.title": "XCADA",
 
-    "tutorial.title": "FUXA Tutorial",
+    "report.title": "XCADA by xpredict",
 
-    "dlg.info-title": "FUXA",
+    "tutorial.title": "XCADA Tutorial",
+
+    "dlg.info-title": "XCADA",
 
     "dlg.layout-title": "Layout settings",
     "dlg.layout-general": "General",
@@ -1391,7 +1393,7 @@
     "script.template-getHistoricalTagsoptions-tooltip": "Code template to get Historical Tags values.",
 
     "client.script-access-title": "Client Scripts access",
-    "client.script-access-info": "Configure access to system functions from the frontend (e.g. widgets) via window.fuxaScriptAPI.",
+    "client.script-access-info": "Configure access to system functions from the frontend (e.g. widgets) via window.xcadaScriptAPI.",
 
     "reports.list-title": "Reports settings",
     "reports.list-name": "Name",
@@ -1438,7 +1440,7 @@
     "report.tags-table-setlabel": "Set Label",
     "report.table-alignitem": "Align",
     "report.table-delitem": "Delete column",
-    "report.item-daterange": "Data range",
+    "report.title-version": "XCADA by xpredict",
     "report.item-daterange-none": "None",
     "report.item-daterange-day": "Last day (0-24)",
     "report.item-daterange-week": "Last week (Monday-Sunday)",

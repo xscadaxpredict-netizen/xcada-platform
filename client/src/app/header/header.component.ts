@@ -286,6 +286,69 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
             this.headerPanel.editProjectPanel = true;
         }
     }
+
+    onNavigateToModule() {
+        if (window.confirm("Do you want to save your work before leaving?")) {
+            this.projectService.save().subscribe(() => {
+                this.router.navigate(['/viewList']);
+            });
+        } else {
+            this.router.navigate(['/viewList']);
+        }
+    }
+
+    onNavigateToProject() {
+        if (window.confirm("Do you want to save your work before leaving?")) {
+            this.projectService.save().subscribe(() => {
+                this.performNavigateToProject();
+            });
+        } else {
+            this.performNavigateToProject();
+        }
+    }
+
+    private getPlatformBaseUrl() {
+        let hostname = window.location.hostname;
+        // Strip 'p-' or 'project-' prefix
+        hostname = hostname.replace(/^(p|project)-[a-zA-Z0-9_-]+\./i, '');
+        let port = window.location.port ? ':' + window.location.port : '';
+        return window.location.protocol + "//" + hostname + port;
+    }
+
+    private performNavigateToProject() {
+        if (window.opener) {
+            window.opener.location.href = this.getPlatformBaseUrl() + "/platform/projects";
+            window.close();
+            // Fallback in case window.close() is blocked
+            window.location.href = this.getPlatformBaseUrl() + "/platform/projects";
+        } else {
+            window.location.href = this.getPlatformBaseUrl() + "/platform/projects";
+        }
+    }
+
+    onLogout() {
+        if (window.confirm("Are you sure you want to log out?")) {
+            if (window.confirm("Do you want to save your work before logging out?")) {
+                this.projectService.save().subscribe(() => {
+                    this.performLogout();
+                });
+            } else {
+                this.performLogout();
+            }
+        }
+    }
+
+    private performLogout() {
+        localStorage.removeItem('currentUser'); // Clear local session if any
+        if (window.opener) {
+            window.opener.location.href = this.getPlatformBaseUrl() + "/login";
+            window.close();
+            // Fallback in case window.close() is blocked
+            window.location.href = this.getPlatformBaseUrl() + "/login";
+        } else {
+            window.location.href = this.getPlatformBaseUrl() + "/login";
+        }
+    }
 }
 
 

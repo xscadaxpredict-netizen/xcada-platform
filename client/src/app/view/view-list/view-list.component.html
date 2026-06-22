@@ -16,8 +16,10 @@
                 <mat-menu #mainmenu="matMenu" class="leftbar-item-menu header-menu" yPosition="below" [overlapTrigger]="false">
                     <button mat-menu-item (click)="onProjects()">{{ 'viewList-views-projects' | translate }}</button>
                     <button mat-menu-item (click)="onSelectModule()">{{ 'viewList.views-module-selection' | translate }}</button>
-                    <button mat-menu-item (click)="onSelectCloneView()">{{ 'viewList.views-clone' | translate }}</button>
+                    <button mat-menu-item *ngIf="!isDesignModule()" (click)="onSelectCloneView()">Clone View</button>
+                    <button mat-menu-item *ngIf="isDesignModule()" (click)="onImportView()">Import</button>
                 </mat-menu>
+                <input type="file" #viewFileImportInput style="display: none" id="viewFileUpload" (change)="onViewFileChangeListener($event)" accept=".json" />
             </div>
         </header>
         <div class="status status--loading" *ngIf="isLoading">

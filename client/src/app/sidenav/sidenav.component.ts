@@ -97,19 +97,6 @@ export class SidenavComponent implements AfterContentChecked {
                     }
                 });
             });
-
-            // ✅ Add Simulation menu item if it’s not already in the list
-            const alreadyHasSimulation = this.layout.navigation.items
-                .some(i => i.view === 'simulationpage');
-
-            if (!alreadyHasSimulation) {
-                this.layout.navigation.items.push({
-                    id: Utils.getShortGUID(),
-                    text: 'Simulation',
-                    icon: 'science',   // any Angular Material icon
-                    view: 'simulationpage'
-                } as NaviItem);
-            }
         }
     }
 }

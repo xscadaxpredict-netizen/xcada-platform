@@ -14,7 +14,7 @@ import { AddCustomAttrDialogComponent } from './add-custom-attr-dialog/add-custo
 
 
 import { ProjectService, SaveMode } from '../_services/project.service';
-import { Hmi, View, GaugeSettings, SelElement, LayoutSettings, ViewType, ISvgElement, GaugeProperty, DocProfile } from '../_models/hmi';
+import { Hmi, View, GaugeSettings, SelElement, LayoutSettings, ViewType, ISvgElement, GaugeProperty, DocProfile, ViewModuleType } from '../_models/hmi';
 import { WindowRef } from '../_helpers/windowref';
 import { GaugePropertyComponent, GaugeDialogType, GaugePropertyData } from '../gauges/gauge-property/gauge-property.component';
 
@@ -194,6 +194,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
     colorFill = this.colorDefault.fill;
     colorStroke = this.colorDefault.stroke;
     currentView: View = null;
+    currentModuleType: ViewModuleType;
     hmi: Hmi = new Hmi();// = {_id: '', name: '', networktype: '', ipaddress: '', maskaddress: '' };
     currentMode = '';
     setModeParam: string | any;
@@ -345,6 +346,9 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
      * Init Save Project event and clear gauge memory (to manage event signal/gauge)
      */
     ngOnInit() {
+
+        let cModule = localStorage.getItem('@xcada.webmodule.currentmodule');
+        this.currentModuleType = cModule ? parseInt(cModule, 10) : ViewModuleType.design;
 
         try {
             this.subscriptionSave = this.projectService.onSaveCurrent.subscribe((mode: SaveMode) => {
@@ -1548,6 +1552,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
                 view.name = startname + '_' + idx++;
             }
             view.id = 'v_' + Utils.getShortGUID();
+            view.moduleType = this.currentModuleType;
             this.hmi.views.push(view);
             this.onSelectView(view);
             this.saveView(this.currentView);
@@ -1573,6 +1578,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
                     view.name = startname + '_' + idx++;
                 }
                 view.id = 'v_' + Utils.getShortGUID();
+                view.moduleType = this.currentModuleType;
                 this.hmi.views.push(view);
                 this.onSelectView(view);
                 this.saveView(this.currentView);

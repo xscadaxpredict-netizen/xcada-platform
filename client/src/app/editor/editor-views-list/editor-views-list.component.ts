@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { View, ViewType } from '../../_models/hmi';
+import { View, ViewType, ViewModuleType } from '../../_models/hmi';
 import { TranslateService } from '@ngx-translate/core';
 import { ConfirmDialogComponent, ConfirmDialogData } from '../../gui-helpers/confirm-dialog/confirm-dialog.component';
 import { MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
@@ -20,6 +20,7 @@ export class EditorViewsListComponent {
     @Input('select') set select(view: View) {
         this.currentView = view;
     };
+    @Input() moduleType: ViewModuleType;
     @Output() selected: EventEmitter<View> = new EventEmitter<View>();
     @Output() viewPropertyChanged: EventEmitter<View> = new EventEmitter<View>();
     @Output() cloneView: EventEmitter<View> = new EventEmitter<View>();
@@ -45,7 +46,13 @@ export class EditorViewsListComponent {
     }
 
     getViewsSorted() {
-        return this.views.sort((a, b) => {
+        return this.views.filter(v => {
+            let mType = v.moduleType;
+            if (mType === undefined || mType === null) mType = ViewModuleType.design;
+            let currentMType = this.moduleType;
+            if (currentMType === undefined || currentMType === null) currentMType = ViewModuleType.design;
+            return mType == currentMType; // == used deliberately in case string vs enum
+        }).sort((a, b) => {
             if (a.name > b.name) { return 1; }
             return -1;
         });

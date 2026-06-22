@@ -84,6 +84,7 @@
                         (changeEnd)="savePanelState()">
                         <app-editor-views-list [(views)]="hmi.views"
                                                [select]="currentView"
+                                               [moduleType]="currentModuleType"
                                                (selected)="onSelectView($event, false)"
                                                (viewPropertyChanged)="onViewPropertyChanged($event)"
                                                (cloneView)="onCloneView($event)">
