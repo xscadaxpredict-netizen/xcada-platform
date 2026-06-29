@@ -315,6 +315,10 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
         return window.location.protocol + "//" + hostname + port;
     }
 
+    onNavigateToAnalytics() {
+        this.router.navigate(['/analytics']);
+    }
+
     private performNavigateToProject() {
         if (window.opener) {
             window.opener.location.href = this.getPlatformBaseUrl() + "/platform/projects";

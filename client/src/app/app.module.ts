@@ -245,6 +245,7 @@ import { ProjectsListComponent } from './projects/projects-list/projects-list.co
 import { ViewListComponent } from './view/view-list/view-list.component';
 import { ModuleComponent } from './module/module.component';
 import { CloneViewComponent } from './view/clone-views-dialog/clone-views-dialog.component';
+import { AnalyticsDashboardComponent } from './analytics/analytics.component';
 // import { MatToolbarModule } from '@angular/material/toolbar';
 
 
@@ -271,6 +272,7 @@ export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
         ReferenceViewerComponent,
         ViewListComponent,
         ModuleComponent,
+        AnalyticsDashboardComponent,
 
         BomModalComponent, 
         HidrecComponent,

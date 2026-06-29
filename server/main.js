@@ -338,6 +338,8 @@ app.use('/users', express.static(settings.httpStatic));
 app.use('/view', express.static(settings.httpStatic));
 app.use('/projects', express.static(settings.httpStatic));
 app.use('/viewList', express.static(settings.httpStatic));
+app.use('/mapsLocations', express.static(settings.httpStatic));
+app.use('/analytics', express.static(settings.httpStatic));
 app.use('/' + settings.httpUploadFileStatic, express.static(settings.uploadFileDir));
 app.use('/_images', express.static(settings.imagesFileDir));
 app.use('/_widgets', (req, res, next) => {

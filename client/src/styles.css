@@ -129,6 +129,28 @@ body {
     background-color: white;
 }
 
+/* ── Analytics page: override all white backgrounds globally ── */
+body.analytics-page,
+body.analytics-page html {
+    background-color: #0d0e15 !important;
+}
+
+body.analytics-page .container,
+body.analytics-page .mat-app-background {
+    background-color: #0d0e15 !important;
+}
+
+/* ── Analytics page: override white backgrounds globally ── */
+body:has(.work-analytics),
+html:has(.work-analytics) {
+    background-color: #0d0e15 !important;
+}
+
+.work-analytics ~ * .mat-app-background,
+.container:has(.work-analytics) {
+    background-color: #0d0e15 !important;
+}
+
 /* Read-only select gauge is "disabled". Make sure browser does not "dim" it */
 select:disabled {
     opacity: 1;

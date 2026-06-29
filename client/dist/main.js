@@ -12894,6 +12894,645 @@ var AlarmShowType;
 
 /***/ }),
 
+/***/ 69548:
+/*!**************************************************!*\
+  !*** ./src/app/analytics/analytics.component.ts ***!
+  \**************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AnalyticsDashboardComponent: () => (/* binding */ AnalyticsDashboardComponent)
+/* harmony export */ });
+/* harmony import */ var _analytics_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./analytics.component.html?ngResource */ 2810);
+/* harmony import */ var _analytics_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./analytics.component.css?ngResource */ 83187);
+/* harmony import */ var _analytics_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_analytics_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var _analytics_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./analytics.service */ 70930);
+var __decorate = undefined && undefined.__decorate || function (decorators, target, key, desc) {
+  var c = arguments.length,
+    r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc,
+    d;
+  if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+  return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = undefined && undefined.__metadata || function (k, v) {
+  if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+
+
+
+
+let AnalyticsDashboardComponent = class AnalyticsDashboardComponent {
+  explorerService;
+  cdr;
+  chartContainer;
+  // ── Connection ──────────────────────────────────────────────────────────
+  showConnectionForm = false;
+  isConnected = false;
+  isTesting = false;
+  connectionError = '';
+  editConn = {
+    url: '',
+    token: '',
+    org: '',
+    bucket: ''
+  };
+  // ── Schema ──────────────────────────────────────────────────────────────
+  measurements = [];
+  selectedMeasurements = [];
+  groups = [];
+  selectedGroups = [];
+  tags = [];
+  selectedTags = [];
+  // Detected schema keys
+  groupKey = 'group';
+  tagKey = 'tag';
+  // ── View state ──────────────────────────────────────────────────────────
+  chartType = 'graph';
+  isLoading = false;
+  hasData = false;
+  errorMsg = '';
+  // ── Time range ──────────────────────────────────────────────────────────
+  timePresets = [{
+    label: 'Past 1h',
+    ms: 1 * 60 * 60 * 1000
+  }, {
+    label: 'Past 6h',
+    ms: 6 * 60 * 60 * 1000
+  }, {
+    label: 'Past 24h',
+    ms: 24 * 60 * 60 * 1000
+  }, {
+    label: 'Past 7d',
+    ms: 7 * 24 * 60 * 60 * 1000
+  }, {
+    label: 'Past 30d',
+    ms: 30 * 24 * 60 * 60 * 1000
+  }];
+  selectedPreset = this.timePresets[2];
+  isCustomRange = false;
+  customFrom = '';
+  customTo = '';
+  // ── Aggregation options ─────────────────────────────────────────────────
+  aggregationWindows = [{
+    label: 'Auto',
+    value: 'auto'
+  }, {
+    label: 'Raw (No Agg)',
+    value: 'raw'
+  }, {
+    label: '1 min',
+    value: '1m'
+  }, {
+    label: '5 min',
+    value: '5m'
+  }, {
+    label: '10 min',
+    value: '10m'
+  }, {
+    label: '30 min',
+    value: '30m'
+  }, {
+    label: '1 hour',
+    value: '1h'
+  }, {
+    label: '3 hours',
+    value: '3h'
+  }, {
+    label: '6 hours',
+    value: '6h'
+  }, {
+    label: '12 hours',
+    value: '12h'
+  }, {
+    label: '1 day',
+    value: '1d'
+  }];
+  aggregationFns = [{
+    label: 'Mean',
+    value: 'mean'
+  }, {
+    label: 'Max',
+    value: 'max'
+  }, {
+    label: 'Min',
+    value: 'min'
+  }, {
+    label: 'Last',
+    value: 'last'
+  }, {
+    label: 'Sum',
+    value: 'sum'
+  }];
+  selectedWindow = 'auto';
+  selectedFn = 'mean';
+  rawRowLimit = 10000;
+  // result meta (from backend)
+  resultMeta = null;
+  currentRawOffset = 0;
+  canLoadMore = false;
+  currentRawData = {};
+  // ── Chart state ─────────────────────────────────────────────────────────
+  uplotInstance = null;
+  chartData = null;
+  tableData = [];
+  displayedColumns = ['time'];
+  stats = {};
+  SERIES_COLORS = ['#00a3ff', '#3cb44b', '#ffe119', '#f58231', '#911eb4', '#46f0f0', '#f032e6', '#e6194b', '#ff6b6b', '#a05195', '#2f9e44', '#f3b700'];
+  constructor(explorerService, cdr) {
+    this.explorerService = explorerService;
+    this.cdr = cdr;
+    const now = new Date();
+    const dayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+    this.customTo = this._toDatetimeLocal(now);
+    this.customFrom = this._toDatetimeLocal(dayAgo);
+  }
+  ngOnInit() {
+    if (this.explorerService.connection) {
+      this.editConn = {
+        ...this.explorerService.connection
+      };
+      this._verifyAndLoad();
+    } else {
+      this.showConnectionForm = true;
+    }
+  }
+  ngOnDestroy() {
+    this._destroyChart();
+  }
+  // ── Connection ──────────────────────────────────────────────────────────
+  testConnection() {
+    this.isTesting = true;
+    this.connectionError = '';
+    this.explorerService.testConnection(this.editConn).subscribe(result => {
+      this.isTesting = false;
+      this.explorerService.saveConnection(this.editConn);
+      this.isConnected = true;
+      this.showConnectionForm = false;
+      this.measurements = result.measurements || [];
+      if (this.measurements.length > 0) this.toggleMeasurement(this.measurements[0]);
+    }, err => {
+      this.isTesting = false;
+      this.connectionError = err?.error?.message || 'Connection failed. Check URL, token, org, and bucket.';
+    });
+  }
+  disconnectAndReconfigure() {
+    this.explorerService.clearConnection();
+    this._resetState();
+    this.showConnectionForm = true;
+    this.connectionError = '';
+  }
+  _verifyAndLoad() {
+    this.explorerService.getMeasurements().subscribe(data => {
+      this.isConnected = true;
+      this.showConnectionForm = false;
+      this.measurements = data || [];
+      if (this.measurements.length > 0) this.toggleMeasurement(this.measurements[0]);
+    }, () => {
+      this.isConnected = false;
+      this.showConnectionForm = true;
+      this.connectionError = 'Saved connection failed. Please re-enter credentials.';
+    });
+  }
+  _resetState() {
+    this.isConnected = false;
+    this.measurements = [];
+    this.groups = [];
+    this.tags = [];
+    this.selectedMeasurements = [];
+    this.selectedGroups = [];
+    this.selectedTags = [];
+    this.hasData = false;
+    this.chartData = null;
+    this.resultMeta = null;
+    this.groupKey = 'group';
+    this.tagKey = 'tag';
+    this._destroyChart();
+  }
+  // ── Schema navigation ───────────────────────────────────────────────────
+  toggleMeasurement(m) {
+    const idx = this.selectedMeasurements.indexOf(m);
+    if (idx > -1) this.selectedMeasurements.splice(idx, 1);else this.selectedMeasurements.push(m);
+    this.groups = [];
+    this.selectedGroups = [];
+    this.tags = [];
+    this.selectedTags = [];
+    if (this.selectedMeasurements.length === 0) return;
+    // Use the first measurement to detect the schema layout
+    const refMeas = this.selectedMeasurements[0];
+    // 1. Detect schema keys first
+    this.explorerService.getSchema(refMeas).subscribe(schema => {
+      this.groupKey = schema?.groupKey || 'group';
+      this.tagKey = schema?.tagKey || 'tag';
+      // 2. Fetch groups using detected groupKey for ALL selected measurements
+      this.explorerService.getGroups(this.selectedMeasurements, this.groupKey).subscribe(data => {
+        this.groups = data?.groups || data || [];
+      }, () => {
+        this.groups = [];
+      });
+    }, () => {
+      // Fallback
+      this.groupKey = 'group';
+      this.tagKey = 'tag';
+      this.explorerService.getGroups(this.selectedMeasurements, 'group').subscribe(data => {
+        this.groups = data?.groups || data || [];
+      }, () => {
+        this.groups = [];
+      });
+    });
+  }
+  toggleGroup(g) {
+    const idx = this.selectedGroups.indexOf(g);
+    if (idx > -1) this.selectedGroups.splice(idx, 1);else this.selectedGroups.push(g);
+    this.tags = [];
+    this.selectedTags = [];
+    if (this.selectedGroups.length === 0) return;
+    this.explorerService.getTags(this.selectedMeasurements, this.groupKey, this.tagKey, this.selectedGroups).subscribe(data => {
+      this.tags = data || [];
+      this.selectedTags = this.selectedTags.filter(t => this.tags.includes(t));
+    }, () => {
+      this.tags = [];
+    });
+  }
+  toggleTag(tag) {
+    const idx = this.selectedTags.indexOf(tag);
+    if (idx > -1) this.selectedTags.splice(idx, 1);else this.selectedTags.push(tag);
+  }
+  // ── Time range ──────────────────────────────────────────────────────────
+  selectPreset(p) {
+    this.selectedPreset = p;
+    this.isCustomRange = false;
+  }
+  selectCustom() {
+    this.selectedPreset = null;
+    this.isCustomRange = true;
+  }
+  _getTimeRange() {
+    if (this.isCustomRange) {
+      return {
+        from: new Date(this.customFrom).getTime(),
+        to: new Date(this.customTo).getTime()
+      };
+    }
+    const to = Date.now();
+    return {
+      from: to - this.selectedPreset.ms,
+      to
+    };
+  }
+  // ── Tab switching ───────────────────────────────────────────────────────
+  switchView(type) {
+    this.chartType = type;
+    if (type === 'graph' && this.chartData) setTimeout(() => this._renderChart(), 100);
+  }
+  // ── Submit ──────────────────────────────────────────────────────────────
+  submit() {
+    if (this.selectedMeasurements.length === 0 || this.selectedTags.length === 0) return;
+    this.isLoading = true;
+    this.errorMsg = '';
+    this.resultMeta = null;
+    this.currentRawOffset = 0;
+    this.canLoadMore = false;
+    this.currentRawData = {};
+    const {
+      from,
+      to
+    } = this._getTimeRange();
+    this.explorerService.queryData(this.selectedMeasurements, this.selectedGroups, this.selectedTags, this.groupKey, this.tagKey, from, to, {
+      every: this.selectedWindow,
+      fn: this.selectedFn,
+      rowLimit: this.rawRowLimit,
+      offset: this.currentRawOffset
+    }).subscribe(resp => {
+      this.isLoading = false;
+      const data = resp.data || resp; // handle both shaped & legacy response
+      this.currentRawData = data;
+      this.resultMeta = resp.meta || null;
+      this.canLoadMore = this.selectedWindow === 'raw' && resp.meta?.totalPoints > 0;
+      this._buildChartData(data);
+      this._processTableData(data);
+      this._computeStats(data);
+      this.displayedColumns = ['time', ...this.selectedTags];
+      this.hasData = true;
+      this.cdr.detectChanges();
+      if (this.chartType === 'graph') setTimeout(() => this._renderChart(), 100);
+    }, err => {
+      this.isLoading = false;
+      this.errorMsg = err?.error?.message || 'Query failed. Please check your selection.';
+      console.error('Query failed', err);
+    });
+  }
+  loadMoreRaw() {
+    if (this.selectedWindow !== 'raw') return;
+    this.isLoading = true;
+    this.currentRawOffset += this.rawRowLimit;
+    const {
+      from,
+      to
+    } = this._getTimeRange();
+    this.explorerService.queryData(this.selectedMeasurements, this.selectedGroups, this.selectedTags, this.groupKey, this.tagKey, from, to, {
+      every: this.selectedWindow,
+      fn: this.selectedFn,
+      rowLimit: this.rawRowLimit,
+      offset: this.currentRawOffset
+    }).subscribe(resp => {
+      this.isLoading = false;
+      const newData = resp.data || resp;
+      this.resultMeta = resp.meta || null;
+      // Merge
+      let addedPoints = 0;
+      Object.keys(newData).forEach(tag => {
+        if (!this.currentRawData[tag]) this.currentRawData[tag] = [];
+        this.currentRawData[tag].push(...newData[tag]);
+        addedPoints += newData[tag].length;
+      });
+      this.canLoadMore = addedPoints > 0;
+      this._buildChartData(this.currentRawData);
+      this._processTableData(this.currentRawData);
+      this._computeStats(this.currentRawData);
+      this.cdr.detectChanges();
+      if (this.chartType === 'graph') setTimeout(() => this._renderChart(), 100);
+    }, err => {
+      this.isLoading = false;
+      this.errorMsg = err?.error?.message || 'Load more failed.';
+      this.currentRawOffset -= this.rawRowLimit; // Revert offset
+    });
+  }
+  // ── Chart (raw uPlot) ───────────────────────────────────────────────────
+  _buildChartData(data) {
+    const xmap = {};
+    const tsSet = new Set();
+    this.selectedTags.forEach(tag => {
+      (data[tag] || []).forEach(pt => {
+        const tSec = Math.floor(pt.dt / 1000);
+        tsSet.add(tSec);
+        if (!xmap[tSec]) xmap[tSec] = {};
+        xmap[tSec][tag] = pt.value;
+      });
+    });
+    const sortedTs = Array.from(tsSet).sort((a, b) => a - b);
+    const result = [sortedTs];
+    this.selectedTags.forEach(tag => {
+      result.push(sortedTs.map(t => xmap[t]?.[tag] !== undefined ? xmap[t][tag] : null));
+    });
+    this.chartData = result;
+  }
+  _renderChart() {
+    const el = this.chartContainer?.nativeElement;
+    if (!el || !this.chartData) return;
+    this._destroyChart();
+    el.innerHTML = '';
+    const w = el.clientWidth || 800;
+    const h = el.clientHeight || 400;
+    const fmtDate = uPlot.fmtDate('{YYYY}-{MM}-{DD} {HH}:{mm}:{ss}');
+    const series = [{
+      value: (_s, v) => v ? fmtDate(new Date(v * 1000)) : '--'
+    }, ...this.selectedTags.map((tag, i) => ({
+      label: tag,
+      stroke: this.SERIES_COLORS[i % this.SERIES_COLORS.length],
+      width: 2,
+      spanGaps: true
+    }))];
+    const opts = {
+      title: '',
+      width: w,
+      height: h - 4,
+      series,
+      axes: [{
+        stroke: '#8e91a1',
+        ticks: {
+          stroke: '#252530'
+        },
+        grid: {
+          stroke: '#252530',
+          width: 1
+        }
+      }, {
+        stroke: '#8e91a1',
+        ticks: {
+          stroke: '#252530'
+        },
+        grid: {
+          stroke: '#252530',
+          width: 1
+        }
+      }],
+      cursor: {
+        drag: {
+          x: true,
+          y: false
+        }
+      },
+      legend: {
+        show: true
+      }
+    };
+    try {
+      this.uplotInstance = new uPlot(opts, this.chartData, el);
+    } catch (e) {
+      console.error('uPlot render error', e);
+    }
+  }
+  _destroyChart() {
+    if (this.uplotInstance) {
+      try {
+        this.uplotInstance.destroy();
+      } catch {}
+      this.uplotInstance = null;
+    }
+  }
+  // ── Table & Stats ───────────────────────────────────────────────────────
+  _processTableData(data) {
+    const xmap = {};
+    const tsSet = new Set();
+    this.selectedTags.forEach(tag => {
+      (data[tag] || []).forEach(pt => {
+        tsSet.add(pt.dt);
+        if (!xmap[pt.dt]) xmap[pt.dt] = {
+          time: new Date(pt.dt).toLocaleString()
+        };
+        xmap[pt.dt][tag] = pt.value;
+      });
+    });
+    this.tableData = Array.from(tsSet).sort((a, b) => b - a).map(t => xmap[t]);
+  }
+  _computeStats(data) {
+    this.stats = {};
+    this.selectedTags.forEach(tag => {
+      const vals = (data[tag] || []).map(p => p.value).filter(v => v !== null && !isNaN(v));
+      if (vals.length > 0) {
+        this.stats[tag] = {
+          min: Math.min(...vals),
+          max: Math.max(...vals),
+          avg: vals.reduce((a, b) => a + b, 0) / vals.length,
+          last: vals[vals.length - 1],
+          count: vals.length
+        };
+      }
+    });
+  }
+  exportCSV() {
+    let csv = ['Time', ...this.selectedTags].join(',') + '\n';
+    this.tableData.forEach(row => {
+      csv += `"${row.time}",` + this.selectedTags.map(t => row[t] !== undefined ? row[t] : '').join(',') + '\n';
+    });
+    const blob = new Blob([csv], {
+      type: 'text/csv'
+    });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'explorer.csv';
+    a.click();
+    window.URL.revokeObjectURL(url);
+  }
+  _toDatetimeLocal(d) {
+    const pad = n => n.toString().padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+  static ctorParameters = () => [{
+    type: _analytics_service__WEBPACK_IMPORTED_MODULE_2__.InfluxExplorerService
+  }, {
+    type: _angular_core__WEBPACK_IMPORTED_MODULE_3__.ChangeDetectorRef
+  }];
+  static propDecorators = {
+    chartContainer: [{
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_3__.ViewChild,
+      args: ['chartContainer', {
+        static: false
+      }]
+    }]
+  };
+};
+AnalyticsDashboardComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_3__.Component)({
+  selector: 'app-analytics',
+  template: _analytics_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
+  styles: [(_analytics_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default())]
+}), __metadata("design:paramtypes", [_analytics_service__WEBPACK_IMPORTED_MODULE_2__.InfluxExplorerService, _angular_core__WEBPACK_IMPORTED_MODULE_3__.ChangeDetectorRef])], AnalyticsDashboardComponent);
+
+
+/***/ }),
+
+/***/ 70930:
+/*!************************************************!*\
+  !*** ./src/app/analytics/analytics.service.ts ***!
+  \************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   InfluxExplorerService: () => (/* binding */ InfluxExplorerService)
+/* harmony export */ });
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/common/http */ 54860);
+var __decorate = undefined && undefined.__decorate || function (decorators, target, key, desc) {
+  var c = arguments.length,
+    r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc,
+    d;
+  if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+  return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = undefined && undefined.__metadata || function (k, v) {
+  if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+
+
+const STORAGE_KEY = 'xcada.influx-explorer.connection';
+let InfluxExplorerService = class InfluxExplorerService {
+  http;
+  _connection = null;
+  constructor(http) {
+    this.http = http;
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        this._connection = JSON.parse(saved);
+      } catch {}
+    }
+  }
+  get connection() {
+    return this._connection;
+  }
+  saveConnection(conn) {
+    this._connection = conn;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(conn));
+  }
+  clearConnection() {
+    this._connection = null;
+    localStorage.removeItem(STORAGE_KEY);
+  }
+  testConnection(conn) {
+    return this.http.post('/api/influx-explorer/test', conn);
+  }
+  getMeasurements() {
+    return this.http.get('/api/influx-explorer/measurements', {
+      params: this._buildParams()
+    });
+  }
+  getSchema(measurement) {
+    return this.http.get('/api/influx-explorer/schema', {
+      params: this._buildParams({
+        measurement
+      })
+    });
+  }
+  getGroups(measurements, groupKey) {
+    return this.http.get('/api/influx-explorer/groups', {
+      params: this._buildParams({
+        measurements: JSON.stringify(measurements),
+        groupKey
+      })
+    });
+  }
+  getTags(measurements, groupKey, tagKey, groups) {
+    return this.http.get('/api/influx-explorer/tags', {
+      params: this._buildParams({
+        measurements: JSON.stringify(measurements),
+        groupKey,
+        tagKey,
+        groups: JSON.stringify(groups)
+      })
+    });
+  }
+  queryData(measurements, groups, tags, groupKey, tagKey, from, to, opts) {
+    return this.http.get('/api/influx-explorer/query', {
+      params: this._buildParams({
+        measurements: JSON.stringify(measurements),
+        groups: JSON.stringify(groups),
+        tags: JSON.stringify(tags),
+        groupKey,
+        tagKey,
+        from: from.toString(),
+        to: to.toString(),
+        every: opts.every,
+        fn: opts.fn,
+        rowLimit: (opts.rowLimit || 500).toString(),
+        offset: (opts.offset || 0).toString()
+      })
+    });
+  }
+  _buildParams(extra = {}) {
+    if (!this._connection) return new _angular_common_http__WEBPACK_IMPORTED_MODULE_0__.HttpParams();
+    let p = new _angular_common_http__WEBPACK_IMPORTED_MODULE_0__.HttpParams().set('url', this._connection.url).set('token', this._connection.token).set('org', this._connection.org).set('bucket', this._connection.bucket);
+    Object.entries(extra).forEach(([k, v]) => {
+      p = p.set(k, v);
+    });
+    return p;
+  }
+  static ctorParameters = () => [{
+    type: _angular_common_http__WEBPACK_IMPORTED_MODULE_0__.HttpClient
+  }];
+};
+InfluxExplorerService = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_1__.Injectable)({
+  providedIn: 'root'
+}), __metadata("design:paramtypes", [_angular_common_http__WEBPACK_IMPORTED_MODULE_0__.HttpClient])], InfluxExplorerService);
+
+
+/***/ }),
+
 /***/ 66401:
 /*!**********************************!*\
   !*** ./src/app/app.component.ts ***!
@@ -12908,15 +13547,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./app.component.html?ngResource */ 33383);
 /* harmony import */ var _app_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./app.component.css?ngResource */ 56715);
 /* harmony import */ var _app_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_app_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/core */ 61699);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/common */ 26575);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/router */ 27947);
-/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @ngx-translate/core */ 21916);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs */ 7835);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 59016);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 13738);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 81891);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 13379);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/common */ 26575);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/router */ 27947);
+/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @ngx-translate/core */ 21916);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 7835);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 59016);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 13738);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! rxjs */ 81891);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! rxjs */ 13379);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs/operators */ 74520);
 /* harmony import */ var _environments_environment__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../environments/environment */ 20553);
 /* harmony import */ var _services_project_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./_services/project.service */ 57610);
 /* harmony import */ var _services_settings_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./_services/settings.service */ 22044);
@@ -12934,6 +13574,7 @@ var __decorate = undefined && undefined.__decorate || function (decorators, targ
 var __metadata = undefined && undefined.__metadata || function (k, v) {
   if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
+
 
 
 
@@ -12979,10 +13620,22 @@ let AppComponent = class AppComponent {
   ngOnInit() {
     console.log(`XSCADA v${_environments_environment__WEBPACK_IMPORTED_MODULE_2__.environment.version}`);
     this.heartbeatService.startHeartbeatPolling();
+    // Add/remove 'analytics-page' class on body for dark-theme override
+    this.router.events.pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_9__.filter)(e => e instanceof _angular_router__WEBPACK_IMPORTED_MODULE_10__.NavigationEnd)).subscribe(e => {
+      if (e.urlAfterRedirects.startsWith('/analytics')) {
+        this.document.body.classList.add('analytics-page');
+      } else {
+        this.document.body.classList.remove('analytics-page');
+      }
+    });
+    // also check on first load
+    if (this.location.path().startsWith('/analytics')) {
+      this.document.body.classList.add('analytics-page');
+    }
     // capture events for the token refresh
     const inactivityDuration = 1 * 60 * 1000;
-    const activity$ = (0,rxjs__WEBPACK_IMPORTED_MODULE_9__.merge)((0,rxjs__WEBPACK_IMPORTED_MODULE_10__.fromEvent)(document, 'click'), (0,rxjs__WEBPACK_IMPORTED_MODULE_10__.fromEvent)(document, 'touchstart'));
-    activity$.pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_11__.tap)(() => this.heartbeatService.setActivity(true)), (0,rxjs__WEBPACK_IMPORTED_MODULE_12__.switchMap)(() => (0,rxjs__WEBPACK_IMPORTED_MODULE_13__.interval)(inactivityDuration))).subscribe(() => {
+    const activity$ = (0,rxjs__WEBPACK_IMPORTED_MODULE_11__.merge)((0,rxjs__WEBPACK_IMPORTED_MODULE_12__.fromEvent)(document, 'click'), (0,rxjs__WEBPACK_IMPORTED_MODULE_12__.fromEvent)(document, 'touchstart'));
+    activity$.pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_13__.tap)(() => this.heartbeatService.setActivity(true)), (0,rxjs__WEBPACK_IMPORTED_MODULE_14__.switchMap)(() => (0,rxjs__WEBPACK_IMPORTED_MODULE_15__.interval)(inactivityDuration))).subscribe(() => {
       this.heartbeatService.setActivity(false);
     });
   }
@@ -13062,6 +13715,9 @@ let AppComponent = class AppComponent {
     if (route.startsWith('/view')) {
       return 'work-void';
     }
+    if (route.startsWith('/analytics')) {
+      return 'work-analytics';
+    }
     return this.isHidden() ? 'work-home' : 'work-editor';
   }
   showDevNavigation() {
@@ -13097,11 +13753,11 @@ let AppComponent = class AppComponent {
   static ctorParameters = () => [{
     type: Document,
     decorators: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_14__.Inject,
-      args: [_angular_common__WEBPACK_IMPORTED_MODULE_15__.DOCUMENT]
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_16__.Inject,
+      args: [_angular_common__WEBPACK_IMPORTED_MODULE_17__.DOCUMENT]
     }]
   }, {
-    type: _angular_router__WEBPACK_IMPORTED_MODULE_16__.Router
+    type: _angular_router__WEBPACK_IMPORTED_MODULE_10__.Router
   }, {
     type: _services_app_service__WEBPACK_IMPORTED_MODULE_6__.AppService
   }, {
@@ -13109,34 +13765,34 @@ let AppComponent = class AppComponent {
   }, {
     type: _services_settings_service__WEBPACK_IMPORTED_MODULE_4__.SettingsService
   }, {
-    type: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_17__.TranslateService
+    type: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_18__.TranslateService
   }, {
     type: _services_heartbeat_service__WEBPACK_IMPORTED_MODULE_7__.HeartbeatService
   }, {
-    type: _angular_core__WEBPACK_IMPORTED_MODULE_14__.ChangeDetectorRef
+    type: _angular_core__WEBPACK_IMPORTED_MODULE_16__.ChangeDetectorRef
   }, {
-    type: _angular_common__WEBPACK_IMPORTED_MODULE_15__.Location
+    type: _angular_common__WEBPACK_IMPORTED_MODULE_17__.Location
   }];
   static propDecorators = {
     fabmenu: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_14__.ViewChild,
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_16__.ViewChild,
       args: ['fabmenu', {
         static: false
       }]
     }],
     sidenavComponent: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_14__.ViewChild,
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_16__.ViewChild,
       args: [_sidenav_sidenav_component__WEBPACK_IMPORTED_MODULE_8__.SidenavComponent, {
         static: false
       }]
     }]
   };
 };
-AppComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_14__.Component)({
+AppComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_16__.Component)({
   selector: 'app-root',
   template: _app_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
   styles: [(_app_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default())]
-}), __metadata("design:paramtypes", [Document, _angular_router__WEBPACK_IMPORTED_MODULE_16__.Router, _services_app_service__WEBPACK_IMPORTED_MODULE_6__.AppService, _services_project_service__WEBPACK_IMPORTED_MODULE_3__.ProjectService, _services_settings_service__WEBPACK_IMPORTED_MODULE_4__.SettingsService, _ngx_translate_core__WEBPACK_IMPORTED_MODULE_17__.TranslateService, _services_heartbeat_service__WEBPACK_IMPORTED_MODULE_7__.HeartbeatService, _angular_core__WEBPACK_IMPORTED_MODULE_14__.ChangeDetectorRef, _angular_common__WEBPACK_IMPORTED_MODULE_15__.Location])], AppComponent);
+}), __metadata("design:paramtypes", [Document, _angular_router__WEBPACK_IMPORTED_MODULE_10__.Router, _services_app_service__WEBPACK_IMPORTED_MODULE_6__.AppService, _services_project_service__WEBPACK_IMPORTED_MODULE_3__.ProjectService, _services_settings_service__WEBPACK_IMPORTED_MODULE_4__.SettingsService, _ngx_translate_core__WEBPACK_IMPORTED_MODULE_18__.TranslateService, _services_heartbeat_service__WEBPACK_IMPORTED_MODULE_7__.HeartbeatService, _angular_core__WEBPACK_IMPORTED_MODULE_16__.ChangeDetectorRef, _angular_common__WEBPACK_IMPORTED_MODULE_17__.Location])], AppComponent);
 
 
 /***/ }),
@@ -13154,18 +13810,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   createTranslateLoader: () => (/* binding */ createTranslateLoader),
 /* harmony export */   myCustomTooltipDefaults: () => (/* binding */ myCustomTooltipDefaults)
 /* harmony export */ });
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_211__ = __webpack_require__(/*! @angular/core */ 61699);
-/* harmony import */ var _angular_platform_browser__WEBPACK_IMPORTED_MODULE_213__ = __webpack_require__(/*! @angular/platform-browser */ 36480);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_214__ = __webpack_require__(/*! @angular/forms */ 28849);
-/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_215__ = __webpack_require__(/*! @angular/common/http */ 54860);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_212__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var _angular_platform_browser__WEBPACK_IMPORTED_MODULE_214__ = __webpack_require__(/*! @angular/platform-browser */ 36480);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_215__ = __webpack_require__(/*! @angular/forms */ 28849);
+/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_216__ = __webpack_require__(/*! @angular/common/http */ 54860);
 /* harmony import */ var _material_module__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./material.module */ 29099);
-/* harmony import */ var _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_216__ = __webpack_require__(/*! @angular/platform-browser/animations */ 24987);
-/* harmony import */ var ngx_color_picker__WEBPACK_IMPORTED_MODULE_217__ = __webpack_require__(/*! ngx-color-picker */ 64710);
-/* harmony import */ var ngx_toastr__WEBPACK_IMPORTED_MODULE_219__ = __webpack_require__(/*! ngx-toastr */ 37240);
-/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_220__ = __webpack_require__(/*! @ngx-translate/core */ 21916);
-/* harmony import */ var _ngx_translate_http_loader__WEBPACK_IMPORTED_MODULE_210__ = __webpack_require__(/*! @ngx-translate/http-loader */ 26930);
-/* harmony import */ var angular2_draggable__WEBPACK_IMPORTED_MODULE_218__ = __webpack_require__(/*! angular2-draggable */ 81349);
-/* harmony import */ var _ctrl_ngx_codemirror__WEBPACK_IMPORTED_MODULE_223__ = __webpack_require__(/*! @ctrl/ngx-codemirror */ 67476);
+/* harmony import */ var _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_217__ = __webpack_require__(/*! @angular/platform-browser/animations */ 24987);
+/* harmony import */ var ngx_color_picker__WEBPACK_IMPORTED_MODULE_218__ = __webpack_require__(/*! ngx-color-picker */ 64710);
+/* harmony import */ var ngx_toastr__WEBPACK_IMPORTED_MODULE_220__ = __webpack_require__(/*! ngx-toastr */ 37240);
+/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_221__ = __webpack_require__(/*! @ngx-translate/core */ 21916);
+/* harmony import */ var _ngx_translate_http_loader__WEBPACK_IMPORTED_MODULE_211__ = __webpack_require__(/*! @ngx-translate/http-loader */ 26930);
+/* harmony import */ var angular2_draggable__WEBPACK_IMPORTED_MODULE_219__ = __webpack_require__(/*! angular2-draggable */ 81349);
+/* harmony import */ var _ctrl_ngx_codemirror__WEBPACK_IMPORTED_MODULE_224__ = __webpack_require__(/*! @ctrl/ngx-codemirror */ 67476);
 /* harmony import */ var _gui_helpers_daterangepicker__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./gui-helpers/daterangepicker */ 76699);
 /* harmony import */ var _app_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./app.component */ 66401);
 /* harmony import */ var _app_routing__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./app.routing */ 70034);
@@ -13283,13 +13939,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _gauges_controls_html_switch_html_switch_property_html_switch_property_component__WEBPACK_IMPORTED_MODULE_115__ = __webpack_require__(/*! ./gauges/controls/html-switch/html-switch-property/html-switch-property.component */ 38710);
 /* harmony import */ var _gui_helpers_ngx_uplot_ngx_uplot_component__WEBPACK_IMPORTED_MODULE_116__ = __webpack_require__(/*! ./gui-helpers/ngx-uplot/ngx-uplot.component */ 75261);
 /* harmony import */ var _gauges_controls_html_chart_chart_uplot_chart_uplot_component__WEBPACK_IMPORTED_MODULE_117__ = __webpack_require__(/*! ./gauges/controls/html-chart/chart-uplot/chart-uplot.component */ 21047);
-/* harmony import */ var angular_gridster2__WEBPACK_IMPORTED_MODULE_221__ = __webpack_require__(/*! angular-gridster2 */ 52562);
+/* harmony import */ var angular_gridster2__WEBPACK_IMPORTED_MODULE_222__ = __webpack_require__(/*! angular-gridster2 */ 52562);
 /* harmony import */ var _helpers_auth_interceptor__WEBPACK_IMPORTED_MODULE_118__ = __webpack_require__(/*! ./_helpers/auth-interceptor */ 39464);
 /* harmony import */ var _gauges_controls_html_graph_graph_bar_graph_bar_component__WEBPACK_IMPORTED_MODULE_119__ = __webpack_require__(/*! ./gauges/controls/html-graph/graph-bar/graph-bar.component */ 69225);
 /* harmony import */ var _gauges_controls_html_graph_graph_pie_graph_pie_component__WEBPACK_IMPORTED_MODULE_120__ = __webpack_require__(/*! ./gauges/controls/html-graph/graph-pie/graph-pie.component */ 17361);
 /* harmony import */ var _gauges_controls_html_graph_graph_property_graph_property_component__WEBPACK_IMPORTED_MODULE_121__ = __webpack_require__(/*! ./gauges/controls/html-graph/graph-property/graph-property.component */ 50892);
 /* harmony import */ var _gauges_controls_html_graph_graph_base_graph_base_component__WEBPACK_IMPORTED_MODULE_122__ = __webpack_require__(/*! ./gauges/controls/html-graph/graph-base/graph-base.component */ 62160);
-/* harmony import */ var ng2_charts__WEBPACK_IMPORTED_MODULE_222__ = __webpack_require__(/*! ng2-charts */ 46673);
+/* harmony import */ var ng2_charts__WEBPACK_IMPORTED_MODULE_223__ = __webpack_require__(/*! ng2-charts */ 46673);
 /* harmony import */ var _gauges_controls_html_iframe_iframe_property_iframe_property_component__WEBPACK_IMPORTED_MODULE_123__ = __webpack_require__(/*! ./gauges/controls/html-iframe/iframe-property/iframe-property.component */ 70083);
 /* harmony import */ var _gauges_controls_html_table_table_property_table_property_component__WEBPACK_IMPORTED_MODULE_124__ = __webpack_require__(/*! ./gauges/controls/html-table/table-property/table-property.component */ 24191);
 /* harmony import */ var _gauges_controls_html_table_table_customizer_table_customizer_component__WEBPACK_IMPORTED_MODULE_125__ = __webpack_require__(/*! ./gauges/controls/html-table/table-customizer/table-customizer.component */ 24908);
@@ -13312,7 +13968,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _services_toast_notifier_service__WEBPACK_IMPORTED_MODULE_142__ = __webpack_require__(/*! ./_services/toast-notifier.service */ 50243);
 /* harmony import */ var _services_my_file_service__WEBPACK_IMPORTED_MODULE_143__ = __webpack_require__(/*! ./_services/my-file.service */ 59944);
 /* harmony import */ var _editor_tags_ids_config_tags_ids_config_component__WEBPACK_IMPORTED_MODULE_144__ = __webpack_require__(/*! ./editor/tags-ids-config/tags-ids-config.component */ 90936);
-/* harmony import */ var _angular_material_legacy_tooltip__WEBPACK_IMPORTED_MODULE_224__ = __webpack_require__(/*! @angular/material/legacy-tooltip */ 60702);
+/* harmony import */ var _angular_material_legacy_tooltip__WEBPACK_IMPORTED_MODULE_225__ = __webpack_require__(/*! @angular/material/legacy-tooltip */ 60702);
 /* harmony import */ var _gauges_controls_html_image_html_image_component__WEBPACK_IMPORTED_MODULE_145__ = __webpack_require__(/*! ./gauges/controls/html-image/html-image.component */ 44841);
 /* harmony import */ var _gui_helpers_ngx_scheduler_ngx_scheduler_component__WEBPACK_IMPORTED_MODULE_146__ = __webpack_require__(/*! ./gui-helpers/ngx-scheduler/ngx-scheduler.component */ 18782);
 /* harmony import */ var _gauges_gauge_property_flex_device_tag_flex_device_tag_component__WEBPACK_IMPORTED_MODULE_147__ = __webpack_require__(/*! ./gauges/gauge-property/flex-device-tag/flex-device-tag.component */ 63866);
@@ -13371,7 +14027,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _device_adapter_device_adapter_service__WEBPACK_IMPORTED_MODULE_200__ = __webpack_require__(/*! ./device-adapter/device-adapter.service */ 24299);
 /* harmony import */ var _gauges_controls_html_video_video_property_video_property_component__WEBPACK_IMPORTED_MODULE_201__ = __webpack_require__(/*! ./gauges/controls/html-video/video-property/video-property.component */ 82385);
 /* harmony import */ var _editor_add_custom_attr_dialog_add_custom_attr_dialog_component__WEBPACK_IMPORTED_MODULE_202__ = __webpack_require__(/*! ./editor/add-custom-attr-dialog/add-custom-attr-dialog.component */ 16114);
-/* harmony import */ var _angular_material_dialog__WEBPACK_IMPORTED_MODULE_212__ = __webpack_require__(/*! @angular/material/dialog */ 17401);
+/* harmony import */ var _angular_material_dialog__WEBPACK_IMPORTED_MODULE_213__ = __webpack_require__(/*! @angular/material/dialog */ 17401);
 /* harmony import */ var _editor_bom_bom_selector_component__WEBPACK_IMPORTED_MODULE_203__ = __webpack_require__(/*! ./editor/bom/bom-selector.component */ 57429);
 /* harmony import */ var _editor_Reference_reference_component__WEBPACK_IMPORTED_MODULE_204__ = __webpack_require__(/*! ./editor/Reference/reference.component */ 74614);
 /* harmony import */ var _projects_new_project_new_project_component__WEBPACK_IMPORTED_MODULE_205__ = __webpack_require__(/*! ./projects/new-project/new-project.component */ 8555);
@@ -13379,6 +14035,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _view_view_list_view_list_component__WEBPACK_IMPORTED_MODULE_207__ = __webpack_require__(/*! ./view/view-list/view-list.component */ 14000);
 /* harmony import */ var _module_module_component__WEBPACK_IMPORTED_MODULE_208__ = __webpack_require__(/*! ./module/module.component */ 76903);
 /* harmony import */ var _view_clone_views_dialog_clone_views_dialog_component__WEBPACK_IMPORTED_MODULE_209__ = __webpack_require__(/*! ./view/clone-views-dialog/clone-views-dialog.component */ 85245);
+/* harmony import */ var _analytics_analytics_component__WEBPACK_IMPORTED_MODULE_210__ = __webpack_require__(/*! ./analytics/analytics.component */ 69548);
 // the start/root module that tells Angular how to assemble the application.
 var __decorate = undefined && undefined.__decorate || function (decorators, target, key, desc) {
   var c = arguments.length,
@@ -13615,9 +14272,10 @@ var __decorate = undefined && undefined.__decorate || function (decorators, targ
 
 
 
+
 // import { MatToolbarModule } from '@angular/material/toolbar';
 function createTranslateLoader(http) {
-  return new _ngx_translate_http_loader__WEBPACK_IMPORTED_MODULE_210__.TranslateHttpLoader(http, './assets/i18n/', '.json');
+  return new _ngx_translate_http_loader__WEBPACK_IMPORTED_MODULE_211__.TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
 const myCustomTooltipDefaults = {
   showDelay: 2000,
@@ -13625,29 +14283,29 @@ const myCustomTooltipDefaults = {
   touchendHideDelay: 500
 };
 let AppModule = class AppModule {};
-AppModule = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_211__.NgModule)({
+AppModule = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_212__.NgModule)({
   declarations: [_home_home_component__WEBPACK_IMPORTED_MODULE_5__.HomeComponent, _editor_editor_component__WEBPACK_IMPORTED_MODULE_14__.EditorComponent, _header_header_component__WEBPACK_IMPORTED_MODULE_6__.HeaderComponent, _sidenav_sidenav_component__WEBPACK_IMPORTED_MODULE_10__.SidenavComponent,
   // custom added,
-  _view_clone_views_dialog_clone_views_dialog_component__WEBPACK_IMPORTED_MODULE_209__.CloneViewComponent, _projects_new_project_new_project_component__WEBPACK_IMPORTED_MODULE_205__.NewProjectComponent, _projects_projects_list_projects_list_component__WEBPACK_IMPORTED_MODULE_206__.ProjectsListComponent, _editor_Reference_reference_component__WEBPACK_IMPORTED_MODULE_204__.ReferenceViewerComponent, _view_view_list_view_list_component__WEBPACK_IMPORTED_MODULE_207__.ViewListComponent, _module_module_component__WEBPACK_IMPORTED_MODULE_208__.ModuleComponent, _editor_bom_bom_selector_component__WEBPACK_IMPORTED_MODULE_203__.BomModalComponent, _gauges_controls_Hidrec_Components_hidrec_components__WEBPACK_IMPORTED_MODULE_13__.HidrecComponent, _gauges_gauge_property_flex_io_flex_io_component__WEBPACK_IMPORTED_MODULE_12__.FlexIoComponent, _landingpage_landing_component__WEBPACK_IMPORTED_MODULE_11__.LandingComponent, _iframe_iframe_component__WEBPACK_IMPORTED_MODULE_7__.IframeComponent, _app_component__WEBPACK_IMPORTED_MODULE_2__.AppComponent, _lab_lab_component__WEBPACK_IMPORTED_MODULE_32__.LabComponent, _device_device_component__WEBPACK_IMPORTED_MODULE_33__.DeviceComponent, _device_device_tag_selection_device_tag_selection_component__WEBPACK_IMPORTED_MODULE_152__.DeviceTagSelectionComponent, _device_tag_property_tag_property_edit_s7_tag_property_edit_s7_component__WEBPACK_IMPORTED_MODULE_156__.TagPropertyEditS7Component, _device_tag_property_tag_property_edit_server_tag_property_edit_server_component__WEBPACK_IMPORTED_MODULE_157__.TagPropertyEditServerComponent, _device_tag_property_tag_property_edit_modbus_tag_property_edit_modbus_component__WEBPACK_IMPORTED_MODULE_158__.TagPropertyEditModbusComponent, _device_tag_property_tag_property_edit_internal_tag_property_edit_internal_component__WEBPACK_IMPORTED_MODULE_159__.TagPropertyEditInternalComponent, _device_tag_property_tag_property_edit_opcua_tag_property_edit_opcua_component__WEBPACK_IMPORTED_MODULE_160__.TagPropertyEditOpcuaComponent, _device_tag_property_tag_property_edit_bacnet_tag_property_edit_bacnet_component__WEBPACK_IMPORTED_MODULE_161__.TagPropertyEditBacnetComponent, _device_tag_property_tag_property_edit_webapi_tag_property_edit_webapi_component__WEBPACK_IMPORTED_MODULE_162__.TagPropertyEditWebapiComponent, _device_tag_property_tag_property_edit_ethernetip_tag_property_edit_ethernetip_component__WEBPACK_IMPORTED_MODULE_163__.TagPropertyEditEthernetipComponent, _device_tag_property_tag_property_edit_adsclient_tag_property_edit_adsclient_component__WEBPACK_IMPORTED_MODULE_191__.TagPropertyEditADSclientComponent, _device_tag_property_tag_property_edit_gpio_tag_property_edit_gpio_component__WEBPACK_IMPORTED_MODULE_192__.TagPropertyEditGpioComponent, _device_tag_options_tag_options_component__WEBPACK_IMPORTED_MODULE_35__.TagOptionsComponent, _device_topic_property_topic_property_component__WEBPACK_IMPORTED_MODULE_36__.TopicPropertyComponent, _device_device_property_device_property_component__WEBPACK_IMPORTED_MODULE_34__.DevicePropertyComponent, _device_device_map_device_webapi_property_dialog_device_webapi_property_dialog_component__WEBPACK_IMPORTED_MODULE_136__.DeviceWebapiPropertyDialogComponent, _editor_layout_property_layout_property_component__WEBPACK_IMPORTED_MODULE_15__.LayoutPropertyComponent, _editor_tags_ids_config_tags_ids_config_component__WEBPACK_IMPORTED_MODULE_144__.TagsIdsConfigComponent, _editor_plugins_plugins_component__WEBPACK_IMPORTED_MODULE_16__.PluginsComponent, _editor_app_settings_app_settings_component__WEBPACK_IMPORTED_MODULE_17__.AppSettingsComponent, _editor_setup_setup_component__WEBPACK_IMPORTED_MODULE_18__.SetupComponent, _editor_layout_property_layout_menu_item_property_layout_menu_item_property_component__WEBPACK_IMPORTED_MODULE_178__.LayoutMenuItemPropertyComponent, _editor_layout_property_layout_header_item_property_layout_header_item_property_component__WEBPACK_IMPORTED_MODULE_179__.LayoutHeaderItemPropertyComponent, _device_device_list_device_list_component__WEBPACK_IMPORTED_MODULE_37__.DeviceListComponent, _device_device_map_device_map_component__WEBPACK_IMPORTED_MODULE_38__.DeviceMapComponent, _fuxa_view_fuxa_view_component__WEBPACK_IMPORTED_MODULE_39__.FuxaViewComponent, _fuxa_view_fuxa_view_dialog_fuxa_view_dialog_component__WEBPACK_IMPORTED_MODULE_151__.FuxaViewDialogComponent, _editor_view_property_view_property_component__WEBPACK_IMPORTED_MODULE_164__.ViewPropertyComponent, _editor_editor_component__WEBPACK_IMPORTED_MODULE_14__.DialogLinkProperty, _gui_helpers_edit_name_edit_name_component__WEBPACK_IMPORTED_MODULE_68__.EditNameComponent, _gui_helpers_edit_placeholder_edit_placeholder_component__WEBPACK_IMPORTED_MODULE_199__.EditPlaceholderComponent, _gui_helpers_confirm_dialog_confirm_dialog_component__WEBPACK_IMPORTED_MODULE_65__.ConfirmDialogComponent, _header_header_component__WEBPACK_IMPORTED_MODULE_6__.DialogInfo, _gui_helpers_daterange_dialog_daterange_dialog_component__WEBPACK_IMPORTED_MODULE_69__.DaterangeDialogComponent, _gauges_gauge_base_gauge_base_component__WEBPACK_IMPORTED_MODULE_79__.GaugeBaseComponent, _gauges_controls_html_input_html_input_component__WEBPACK_IMPORTED_MODULE_92__.HtmlInputComponent, _gauges_controls_html_button_html_button_component__WEBPACK_IMPORTED_MODULE_93__.HtmlButtonComponent, _gauges_controls_html_select_html_select_component__WEBPACK_IMPORTED_MODULE_94__.HtmlSelectComponent, _gauges_controls_html_chart_html_chart_component__WEBPACK_IMPORTED_MODULE_95__.HtmlChartComponent, _gauges_controls_html_graph_html_graph_component__WEBPACK_IMPORTED_MODULE_96__.HtmlGraphComponent, _gauges_controls_html_iframe_html_iframe_component__WEBPACK_IMPORTED_MODULE_97__.HtmlIframeComponent, _gauges_controls_html_image_html_image_component__WEBPACK_IMPORTED_MODULE_145__.HtmlImageComponent, _gauges_controls_html_bag_html_bag_component__WEBPACK_IMPORTED_MODULE_98__.HtmlBagComponent, _gauges_controls_gauge_progress_gauge_progress_component__WEBPACK_IMPORTED_MODULE_101__.GaugeProgressComponent, _gauges_controls_gauge_semaphore_gauge_semaphore_component__WEBPACK_IMPORTED_MODULE_102__.GaugeSemaphoreComponent, _gauges_gauge_property_gauge_property_component__WEBPACK_IMPORTED_MODULE_83__.GaugePropertyComponent, _gauges_gauge_property_permission_dialog_permission_dialog_component__WEBPACK_IMPORTED_MODULE_180__.PermissionDialogComponent, _gauges_gauge_property_action_properties_dialog_action_properties_dialog_component__WEBPACK_IMPORTED_MODULE_183__.ActionPropertiesDialogComponent, _editor_svg_selector_svg_selector_component__WEBPACK_IMPORTED_MODULE_137__.SvgSelectorComponent, _gauges_controls_html_chart_chart_property_chart_property_component__WEBPACK_IMPORTED_MODULE_84__.ChartPropertyComponent, _gauges_controls_html_bag_bag_property_bag_property_component__WEBPACK_IMPORTED_MODULE_110__.BagPropertyComponent, _gauges_controls_pipe_pipe_property_pipe_property_component__WEBPACK_IMPORTED_MODULE_111__.PipePropertyComponent, _gauges_controls_slider_slider_property_slider_property_component__WEBPACK_IMPORTED_MODULE_114__.SliderPropertyComponent, _gauges_controls_html_switch_html_switch_property_html_switch_property_component__WEBPACK_IMPORTED_MODULE_115__.HtmlSwitchPropertyComponent, _gauges_shapes_shapes_component__WEBPACK_IMPORTED_MODULE_105__.ShapesComponent, _gauges_shapes_proc_eng_proc_eng_component__WEBPACK_IMPORTED_MODULE_106__.ProcEngComponent, _gauges_shapes_ape_shapes_ape_shapes_component__WEBPACK_IMPORTED_MODULE_107__.ApeShapesComponent, _tester_tester_component__WEBPACK_IMPORTED_MODULE_41__.TesterComponent, _help_tutorial_tutorial_component__WEBPACK_IMPORTED_MODULE_56__.TutorialComponent, _gauges_gauge_property_flex_input_flex_input_component__WEBPACK_IMPORTED_MODULE_85__.FlexInputComponent, _gauges_gauge_property_flex_device_tag_flex_device_tag_component__WEBPACK_IMPORTED_MODULE_147__.FlexDeviceTagComponent, _gauges_gauge_property_flex_auth_flex_auth_component__WEBPACK_IMPORTED_MODULE_86__.FlexAuthComponent, _gauges_gauge_property_flex_head_flex_head_component__WEBPACK_IMPORTED_MODULE_87__.FlexHeadComponent, _gauges_gauge_property_flex_event_flex_event_component__WEBPACK_IMPORTED_MODULE_88__.FlexEventComponent, _gauges_gauge_property_flex_action_flex_action_component__WEBPACK_IMPORTED_MODULE_89__.FlexActionComponent, _gauges_gauge_property_flex_variable_flex_variable_component__WEBPACK_IMPORTED_MODULE_90__.FlexVariableComponent, _gauges_gauge_property_flex_variables_mapping_flex_variables_mapping_component__WEBPACK_IMPORTED_MODULE_81__.FlexVariablesMappingComponent, _gauges_gauge_property_flex_variable_map_flex_variable_map_component__WEBPACK_IMPORTED_MODULE_82__.FlexVariableMapComponent, _gauges_gauge_property_flex_widget_property_flex_widget_property_component__WEBPACK_IMPORTED_MODULE_170__.FlexWidgetPropertyComponent, _gauges_controls_value_value_component__WEBPACK_IMPORTED_MODULE_80__.ValueComponent, _directives_dialog_draggable_directive__WEBPACK_IMPORTED_MODULE_73__.DialogDraggableDirective, _helpers_utils__WEBPACK_IMPORTED_MODULE_58__.EnumToArrayPipe, _helpers_utils__WEBPACK_IMPORTED_MODULE_58__.EscapeHtmlPipe, _directives_ngx_draggable_directive__WEBPACK_IMPORTED_MODULE_75__.DraggableDirective, _directives_number_directive__WEBPACK_IMPORTED_MODULE_76__.NumberOnlyDirective, _directives_stop_input_propagation_directive__WEBPACK_IMPORTED_MODULE_139__.StopInputPropagationDirective, _directives_number_directive__WEBPACK_IMPORTED_MODULE_76__.NumberOrNullOnlyDirective, _gui_helpers_fab_button_ngx_fab_button_component__WEBPACK_IMPORTED_MODULE_62__.NgxFabButtonComponent, _gui_helpers_fab_button_ngx_fab_item_button_component__WEBPACK_IMPORTED_MODULE_63__.NgxFabItemButtonComponent, _gui_helpers_treetable_treetable_component__WEBPACK_IMPORTED_MODULE_64__.TreetableComponent, _gui_helpers_bitmask_bitmask_component__WEBPACK_IMPORTED_MODULE_70__.BitmaskComponent, _gui_helpers_sel_options_sel_options_component__WEBPACK_IMPORTED_MODULE_66__.SelOptionsComponent, _directives_lazyFor_directive__WEBPACK_IMPORTED_MODULE_77__.LazyForDirective, _gui_helpers_ngx_switch_ngx_switch_component__WEBPACK_IMPORTED_MODULE_67__.NgxSwitchComponent, _editor_chart_config_chart_config_component__WEBPACK_IMPORTED_MODULE_19__.ChartConfigComponent, _editor_graph_config_graph_config_component__WEBPACK_IMPORTED_MODULE_20__.GraphConfigComponent, _editor_card_config_card_config_component__WEBPACK_IMPORTED_MODULE_21__.CardConfigComponent, _alarms_alarm_list_alarm_list_component__WEBPACK_IMPORTED_MODULE_23__.AlarmListComponent, _alarms_alarm_view_alarm_view_component__WEBPACK_IMPORTED_MODULE_22__.AlarmViewComponent, _alarms_alarm_property_alarm_property_component__WEBPACK_IMPORTED_MODULE_24__.AlarmPropertyComponent, _notifications_notification_list_notification_list_component__WEBPACK_IMPORTED_MODULE_25__.NotificationListComponent, _notifications_notification_property_notification_property_component__WEBPACK_IMPORTED_MODULE_26__.NotificationPropertyComponent, _scripts_script_list_script_list_component__WEBPACK_IMPORTED_MODULE_27__.ScriptListComponent, _scripts_script_editor_script_editor_component__WEBPACK_IMPORTED_MODULE_28__.ScriptEditorComponent, _scripts_script_scheduling_script_scheduling_component__WEBPACK_IMPORTED_MODULE_29__.ScriptSchedulingComponent, _scripts_script_permission_script_permission_component__WEBPACK_IMPORTED_MODULE_30__.ScriptPermissionComponent, _scripts_script_mode_script_mode_component__WEBPACK_IMPORTED_MODULE_135__.ScriptModeComponent, _reports_report_list_report_list_component__WEBPACK_IMPORTED_MODULE_127__.ReportListComponent, _reports_report_editor_report_editor_component__WEBPACK_IMPORTED_MODULE_128__.ReportEditorComponent, _scripts_script_editor_script_editor_param_script_editor_param_component__WEBPACK_IMPORTED_MODULE_155__.ScriptEditorParamComponent, _language_language_text_list_language_text_list_component__WEBPACK_IMPORTED_MODULE_31__.LanguageTextListComponent, _logs_view_logs_view_component__WEBPACK_IMPORTED_MODULE_9__.LogsViewComponent, _gui_helpers_ngx_gauge_ngx_gauge_component__WEBPACK_IMPORTED_MODULE_108__.NgxGaugeComponent, _gui_helpers_ngx_nouislider_ngx_nouislider_component__WEBPACK_IMPORTED_MODULE_109__.NgxNouisliderComponent, _gui_helpers_ngx_scheduler_ngx_scheduler_component__WEBPACK_IMPORTED_MODULE_146__.NgxSchedulerComponent, _editor_chart_config_chart_line_property_chart_line_property_component__WEBPACK_IMPORTED_MODULE_177__.ChartLinePropertyComponent, _editor_graph_config_graph_source_edit_graph_source_edit_component__WEBPACK_IMPORTED_MODULE_171__.GraphSourceEditComponent, _users_users_component__WEBPACK_IMPORTED_MODULE_103__.UsersComponent, _users_users_roles_users_roles_component__WEBPACK_IMPORTED_MODULE_182__.UsersRolesComponent, _users_user_edit_user_edit_component__WEBPACK_IMPORTED_MODULE_150__.UserEditComponent, _users_users_role_edit_users_role_edit_component__WEBPACK_IMPORTED_MODULE_181__.UsersRoleEditComponent, _login_login_component__WEBPACK_IMPORTED_MODULE_104__.LoginComponent, _home_home_component__WEBPACK_IMPORTED_MODULE_5__.DialogUserInfo, _view_view_component__WEBPACK_IMPORTED_MODULE_8__.ViewComponent, _gui_helpers_ngx_uplot_ngx_uplot_component__WEBPACK_IMPORTED_MODULE_116__.NgxUplotComponent, _gauges_controls_html_chart_chart_uplot_chart_uplot_component__WEBPACK_IMPORTED_MODULE_117__.ChartUplotComponent, _cards_view_cards_view_component__WEBPACK_IMPORTED_MODULE_40__.CardsViewComponent, _gauges_controls_html_graph_graph_bar_graph_bar_component__WEBPACK_IMPORTED_MODULE_119__.GraphBarComponent, _gauges_controls_html_graph_graph_pie_graph_pie_component__WEBPACK_IMPORTED_MODULE_120__.GraphPieComponent, _gauges_controls_html_graph_graph_property_graph_property_component__WEBPACK_IMPORTED_MODULE_121__.GraphPropertyComponent, _gauges_controls_html_graph_graph_base_graph_base_component__WEBPACK_IMPORTED_MODULE_122__.GraphBaseComponent, _gauges_controls_html_iframe_iframe_property_iframe_property_component__WEBPACK_IMPORTED_MODULE_123__.IframePropertyComponent, _gauges_controls_html_table_table_property_table_property_component__WEBPACK_IMPORTED_MODULE_124__.TablePropertyComponent, _gauges_controls_html_table_table_customizer_table_customizer_component__WEBPACK_IMPORTED_MODULE_125__.TableCustomizerComponent, _gauges_controls_html_table_table_customizer_table_customizer_cell_edit_table_customizer_cell_edit_component__WEBPACK_IMPORTED_MODULE_173__.TableCustomizerCellEditComponent, _gauges_controls_html_table_table_alarms_table_alarms_component__WEBPACK_IMPORTED_MODULE_174__.TableAlarmsComponent, _gauges_controls_html_table_table_reports_table_reports_component__WEBPACK_IMPORTED_MODULE_175__.TableReportsComponent, _gauges_controls_html_table_data_table_data_table_component__WEBPACK_IMPORTED_MODULE_126__.DataTableComponent, _gui_helpers_range_number_range_number_component__WEBPACK_IMPORTED_MODULE_71__.RangeNumberComponent, _resources_lib_images_lib_images_component__WEBPACK_IMPORTED_MODULE_72__.LibImagesComponent, _resources_lib_widgets_lib_widgets_component__WEBPACK_IMPORTED_MODULE_172__.LibWidgetsComponent, _resources_kiosk_widgets_kiosk_widgets_component__WEBPACK_IMPORTED_MODULE_196__.KioskWidgetsComponent, _reports_report_editor_report_item_text_report_item_text_component__WEBPACK_IMPORTED_MODULE_130__.ReportItemTextComponent, _reports_report_editor_report_item_table_report_item_table_component__WEBPACK_IMPORTED_MODULE_131__.ReportItemTableComponent, _reports_report_editor_report_item_alarms_report_item_alarms_component__WEBPACK_IMPORTED_MODULE_133__.ReportItemAlarmsComponent, _reports_report_editor_report_item_chart_report_item_chart_component__WEBPACK_IMPORTED_MODULE_134__.ReportItemChartComponent, _gauges_controls_panel_panel_component__WEBPACK_IMPORTED_MODULE_148__.PanelComponent, _gauges_controls_panel_panel_property_panel_property_component__WEBPACK_IMPORTED_MODULE_149__.PanelPropertyComponent, _gui_helpers_webcam_player_webcam_player_component__WEBPACK_IMPORTED_MODULE_153__.WebcamPlayerComponent, _gui_helpers_webcam_player_webcam_player_dialog_webcam_player_dialog_component__WEBPACK_IMPORTED_MODULE_154__.WebcamPlayerDialogComponent, _directives_resize_directive__WEBPACK_IMPORTED_MODULE_165__.ResizeDirective, _editor_editor_views_list_editor_views_list_component__WEBPACK_IMPORTED_MODULE_166__.EditorViewsListComponent, _maps_maps_location_list_maps_location_list_component__WEBPACK_IMPORTED_MODULE_185__.MapsLocationListComponent, _maps_maps_location_property_maps_location_property_component__WEBPACK_IMPORTED_MODULE_187__.MapsLocationPropertyComponent, _maps_maps_view_maps_view_component__WEBPACK_IMPORTED_MODULE_188__.MapsViewComponent, _maps_maps_location_import_maps_location_import_component__WEBPACK_IMPORTED_MODULE_189__.MapsLocationImportComponent, _maps_maps_view_maps_fab_button_menu_maps_fab_button_menu_component__WEBPACK_IMPORTED_MODULE_190__.MapsFabButtonMenuComponent, _language_language_type_property_language_type_property_component__WEBPACK_IMPORTED_MODULE_193__.LanguageTypePropertyComponent, _language_language_text_property_language_text_property_component__WEBPACK_IMPORTED_MODULE_194__.LanguageTextPropertyComponent, _language_language_text_list_language_text_list_component__WEBPACK_IMPORTED_MODULE_31__.LanguageTextListComponent, _editor_client_script_access_client_script_access_component__WEBPACK_IMPORTED_MODULE_197__.ClientScriptAccessComponent, _device_tag_property_tag_property_edit_webcam_tag_property_edit_webcam_component__WEBPACK_IMPORTED_MODULE_198__.TagPropertyEditWebcamComponent, _gauges_controls_html_video_video_property_video_property_component__WEBPACK_IMPORTED_MODULE_201__.VideoPropertyComponent, _editor_add_custom_attr_dialog_add_custom_attr_dialog_component__WEBPACK_IMPORTED_MODULE_202__.AddCustomAttrDialogComponent, _editor_editor_views_list_export_view_dialog_component__WEBPACK_IMPORTED_MODULE_168__.ExportViewDialogComponent, _editor_editor_views_list_import_view_dialog_component__WEBPACK_IMPORTED_MODULE_169__.ImportViewDialogComponent],
-  imports: [_angular_material_dialog__WEBPACK_IMPORTED_MODULE_212__.MatDialogModule,
+  _view_clone_views_dialog_clone_views_dialog_component__WEBPACK_IMPORTED_MODULE_209__.CloneViewComponent, _projects_new_project_new_project_component__WEBPACK_IMPORTED_MODULE_205__.NewProjectComponent, _projects_projects_list_projects_list_component__WEBPACK_IMPORTED_MODULE_206__.ProjectsListComponent, _editor_Reference_reference_component__WEBPACK_IMPORTED_MODULE_204__.ReferenceViewerComponent, _view_view_list_view_list_component__WEBPACK_IMPORTED_MODULE_207__.ViewListComponent, _module_module_component__WEBPACK_IMPORTED_MODULE_208__.ModuleComponent, _analytics_analytics_component__WEBPACK_IMPORTED_MODULE_210__.AnalyticsDashboardComponent, _editor_bom_bom_selector_component__WEBPACK_IMPORTED_MODULE_203__.BomModalComponent, _gauges_controls_Hidrec_Components_hidrec_components__WEBPACK_IMPORTED_MODULE_13__.HidrecComponent, _gauges_gauge_property_flex_io_flex_io_component__WEBPACK_IMPORTED_MODULE_12__.FlexIoComponent, _landingpage_landing_component__WEBPACK_IMPORTED_MODULE_11__.LandingComponent, _iframe_iframe_component__WEBPACK_IMPORTED_MODULE_7__.IframeComponent, _app_component__WEBPACK_IMPORTED_MODULE_2__.AppComponent, _lab_lab_component__WEBPACK_IMPORTED_MODULE_32__.LabComponent, _device_device_component__WEBPACK_IMPORTED_MODULE_33__.DeviceComponent, _device_device_tag_selection_device_tag_selection_component__WEBPACK_IMPORTED_MODULE_152__.DeviceTagSelectionComponent, _device_tag_property_tag_property_edit_s7_tag_property_edit_s7_component__WEBPACK_IMPORTED_MODULE_156__.TagPropertyEditS7Component, _device_tag_property_tag_property_edit_server_tag_property_edit_server_component__WEBPACK_IMPORTED_MODULE_157__.TagPropertyEditServerComponent, _device_tag_property_tag_property_edit_modbus_tag_property_edit_modbus_component__WEBPACK_IMPORTED_MODULE_158__.TagPropertyEditModbusComponent, _device_tag_property_tag_property_edit_internal_tag_property_edit_internal_component__WEBPACK_IMPORTED_MODULE_159__.TagPropertyEditInternalComponent, _device_tag_property_tag_property_edit_opcua_tag_property_edit_opcua_component__WEBPACK_IMPORTED_MODULE_160__.TagPropertyEditOpcuaComponent, _device_tag_property_tag_property_edit_bacnet_tag_property_edit_bacnet_component__WEBPACK_IMPORTED_MODULE_161__.TagPropertyEditBacnetComponent, _device_tag_property_tag_property_edit_webapi_tag_property_edit_webapi_component__WEBPACK_IMPORTED_MODULE_162__.TagPropertyEditWebapiComponent, _device_tag_property_tag_property_edit_ethernetip_tag_property_edit_ethernetip_component__WEBPACK_IMPORTED_MODULE_163__.TagPropertyEditEthernetipComponent, _device_tag_property_tag_property_edit_adsclient_tag_property_edit_adsclient_component__WEBPACK_IMPORTED_MODULE_191__.TagPropertyEditADSclientComponent, _device_tag_property_tag_property_edit_gpio_tag_property_edit_gpio_component__WEBPACK_IMPORTED_MODULE_192__.TagPropertyEditGpioComponent, _device_tag_options_tag_options_component__WEBPACK_IMPORTED_MODULE_35__.TagOptionsComponent, _device_topic_property_topic_property_component__WEBPACK_IMPORTED_MODULE_36__.TopicPropertyComponent, _device_device_property_device_property_component__WEBPACK_IMPORTED_MODULE_34__.DevicePropertyComponent, _device_device_map_device_webapi_property_dialog_device_webapi_property_dialog_component__WEBPACK_IMPORTED_MODULE_136__.DeviceWebapiPropertyDialogComponent, _editor_layout_property_layout_property_component__WEBPACK_IMPORTED_MODULE_15__.LayoutPropertyComponent, _editor_tags_ids_config_tags_ids_config_component__WEBPACK_IMPORTED_MODULE_144__.TagsIdsConfigComponent, _editor_plugins_plugins_component__WEBPACK_IMPORTED_MODULE_16__.PluginsComponent, _editor_app_settings_app_settings_component__WEBPACK_IMPORTED_MODULE_17__.AppSettingsComponent, _editor_setup_setup_component__WEBPACK_IMPORTED_MODULE_18__.SetupComponent, _editor_layout_property_layout_menu_item_property_layout_menu_item_property_component__WEBPACK_IMPORTED_MODULE_178__.LayoutMenuItemPropertyComponent, _editor_layout_property_layout_header_item_property_layout_header_item_property_component__WEBPACK_IMPORTED_MODULE_179__.LayoutHeaderItemPropertyComponent, _device_device_list_device_list_component__WEBPACK_IMPORTED_MODULE_37__.DeviceListComponent, _device_device_map_device_map_component__WEBPACK_IMPORTED_MODULE_38__.DeviceMapComponent, _fuxa_view_fuxa_view_component__WEBPACK_IMPORTED_MODULE_39__.FuxaViewComponent, _fuxa_view_fuxa_view_dialog_fuxa_view_dialog_component__WEBPACK_IMPORTED_MODULE_151__.FuxaViewDialogComponent, _editor_view_property_view_property_component__WEBPACK_IMPORTED_MODULE_164__.ViewPropertyComponent, _editor_editor_component__WEBPACK_IMPORTED_MODULE_14__.DialogLinkProperty, _gui_helpers_edit_name_edit_name_component__WEBPACK_IMPORTED_MODULE_68__.EditNameComponent, _gui_helpers_edit_placeholder_edit_placeholder_component__WEBPACK_IMPORTED_MODULE_199__.EditPlaceholderComponent, _gui_helpers_confirm_dialog_confirm_dialog_component__WEBPACK_IMPORTED_MODULE_65__.ConfirmDialogComponent, _header_header_component__WEBPACK_IMPORTED_MODULE_6__.DialogInfo, _gui_helpers_daterange_dialog_daterange_dialog_component__WEBPACK_IMPORTED_MODULE_69__.DaterangeDialogComponent, _gauges_gauge_base_gauge_base_component__WEBPACK_IMPORTED_MODULE_79__.GaugeBaseComponent, _gauges_controls_html_input_html_input_component__WEBPACK_IMPORTED_MODULE_92__.HtmlInputComponent, _gauges_controls_html_button_html_button_component__WEBPACK_IMPORTED_MODULE_93__.HtmlButtonComponent, _gauges_controls_html_select_html_select_component__WEBPACK_IMPORTED_MODULE_94__.HtmlSelectComponent, _gauges_controls_html_chart_html_chart_component__WEBPACK_IMPORTED_MODULE_95__.HtmlChartComponent, _gauges_controls_html_graph_html_graph_component__WEBPACK_IMPORTED_MODULE_96__.HtmlGraphComponent, _gauges_controls_html_iframe_html_iframe_component__WEBPACK_IMPORTED_MODULE_97__.HtmlIframeComponent, _gauges_controls_html_image_html_image_component__WEBPACK_IMPORTED_MODULE_145__.HtmlImageComponent, _gauges_controls_html_bag_html_bag_component__WEBPACK_IMPORTED_MODULE_98__.HtmlBagComponent, _gauges_controls_gauge_progress_gauge_progress_component__WEBPACK_IMPORTED_MODULE_101__.GaugeProgressComponent, _gauges_controls_gauge_semaphore_gauge_semaphore_component__WEBPACK_IMPORTED_MODULE_102__.GaugeSemaphoreComponent, _gauges_gauge_property_gauge_property_component__WEBPACK_IMPORTED_MODULE_83__.GaugePropertyComponent, _gauges_gauge_property_permission_dialog_permission_dialog_component__WEBPACK_IMPORTED_MODULE_180__.PermissionDialogComponent, _gauges_gauge_property_action_properties_dialog_action_properties_dialog_component__WEBPACK_IMPORTED_MODULE_183__.ActionPropertiesDialogComponent, _editor_svg_selector_svg_selector_component__WEBPACK_IMPORTED_MODULE_137__.SvgSelectorComponent, _gauges_controls_html_chart_chart_property_chart_property_component__WEBPACK_IMPORTED_MODULE_84__.ChartPropertyComponent, _gauges_controls_html_bag_bag_property_bag_property_component__WEBPACK_IMPORTED_MODULE_110__.BagPropertyComponent, _gauges_controls_pipe_pipe_property_pipe_property_component__WEBPACK_IMPORTED_MODULE_111__.PipePropertyComponent, _gauges_controls_slider_slider_property_slider_property_component__WEBPACK_IMPORTED_MODULE_114__.SliderPropertyComponent, _gauges_controls_html_switch_html_switch_property_html_switch_property_component__WEBPACK_IMPORTED_MODULE_115__.HtmlSwitchPropertyComponent, _gauges_shapes_shapes_component__WEBPACK_IMPORTED_MODULE_105__.ShapesComponent, _gauges_shapes_proc_eng_proc_eng_component__WEBPACK_IMPORTED_MODULE_106__.ProcEngComponent, _gauges_shapes_ape_shapes_ape_shapes_component__WEBPACK_IMPORTED_MODULE_107__.ApeShapesComponent, _tester_tester_component__WEBPACK_IMPORTED_MODULE_41__.TesterComponent, _help_tutorial_tutorial_component__WEBPACK_IMPORTED_MODULE_56__.TutorialComponent, _gauges_gauge_property_flex_input_flex_input_component__WEBPACK_IMPORTED_MODULE_85__.FlexInputComponent, _gauges_gauge_property_flex_device_tag_flex_device_tag_component__WEBPACK_IMPORTED_MODULE_147__.FlexDeviceTagComponent, _gauges_gauge_property_flex_auth_flex_auth_component__WEBPACK_IMPORTED_MODULE_86__.FlexAuthComponent, _gauges_gauge_property_flex_head_flex_head_component__WEBPACK_IMPORTED_MODULE_87__.FlexHeadComponent, _gauges_gauge_property_flex_event_flex_event_component__WEBPACK_IMPORTED_MODULE_88__.FlexEventComponent, _gauges_gauge_property_flex_action_flex_action_component__WEBPACK_IMPORTED_MODULE_89__.FlexActionComponent, _gauges_gauge_property_flex_variable_flex_variable_component__WEBPACK_IMPORTED_MODULE_90__.FlexVariableComponent, _gauges_gauge_property_flex_variables_mapping_flex_variables_mapping_component__WEBPACK_IMPORTED_MODULE_81__.FlexVariablesMappingComponent, _gauges_gauge_property_flex_variable_map_flex_variable_map_component__WEBPACK_IMPORTED_MODULE_82__.FlexVariableMapComponent, _gauges_gauge_property_flex_widget_property_flex_widget_property_component__WEBPACK_IMPORTED_MODULE_170__.FlexWidgetPropertyComponent, _gauges_controls_value_value_component__WEBPACK_IMPORTED_MODULE_80__.ValueComponent, _directives_dialog_draggable_directive__WEBPACK_IMPORTED_MODULE_73__.DialogDraggableDirective, _helpers_utils__WEBPACK_IMPORTED_MODULE_58__.EnumToArrayPipe, _helpers_utils__WEBPACK_IMPORTED_MODULE_58__.EscapeHtmlPipe, _directives_ngx_draggable_directive__WEBPACK_IMPORTED_MODULE_75__.DraggableDirective, _directives_number_directive__WEBPACK_IMPORTED_MODULE_76__.NumberOnlyDirective, _directives_stop_input_propagation_directive__WEBPACK_IMPORTED_MODULE_139__.StopInputPropagationDirective, _directives_number_directive__WEBPACK_IMPORTED_MODULE_76__.NumberOrNullOnlyDirective, _gui_helpers_fab_button_ngx_fab_button_component__WEBPACK_IMPORTED_MODULE_62__.NgxFabButtonComponent, _gui_helpers_fab_button_ngx_fab_item_button_component__WEBPACK_IMPORTED_MODULE_63__.NgxFabItemButtonComponent, _gui_helpers_treetable_treetable_component__WEBPACK_IMPORTED_MODULE_64__.TreetableComponent, _gui_helpers_bitmask_bitmask_component__WEBPACK_IMPORTED_MODULE_70__.BitmaskComponent, _gui_helpers_sel_options_sel_options_component__WEBPACK_IMPORTED_MODULE_66__.SelOptionsComponent, _directives_lazyFor_directive__WEBPACK_IMPORTED_MODULE_77__.LazyForDirective, _gui_helpers_ngx_switch_ngx_switch_component__WEBPACK_IMPORTED_MODULE_67__.NgxSwitchComponent, _editor_chart_config_chart_config_component__WEBPACK_IMPORTED_MODULE_19__.ChartConfigComponent, _editor_graph_config_graph_config_component__WEBPACK_IMPORTED_MODULE_20__.GraphConfigComponent, _editor_card_config_card_config_component__WEBPACK_IMPORTED_MODULE_21__.CardConfigComponent, _alarms_alarm_list_alarm_list_component__WEBPACK_IMPORTED_MODULE_23__.AlarmListComponent, _alarms_alarm_view_alarm_view_component__WEBPACK_IMPORTED_MODULE_22__.AlarmViewComponent, _alarms_alarm_property_alarm_property_component__WEBPACK_IMPORTED_MODULE_24__.AlarmPropertyComponent, _notifications_notification_list_notification_list_component__WEBPACK_IMPORTED_MODULE_25__.NotificationListComponent, _notifications_notification_property_notification_property_component__WEBPACK_IMPORTED_MODULE_26__.NotificationPropertyComponent, _scripts_script_list_script_list_component__WEBPACK_IMPORTED_MODULE_27__.ScriptListComponent, _scripts_script_editor_script_editor_component__WEBPACK_IMPORTED_MODULE_28__.ScriptEditorComponent, _scripts_script_scheduling_script_scheduling_component__WEBPACK_IMPORTED_MODULE_29__.ScriptSchedulingComponent, _scripts_script_permission_script_permission_component__WEBPACK_IMPORTED_MODULE_30__.ScriptPermissionComponent, _scripts_script_mode_script_mode_component__WEBPACK_IMPORTED_MODULE_135__.ScriptModeComponent, _reports_report_list_report_list_component__WEBPACK_IMPORTED_MODULE_127__.ReportListComponent, _reports_report_editor_report_editor_component__WEBPACK_IMPORTED_MODULE_128__.ReportEditorComponent, _scripts_script_editor_script_editor_param_script_editor_param_component__WEBPACK_IMPORTED_MODULE_155__.ScriptEditorParamComponent, _language_language_text_list_language_text_list_component__WEBPACK_IMPORTED_MODULE_31__.LanguageTextListComponent, _logs_view_logs_view_component__WEBPACK_IMPORTED_MODULE_9__.LogsViewComponent, _gui_helpers_ngx_gauge_ngx_gauge_component__WEBPACK_IMPORTED_MODULE_108__.NgxGaugeComponent, _gui_helpers_ngx_nouislider_ngx_nouislider_component__WEBPACK_IMPORTED_MODULE_109__.NgxNouisliderComponent, _gui_helpers_ngx_scheduler_ngx_scheduler_component__WEBPACK_IMPORTED_MODULE_146__.NgxSchedulerComponent, _editor_chart_config_chart_line_property_chart_line_property_component__WEBPACK_IMPORTED_MODULE_177__.ChartLinePropertyComponent, _editor_graph_config_graph_source_edit_graph_source_edit_component__WEBPACK_IMPORTED_MODULE_171__.GraphSourceEditComponent, _users_users_component__WEBPACK_IMPORTED_MODULE_103__.UsersComponent, _users_users_roles_users_roles_component__WEBPACK_IMPORTED_MODULE_182__.UsersRolesComponent, _users_user_edit_user_edit_component__WEBPACK_IMPORTED_MODULE_150__.UserEditComponent, _users_users_role_edit_users_role_edit_component__WEBPACK_IMPORTED_MODULE_181__.UsersRoleEditComponent, _login_login_component__WEBPACK_IMPORTED_MODULE_104__.LoginComponent, _home_home_component__WEBPACK_IMPORTED_MODULE_5__.DialogUserInfo, _view_view_component__WEBPACK_IMPORTED_MODULE_8__.ViewComponent, _gui_helpers_ngx_uplot_ngx_uplot_component__WEBPACK_IMPORTED_MODULE_116__.NgxUplotComponent, _gauges_controls_html_chart_chart_uplot_chart_uplot_component__WEBPACK_IMPORTED_MODULE_117__.ChartUplotComponent, _cards_view_cards_view_component__WEBPACK_IMPORTED_MODULE_40__.CardsViewComponent, _gauges_controls_html_graph_graph_bar_graph_bar_component__WEBPACK_IMPORTED_MODULE_119__.GraphBarComponent, _gauges_controls_html_graph_graph_pie_graph_pie_component__WEBPACK_IMPORTED_MODULE_120__.GraphPieComponent, _gauges_controls_html_graph_graph_property_graph_property_component__WEBPACK_IMPORTED_MODULE_121__.GraphPropertyComponent, _gauges_controls_html_graph_graph_base_graph_base_component__WEBPACK_IMPORTED_MODULE_122__.GraphBaseComponent, _gauges_controls_html_iframe_iframe_property_iframe_property_component__WEBPACK_IMPORTED_MODULE_123__.IframePropertyComponent, _gauges_controls_html_table_table_property_table_property_component__WEBPACK_IMPORTED_MODULE_124__.TablePropertyComponent, _gauges_controls_html_table_table_customizer_table_customizer_component__WEBPACK_IMPORTED_MODULE_125__.TableCustomizerComponent, _gauges_controls_html_table_table_customizer_table_customizer_cell_edit_table_customizer_cell_edit_component__WEBPACK_IMPORTED_MODULE_173__.TableCustomizerCellEditComponent, _gauges_controls_html_table_table_alarms_table_alarms_component__WEBPACK_IMPORTED_MODULE_174__.TableAlarmsComponent, _gauges_controls_html_table_table_reports_table_reports_component__WEBPACK_IMPORTED_MODULE_175__.TableReportsComponent, _gauges_controls_html_table_data_table_data_table_component__WEBPACK_IMPORTED_MODULE_126__.DataTableComponent, _gui_helpers_range_number_range_number_component__WEBPACK_IMPORTED_MODULE_71__.RangeNumberComponent, _resources_lib_images_lib_images_component__WEBPACK_IMPORTED_MODULE_72__.LibImagesComponent, _resources_lib_widgets_lib_widgets_component__WEBPACK_IMPORTED_MODULE_172__.LibWidgetsComponent, _resources_kiosk_widgets_kiosk_widgets_component__WEBPACK_IMPORTED_MODULE_196__.KioskWidgetsComponent, _reports_report_editor_report_item_text_report_item_text_component__WEBPACK_IMPORTED_MODULE_130__.ReportItemTextComponent, _reports_report_editor_report_item_table_report_item_table_component__WEBPACK_IMPORTED_MODULE_131__.ReportItemTableComponent, _reports_report_editor_report_item_alarms_report_item_alarms_component__WEBPACK_IMPORTED_MODULE_133__.ReportItemAlarmsComponent, _reports_report_editor_report_item_chart_report_item_chart_component__WEBPACK_IMPORTED_MODULE_134__.ReportItemChartComponent, _gauges_controls_panel_panel_component__WEBPACK_IMPORTED_MODULE_148__.PanelComponent, _gauges_controls_panel_panel_property_panel_property_component__WEBPACK_IMPORTED_MODULE_149__.PanelPropertyComponent, _gui_helpers_webcam_player_webcam_player_component__WEBPACK_IMPORTED_MODULE_153__.WebcamPlayerComponent, _gui_helpers_webcam_player_webcam_player_dialog_webcam_player_dialog_component__WEBPACK_IMPORTED_MODULE_154__.WebcamPlayerDialogComponent, _directives_resize_directive__WEBPACK_IMPORTED_MODULE_165__.ResizeDirective, _editor_editor_views_list_editor_views_list_component__WEBPACK_IMPORTED_MODULE_166__.EditorViewsListComponent, _maps_maps_location_list_maps_location_list_component__WEBPACK_IMPORTED_MODULE_185__.MapsLocationListComponent, _maps_maps_location_property_maps_location_property_component__WEBPACK_IMPORTED_MODULE_187__.MapsLocationPropertyComponent, _maps_maps_view_maps_view_component__WEBPACK_IMPORTED_MODULE_188__.MapsViewComponent, _maps_maps_location_import_maps_location_import_component__WEBPACK_IMPORTED_MODULE_189__.MapsLocationImportComponent, _maps_maps_view_maps_fab_button_menu_maps_fab_button_menu_component__WEBPACK_IMPORTED_MODULE_190__.MapsFabButtonMenuComponent, _language_language_type_property_language_type_property_component__WEBPACK_IMPORTED_MODULE_193__.LanguageTypePropertyComponent, _language_language_text_property_language_text_property_component__WEBPACK_IMPORTED_MODULE_194__.LanguageTextPropertyComponent, _language_language_text_list_language_text_list_component__WEBPACK_IMPORTED_MODULE_31__.LanguageTextListComponent, _editor_client_script_access_client_script_access_component__WEBPACK_IMPORTED_MODULE_197__.ClientScriptAccessComponent, _device_tag_property_tag_property_edit_webcam_tag_property_edit_webcam_component__WEBPACK_IMPORTED_MODULE_198__.TagPropertyEditWebcamComponent, _gauges_controls_html_video_video_property_video_property_component__WEBPACK_IMPORTED_MODULE_201__.VideoPropertyComponent, _editor_add_custom_attr_dialog_add_custom_attr_dialog_component__WEBPACK_IMPORTED_MODULE_202__.AddCustomAttrDialogComponent, _editor_editor_views_list_export_view_dialog_component__WEBPACK_IMPORTED_MODULE_168__.ExportViewDialogComponent, _editor_editor_views_list_import_view_dialog_component__WEBPACK_IMPORTED_MODULE_169__.ImportViewDialogComponent],
+  imports: [_angular_material_dialog__WEBPACK_IMPORTED_MODULE_213__.MatDialogModule,
   // MatTableModule,
   // MatTabsModule,
   // MatToolbarModule ,
-  _angular_platform_browser__WEBPACK_IMPORTED_MODULE_213__.BrowserModule, _angular_forms__WEBPACK_IMPORTED_MODULE_214__.FormsModule, _angular_forms__WEBPACK_IMPORTED_MODULE_214__.ReactiveFormsModule, _angular_common_http__WEBPACK_IMPORTED_MODULE_215__.HttpClientModule, _app_routing__WEBPACK_IMPORTED_MODULE_3__.routing, _material_module__WEBPACK_IMPORTED_MODULE_0__.MaterialModule, _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_216__.BrowserAnimationsModule, ngx_color_picker__WEBPACK_IMPORTED_MODULE_217__.ColorPickerModule, angular2_draggable__WEBPACK_IMPORTED_MODULE_218__.AngularDraggableModule, _gui_helpers_mat_select_search_mat_select_search_module__WEBPACK_IMPORTED_MODULE_91__.MatSelectSearchModule, ngx_toastr__WEBPACK_IMPORTED_MODULE_219__.ToastrModule.forRoot({
+  _angular_platform_browser__WEBPACK_IMPORTED_MODULE_214__.BrowserModule, _angular_forms__WEBPACK_IMPORTED_MODULE_215__.FormsModule, _angular_forms__WEBPACK_IMPORTED_MODULE_215__.ReactiveFormsModule, _angular_common_http__WEBPACK_IMPORTED_MODULE_216__.HttpClientModule, _app_routing__WEBPACK_IMPORTED_MODULE_3__.routing, _material_module__WEBPACK_IMPORTED_MODULE_0__.MaterialModule, _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_217__.BrowserAnimationsModule, ngx_color_picker__WEBPACK_IMPORTED_MODULE_218__.ColorPickerModule, angular2_draggable__WEBPACK_IMPORTED_MODULE_219__.AngularDraggableModule, _gui_helpers_mat_select_search_mat_select_search_module__WEBPACK_IMPORTED_MODULE_91__.MatSelectSearchModule, ngx_toastr__WEBPACK_IMPORTED_MODULE_220__.ToastrModule.forRoot({
     timeOut: 3000,
     positionClass: 'toast-bottom-right',
     preventDuplicates: false
-  }), _ngx_translate_core__WEBPACK_IMPORTED_MODULE_220__.TranslateModule.forRoot({
+  }), _ngx_translate_core__WEBPACK_IMPORTED_MODULE_221__.TranslateModule.forRoot({
     loader: {
-      provide: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_220__.TranslateLoader,
+      provide: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_221__.TranslateLoader,
       useFactory: createTranslateLoader,
-      deps: [_angular_common_http__WEBPACK_IMPORTED_MODULE_215__.HttpClient]
+      deps: [_angular_common_http__WEBPACK_IMPORTED_MODULE_216__.HttpClient]
     }
-  }), angular_gridster2__WEBPACK_IMPORTED_MODULE_221__.GridsterModule, ng2_charts__WEBPACK_IMPORTED_MODULE_222__.NgChartsModule, _ctrl_ngx_codemirror__WEBPACK_IMPORTED_MODULE_223__.CodemirrorModule, _gui_helpers_daterangepicker__WEBPACK_IMPORTED_MODULE_1__.NgxDaterangepickerMd.forRoot(), _framework_framework_module__WEBPACK_IMPORTED_MODULE_138__.FrameworkModule],
+  }), angular_gridster2__WEBPACK_IMPORTED_MODULE_222__.GridsterModule, ng2_charts__WEBPACK_IMPORTED_MODULE_223__.NgChartsModule, _ctrl_ngx_codemirror__WEBPACK_IMPORTED_MODULE_224__.CodemirrorModule, _gui_helpers_daterangepicker__WEBPACK_IMPORTED_MODULE_1__.NgxDaterangepickerMd.forRoot(), _framework_framework_module__WEBPACK_IMPORTED_MODULE_138__.FrameworkModule],
   providers: [
   // providersResourceService,
   _services_rcgi_resclient_service__WEBPACK_IMPORTED_MODULE_52__.ResClientService, _services_rcgi_reswebapi_service__WEBPACK_IMPORTED_MODULE_50__.ResWebApiService, _services_rcgi_resdemo_service__WEBPACK_IMPORTED_MODULE_51__.ResDemoService, _services_hmi_service__WEBPACK_IMPORTED_MODULE_54__.HmiService, _services_rcgi_rcgi_service__WEBPACK_IMPORTED_MODULE_141__.RcgiService, _services_app_service__WEBPACK_IMPORTED_MODULE_55__.AppService, _services_project_service__WEBPACK_IMPORTED_MODULE_53__.ProjectService, _services_user_service__WEBPACK_IMPORTED_MODULE_43__.UserService, _services_diagnose_service__WEBPACK_IMPORTED_MODULE_47__.DiagnoseService, _services_command_service__WEBPACK_IMPORTED_MODULE_132__.CommandService, _services_heartbeat_service__WEBPACK_IMPORTED_MODULE_140__.HeartbeatService, _services_data_converter_service__WEBPACK_IMPORTED_MODULE_129__.DataConverterService, _services_script_service__WEBPACK_IMPORTED_MODULE_48__.ScriptService, _services_resources_service__WEBPACK_IMPORTED_MODULE_49__.ResourcesService, _services_plugin_service__WEBPACK_IMPORTED_MODULE_45__.PluginService, _services_settings_service__WEBPACK_IMPORTED_MODULE_44__.SettingsService, _tester_tester_service__WEBPACK_IMPORTED_MODULE_42__.TesterService, _helpers_auth_interceptor__WEBPACK_IMPORTED_MODULE_118__.httpInterceptorProviders, _services_auth_service__WEBPACK_IMPORTED_MODULE_46__.AuthService, _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_78__.GaugesManager, _helpers_windowref__WEBPACK_IMPORTED_MODULE_57__.WindowRef, _helpers_utils__WEBPACK_IMPORTED_MODULE_58__.Utils, _helpers_svg_utils__WEBPACK_IMPORTED_MODULE_167__.SvgUtils, _helpers_calc__WEBPACK_IMPORTED_MODULE_59__.Calc, _gauges_controls_html_switch_html_switch_component__WEBPACK_IMPORTED_MODULE_100__.HtmlSwitchComponent, _gauges_controls_pipe_pipe_component__WEBPACK_IMPORTED_MODULE_112__.PipeComponent, _gauges_controls_slider_slider_component__WEBPACK_IMPORTED_MODULE_113__.SliderComponent, _gauges_controls_html_table_html_table_component__WEBPACK_IMPORTED_MODULE_99__.HtmlTableComponent, _helpers_dictionary__WEBPACK_IMPORTED_MODULE_61__.Dictionary, _directives_modal_position_cache__WEBPACK_IMPORTED_MODULE_74__.ModalPositionCache, _helpers_define__WEBPACK_IMPORTED_MODULE_60__.Define, _auth_guard__WEBPACK_IMPORTED_MODULE_4__.AuthGuard, _services_toast_notifier_service__WEBPACK_IMPORTED_MODULE_142__.ToastNotifierService, _services_my_file_service__WEBPACK_IMPORTED_MODULE_143__.MyFileService, _services_reports_service__WEBPACK_IMPORTED_MODULE_176__.ReportsService, _gauges_gauge_property_action_properties_dialog_action_property_service__WEBPACK_IMPORTED_MODULE_184__.ActionPropertyService, _services_maps_locations_service__WEBPACK_IMPORTED_MODULE_186__.MapsLocationsService, _services_language_service__WEBPACK_IMPORTED_MODULE_195__.LanguageService, _device_adapter_device_adapter_service__WEBPACK_IMPORTED_MODULE_200__.DeviceAdapterService, {
-    provide: _angular_material_legacy_tooltip__WEBPACK_IMPORTED_MODULE_224__.MAT_TOOLTIP_DEFAULT_OPTIONS,
+    provide: _angular_material_legacy_tooltip__WEBPACK_IMPORTED_MODULE_225__.MAT_TOOLTIP_DEFAULT_OPTIONS,
     useValue: myCustomTooltipDefaults
   }],
   bootstrap: [_app_component__WEBPACK_IMPORTED_MODULE_2__.AppComponent]
@@ -13667,7 +14325,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   routing: () => (/* binding */ routing)
 /* harmony export */ });
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/router */ 27947);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/router */ 27947);
 /* harmony import */ var _auth_guard__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./auth.guard */ 8407);
 /* harmony import */ var _home_home_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./home/home.component */ 6459);
 /* harmony import */ var _landingpage_landing_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./landingpage/landing.component */ 88632);
@@ -13687,10 +14345,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _maps_maps_location_list_maps_location_list_component__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./maps/maps-location-list/maps-location-list.component */ 86909);
 /* harmony import */ var _language_language_text_list_language_text_list_component__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./language/language-text-list/language-text-list.component */ 34839);
 /* harmony import */ var _view_view_list_view_list_component__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./view/view-list/view-list.component */ 14000);
+/* harmony import */ var _analytics_analytics_component__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./analytics/analytics.component */ 69548);
 
 
 
 // custom page 
+
 
 
 
@@ -13787,13 +14447,17 @@ const appRoutes = [
   path: 'mapsLocations',
   component: _maps_maps_location_list_maps_location_list_component__WEBPACK_IMPORTED_MODULE_16__.MapsLocationListComponent,
   canActivate: [_auth_guard__WEBPACK_IMPORTED_MODULE_0__.AuthGuard]
+}, {
+  path: 'analytics',
+  component: _analytics_analytics_component__WEBPACK_IMPORTED_MODULE_19__.AnalyticsDashboardComponent,
+  canActivate: [_auth_guard__WEBPACK_IMPORTED_MODULE_0__.AuthGuard]
 },
 // otherwise redirect to home
 {
   path: '**',
   redirectTo: ''
 }];
-const routing = _angular_router__WEBPACK_IMPORTED_MODULE_19__.RouterModule.forRoot(appRoutes, {});
+const routing = _angular_router__WEBPACK_IMPORTED_MODULE_20__.RouterModule.forRoot(appRoutes, {});
 
 /***/ }),
 
@@ -22701,7 +23365,15 @@ let EditorComponent = class EditorComponent {
     if (elems) {
       if (elems.length <= 1) {
         this.selectedElement = elems[0];
-        this.selectedElement.type = elems[0].type || 'svg-ext-shapes-' + (this.currentMode || 'default');
+        let type = elems[0].type || elems[0].getAttribute('type');
+        if (!type) {
+          if (this.currentMode === 'pipe') {
+            type = 'svg-ext-pipe';
+          } else {
+            type = 'svg-ext-shapes-' + (this.currentMode || 'default');
+          }
+        }
+        this.selectedElement.type = type;
         this.checkColors(this.selectedElement);
         this.checkGaugeInView(this.selectedElement);
       }
@@ -23592,20 +24264,21 @@ let EditorComponent = class EditorComponent {
     if (settings) {
       this.setGaugeSettings(settings);
       this.isSavingViewContent = true;
-      if (this.currentView) {
-        this.currentView.svgcontent = this.getContent();
-      }
-      this.saveView(this.currentView);
       let result_gauge = this.gaugesManager.initInEditor(settings, this.resolver, this.viewContainerRef);
       if (result_gauge?.element && result_gauge.element.id !== settings.id) {
         // by init a path we need to change the id
         delete this.currentView.items[settings.id];
         settings.id = result_gauge.element.id;
-        if (this.currentView) {
-          this.currentView.svgcontent = this.getContent();
+        this.currentView.items[settings.id] = settings;
+        // Reselect the new element so the property panel stays open
+        if (this.winRef.nativeWindow.svgEditor) {
+          this.winRef.nativeWindow.svgEditor.selectOnly([result_gauge.element], true);
         }
-        this.saveView(this.currentView);
       }
+      if (this.currentView) {
+        this.currentView.svgcontent = this.getContent();
+      }
+      this.saveView(this.currentView);
       setTimeout(() => {
         this.isSavingViewContent = false;
       }, 500);
@@ -39693,7 +40366,7 @@ let GaugesManager = GaugesManager_1 = class GaugesManager {
       this.mapGauges[ga.id] = gauge;
     } else if (ga.type.startsWith(_controls_html_bag_html_bag_component__WEBPACK_IMPORTED_MODULE_9__.HtmlBagComponent.TypeTag)) {
       this.mapGauges[ga.id] = _controls_html_bag_html_bag_component__WEBPACK_IMPORTED_MODULE_9__.HtmlBagComponent.detectChange(ga, res, ref);
-    } else if (ga.type.startsWith(_controls_pipe_pipe_component__WEBPACK_IMPORTED_MODULE_16__.PipeComponent.TypeTag)) {
+    } else if (ga.type.startsWith(_controls_pipe_pipe_component__WEBPACK_IMPORTED_MODULE_16__.PipeComponent.TypeTag) || ga.type.startsWith('svg-ext-shapes-pipe')) {
       this.mapGauges[ga.id] = _controls_pipe_pipe_component__WEBPACK_IMPORTED_MODULE_16__.PipeComponent.detectChange(ga, res, this.winRef);
       return this.mapGauges[ga.id];
     } else if (ga.type.startsWith(_controls_slider_slider_component__WEBPACK_IMPORTED_MODULE_17__.SliderComponent.TypeTag)) {
@@ -40117,7 +40790,7 @@ let GaugesManager = GaugesManager_1 = class GaugesManager {
   }
   static getEditDialogTypeToUse(type) {
     for (let i = 0; i < GaugesManager_1.Gauges.length; i++) {
-      if (type.startsWith(GaugesManager_1.Gauges[i].TypeTag)) {
+      if (type.startsWith(GaugesManager_1.Gauges[i].TypeTag) || type.startsWith('svg-ext-shapes-pipe') && GaugesManager_1.Gauges[i].TypeTag === 'svg-ext-pipe') {
         if (typeof GaugesManager_1.Gauges[i]['getDialogType'] === 'function') {
           return GaugesManager_1.Gauges[i]['getDialogType']();
         } else {
@@ -40128,7 +40801,7 @@ let GaugesManager = GaugesManager_1 = class GaugesManager {
   }
   static isBitmaskSupported(type) {
     for (let i = 0; i < GaugesManager_1.Gauges.length; i++) {
-      if (type.startsWith(GaugesManager_1.Gauges[i].TypeTag)) {
+      if (type.startsWith(GaugesManager_1.Gauges[i].TypeTag) || type.startsWith('svg-ext-shapes-pipe') && GaugesManager_1.Gauges[i].TypeTag === 'svg-ext-pipe') {
         if (typeof GaugesManager_1.Gauges[i]['isBitmaskSupported'] === 'function') {
           return GaugesManager_1.Gauges[i]['isBitmaskSupported']();
         } else {
@@ -46277,6 +46950,9 @@ let HeaderComponent = class HeaderComponent {
     hostname = hostname.replace(/^(p|project)-[a-zA-Z0-9_-]+\./i, '');
     let port = window.location.port ? ':' + window.location.port : '';
     return window.location.protocol + "//" + hostname + port;
+  }
+  onNavigateToAnalytics() {
+    this.router.navigate(['/analytics']);
   }
   performNavigateToProject() {
     if (window.opener) {
@@ -54939,6 +55615,643 @@ module.exports = ___CSS_LOADER_EXPORT___.toString();
 
 /***/ }),
 
+/***/ 83187:
+/*!**************************************************************!*\
+  !*** ./src/app/analytics/analytics.component.css?ngResource ***!
+  \**************************************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+// Imports
+var ___CSS_LOADER_API_SOURCEMAP_IMPORT___ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/sourceMaps.js */ 92487);
+var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ 31386);
+var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_SOURCEMAP_IMPORT___);
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, `/* =========================================================
+   DATA EXPLORER — Full-height dark theme
+   ========================================================= */
+:host {
+    display: block;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.data-explorer {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background-color: #0d0e15;
+    color: #bec2cc;
+    font-family: 'Roboto', 'Inter', sans-serif;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* ─── HEADER ─────────────────────────────────────────────── */
+.de-header {
+    flex-shrink: 0;
+    height: 52px;
+    min-height: 52px;
+    background-color: #17181f;
+    border-bottom: 1px solid #252530;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    overflow: hidden;
+}
+
+.de-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* Result meta badge in header */
+.result-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #1a1b25;
+    border: 1px solid #252530;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: #8e91a1;
+    margin-left: 12px;
+    white-space: nowrap;
+}
+
+.de-header-left,
+.de-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.chart-type-pill {
+    display: flex;
+    border: 1px solid #2e2e40;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.pill-btn {
+    background: transparent;
+    color: #8e91a1;
+    border: none;
+    padding: 6px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+}
+
+.pill-btn:hover { background: #1f2030; color: #fff; }
+.pill-btn.active { background: #00a3ff; color: #fff; }
+
+.de-submit-btn {
+    background: #00a3ff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, opacity 0.15s;
+    white-space: nowrap;
+}
+
+.de-submit-btn:hover:not(:disabled) { background: #0088d4; }
+.de-submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ─── CHART AREA ─────────────────────────────────────────── */
+.de-chart-area {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #252530;
+    min-height: 0;
+    background: #0d0e15;
+}
+
+/* uPlot raw container */
+.de-chart-canvas {
+    position: absolute;
+    inset: 0;
+    padding: 8px;
+    box-sizing: border-box;
+    background: #0d0e15;
+    overflow: hidden;
+}
+
+/* ── Connection overlay ── */
+.de-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 14, 21, 0.94);
+    display: flex;
+    align-items: flex-start;       /* top-align so card isn't hidden on small screens */
+    justify-content: center;
+    z-index: 10;
+    -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+    overflow-y: auto;              /* scroll when card is taller than overlay */
+    padding: 24px 16px 24px 16px;
+    box-sizing: border-box;
+}
+
+.conn-card {
+    background: #17181f;
+    border: 1px solid #252530;
+    border-radius: 12px;
+    padding: 28px 32px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    flex-shrink: 0;               /* don't compress the card */
+}
+
+.conn-card-header {
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+}
+
+.conn-error {
+    background: rgba(255, 80, 80, 0.12);
+    border: 1px solid rgba(255, 80, 80, 0.3);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #ff6b6b;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.conn-field { margin-bottom: 12px; }
+
+.conn-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #8e91a1;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 5px;
+}
+
+.conn-field input {
+    width: 100%;
+    background: #0d0e15;
+    border: 1px solid #252530;
+    border-radius: 6px;
+    color: #fff;
+    padding: 9px 12px;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.15s;
+}
+
+.conn-field input:focus { border-color: #00a3ff; }
+
+.test-btn {
+    width: 100%;
+    background: #00a3ff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s;
+}
+
+.test-btn:hover:not(:disabled) { background: #0088d4; }
+.test-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Empty / loading / error ── */
+.de-empty-prompt {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: #444455; gap: 12px;
+    pointer-events: none;
+}
+
+.de-empty-prompt p { font-size: 14px; color: #666680; }
+.de-empty-prompt strong { color: #00a3ff; }
+
+.de-loading {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px; color: #00a3ff;
+    pointer-events: none;
+}
+
+.de-loading p { font-size: 14px; color: #8e91a1; margin: 0; }
+.loading-hint { font-size: 11px !important; color: #444455 !important; }
+
+.de-error-msg {
+    position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+    background: rgba(255, 80, 80, 0.12);
+    border: 1px solid rgba(255, 80, 80, 0.3);
+    border-radius: 8px; padding: 10px 18px;
+    color: #ff6b6b; font-size: 13px;
+    display: flex; align-items: center; gap: 8px;
+    z-index: 5; white-space: nowrap;
+}
+
+/* ── Table view ── */
+.de-table-container {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background: #17181f;
+    border-bottom: 1px solid #252530;
+    flex-shrink: 0;
+}
+
+.table-info {
+    font-size: 12px;
+    color: #8e91a1;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* The actual table scrolls inside the container */
+.de-table-container > table,
+.de-table-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    display: block;
+}
+
+.de-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.de-table th {
+    background: #17181f;
+    color: #8e91a1;
+    font-weight: 600;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #252530;
+    position: sticky; top: 0;
+    z-index: 1;
+}
+
+.de-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #1a1b24;
+    color: #d0d2dc;
+    font-variant-numeric: tabular-nums;
+}
+
+.de-table tr:hover td { background: #1a1b25; }
+
+.export-btn {
+    background: transparent;
+    border: 1px solid #252530;
+    color: #8e91a1;
+    border-radius: 5px;
+    padding: 5px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 4px;
+}
+
+.export-btn:hover { border-color: #00a3ff; color: #00a3ff; }
+
+/* ── Stats view ── */
+.de-stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+    overflow-y: auto;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.stat-card {
+    background: #17181f;
+    border: 1px solid #252530;
+    border-radius: 10px;
+    padding: 16px 20px;
+    min-width: 200px;
+}
+
+.stat-card-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-item { display: flex; flex-direction: column; gap: 2px; }
+.stat-key { font-size: 10px; font-weight: 700; color: #5a5a7a; letter-spacing: 0.8px; }
+.stat-val { font-size: 16px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; }
+
+/* ─── QUERY BUILDER STRIP ────────────────────────────────── */
+.de-query-builder {
+    flex-shrink: 0;
+    height: 38%;
+    min-height: 200px;
+    max-height: 45%;
+    display: flex;
+    border-top: 1px solid #252530;
+    background: #0d0e15;
+    /* Horizontal scroll so columns never collapse on small screens */
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.qb-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #1e1f2c;
+    /* Each column has a minimum width so it doesn't crush */
+    min-width: 130px;
+    overflow: hidden;
+}
+
+.qb-col:last-child { border-right: none; }
+
+.qb-col-header {
+    height: 34px;
+    min-height: 34px;
+    background: #17181f;
+    border-bottom: 1px solid #252530;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #8e91a1;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    gap: 6px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.qb-badge {
+    background: #00a3ff;
+    color: #fff;
+    border-radius: 10px;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.qb-col-body {
+    flex: 1;
+    overflow-y: auto;    /* vertical scroll inside each column */
+    overflow-x: hidden;
+    padding: 4px 0;
+    min-height: 0;
+}
+
+.qb-item {
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #c0c2cc;
+    transition: background 0.1s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.qb-item:hover { background: #1a1b25; }
+.qb-item.active { background: #0d2035; color: #00a3ff; }
+
+.qb-empty { padding: 14px 12px; color: #444455; font-size: 12px; font-style: italic; }
+
+/* FROM column */
+.not-connected-msg {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+    padding: 16px; color: #ff6b6b;
+    font-size: 12px; text-align: center;
+}
+
+.connected-info {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.conn-badge {
+    display: flex; align-items: center;
+    gap: 4px; font-size: 12px;
+    color: #3cb44b; font-weight: 600;
+}
+
+.conn-detail { font-size: 11px; color: #555570; word-break: break-all; }
+
+.bucket-pill {
+    font-size: 12px; font-weight: 600; color: #00a3ff;
+    background: #0d2035; border: 1px solid #00a3ff33;
+    border-radius: 6px; padding: 3px 8px;
+}
+
+.configure-btn {
+    background: #00a3ff; color: #fff;
+    border: none; border-radius: 5px;
+    padding: 5px 14px; font-size: 12px; cursor: pointer;
+    margin-top: 4px;
+}
+
+.reconfigure-btn {
+    background: transparent; border: 1px solid #252530;
+    color: #8e91a1; border-radius: 4px;
+    padding: 3px 8px; font-size: 11px; cursor: pointer;
+    display: flex; align-items: center; gap: 3px; margin-top: 4px;
+    width: -moz-fit-content;
+    width: fit-content;
+}
+
+.reconfigure-btn:hover { border-color: #00a3ff; color: #00a3ff; }
+
+/* TIME RANGE + AGGREGATION column */
+.qb-time-col { flex: 0 0 210px; min-width: 210px; }
+
+.section-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #8e91a1;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.agg-tip { cursor: help; color: #555570; }
+
+.time-presets { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+
+.time-preset-btn {
+    background: transparent;
+    border: 1px solid #252530;
+    color: #8e91a1;
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.1s;
+    white-space: nowrap;
+}
+
+.time-preset-btn:hover { border-color: #00a3ff; color: #00a3ff; }
+.time-preset-btn.active { background: #0d2035; border-color: #00a3ff; color: #00a3ff; font-weight: 600; }
+
+/* Custom date range inputs */
+.custom-range-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-top: 1px solid #252530;
+    padding-top: 8px;
+    margin-bottom: 8px;
+}
+
+.range-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #8e91a1;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.range-input {
+    width: 100%;
+    background: #0d0e15;
+    border: 1px solid #252530;
+    border-radius: 5px;
+    color: #fff;
+    padding: 5px 8px;
+    font-size: 11px;
+    outline: none;
+    box-sizing: border-box;
+    color-scheme: dark;
+}
+
+.range-input:focus { border-color: #00a3ff; }
+
+/* Aggregation window grid */
+.agg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-bottom: 6px;
+}
+
+.agg-btn {
+    background: transparent;
+    border: 1px solid #252530;
+    color: #8e91a1;
+    border-radius: 4px;
+    padding: 4px 3px;
+    font-size: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.1s;
+    white-space: nowrap;
+}
+
+.agg-btn:hover { border-color: #00a3ff; color: #00a3ff; }
+.agg-btn.active { background: #0d2035; border-color: #00a3ff; color: #00a3ff; font-weight: 700; }
+
+/* Function buttons */
+.fn-row { display: flex; gap: 3px; flex-wrap: wrap; }
+
+.fn-btn {
+    background: transparent;
+    border: 1px solid #252530;
+    color: #8e91a1;
+    border-radius: 4px;
+    padding: 3px 7px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+.fn-btn:hover { border-color: #3cb44b; color: #3cb44b; }
+.fn-btn.active { background: #0a2010; border-color: #3cb44b; color: #3cb44b; font-weight: 700; }
+
+/* Raw mode warning */
+.raw-note {
+    background: rgba(255, 225, 25, 0.08);
+    border: 1px solid rgba(255, 225, 25, 0.2);
+    border-radius: 5px;
+    padding: 6px 8px;
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #0d0e15; }
+::-webkit-scrollbar-thumb { background: #252530; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a50; }
+
+/* Spin animation */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.8s linear infinite; display: inline-block; }
+
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImFuYWx5dGljcy5jb21wb25lbnQuY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBOzs4REFFOEQ7QUFDOUQ7SUFDSSxjQUFjO0lBQ2QsWUFBWTtJQUNaLFdBQVc7SUFDWCxnQkFBZ0I7QUFDcEI7O0FBRUE7SUFDSSxhQUFhO0lBQ2Isc0JBQXNCO0lBQ3RCLFlBQVk7SUFDWixXQUFXO0lBQ1gseUJBQXlCO0lBQ3pCLGNBQWM7SUFDZCwwQ0FBMEM7SUFDMUMsZ0JBQWdCO0lBQ2hCLHNCQUFzQjtBQUMxQjs7QUFFQSwrREFBK0Q7QUFDL0Q7SUFDSSxjQUFjO0lBQ2QsWUFBWTtJQUNaLGdCQUFnQjtJQUNoQix5QkFBeUI7SUFDekIsZ0NBQWdDO0lBQ2hDLGFBQWE7SUFDYixtQkFBbUI7SUFDbkIsOEJBQThCO0lBQzlCLGVBQWU7SUFDZixnQkFBZ0I7QUFDcEI7O0FBRUE7SUFDSSxlQUFlO0lBQ2YsZ0JBQWdCO0lBQ2hCLGNBQWM7SUFDZCxxQkFBcUI7SUFDckIsbUJBQW1CO0FBQ3ZCOztBQUVBLGdDQUFnQztBQUNoQztJQUNJLGFBQWE7SUFDYixtQkFBbUI7SUFDbkIsUUFBUTtJQUNSLG1CQUFtQjtJQUNuQix5QkFBeUI7SUFDekIsbUJBQW1CO0lBQ25CLGlCQUFpQjtJQUNqQixlQUFlO0lBQ2YsY0FBYztJQUNkLGlCQUFpQjtJQUNqQixtQkFBbUI7QUFDdkI7O0FBRUE7O0lBRUksYUFBYTtJQUNiLG1CQUFtQjtJQUNuQixTQUFTO0lBQ1QsY0FBYztBQUNsQjs7QUFFQTtJQUNJLGFBQWE7SUFDYix5QkFBeUI7SUFDekIsa0JBQWtCO0lBQ2xCLGdCQUFnQjtBQUNwQjs7QUFFQTtJQUNJLHVCQUF1QjtJQUN2QixjQUFjO0lBQ2QsWUFBWTtJQUNaLGlCQUFpQjtJQUNqQixlQUFlO0lBQ2YsZUFBZTtJQUNmLDRCQUE0QjtJQUM1QixtQkFBbUI7QUFDdkI7O0FBRUEsa0JBQWtCLG1CQUFtQixFQUFFLFdBQVcsRUFBRTtBQUNwRCxtQkFBbUIsbUJBQW1CLEVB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a0IsRUFBRTtBQUNyRSxrQ0FBa0MsbUJBQW1CLEVBQUU7O0FBRXZELG1CQUFtQjtBQUNuQixrQkFBa0IsS0FBSyx5QkFBeUIsRUFBRSxFQUFFO0FBQ3BELFFBQVEsb0NBQW9DLEVBQUUscUJBQXFCLEVBQUUiLCJmaWxlIjoiYW5hbHl0aWNzLmNvbXBvbmVudC5jc3MiLCJzb3VyY2VzQ29udGVudCI6WyIvKiA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT1cbiAgIERBVEEgRVhQTE9SRVIg4oCUIEZ1bGwtaGVpZ2h0IGRhcmsgdGhlbWVcbiAgID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqL1xuOmhvc3Qge1xuICAgIGRpc3BsYXk6IGJsb2NrO1xuICAgIGhlaWdodDogMTAwJTtcbiAgICB3aWR0aDogMTAwJTtcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xufVxuXG4uZGF0YS1leHBsb3JlciB7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICAgIGhlaWdodDogMTAwJTtcbiAgICB3aWR0aDogMTAwJTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjMGQwZTE1O1xuICAgIGNvbG9yOiAjYmVjMmNjO1xuICAgIGZvbnQtZmFtaWx5OiAnUm9ib3RvJywgJ0ludGVyJywgc2Fucy1zZXJpZjtcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuICAgIGJveC1zaXppbmc6IGJvcmRlci1ib3g7XG59XG5cbi8qIOKUgOKUgOKUgCBIRUFERVIg4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAICovXG4uZGUtaGVhZGVyIHtcbiAgICBmbGV4LXNocmluazogMDtcbiAgICBoZWlnaHQ6IDUycHg7XG4gICAgbWluLWhlaWdodDogNTJweDtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjMTcxODFmO1xuICAgIGJvcmRlci1ib3R0b206IDFweCBzb2xpZCAjMjUyNTMwO1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47XG4gICAgcGFkZGluZzogMCAyMHB4O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG59XG5cbi5kZS10aXRsZSB7XG4gICAgZm9udC1zaXplOiAxOHB4O1xuICAgIGZvbnQtd2VpZ2h0OiA2MDA7XG4gICAgY29sb3I6ICNmZmZmZmY7XG4gICAgbGV0dGVyLXNwYWNpbmc6IDAuNXB4O1xuICAgIHdoaXRlLXNwYWNlOiBub3dyYXA7XG59XG5cbi8qIFJlc3VsdCBtZXRhIGJhZGdlIGluIGhlYWRlciAqL1xuLnJlc3VsdC1tZXRhIHtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgZ2FwOiA1cHg7XG4gICAgYmFja2dyb3VuZDogIzFhMWIyNTtcbiAgICBib3JkZXI6IDFweCBzb2xpZCAjMjUyNTMwO1xuICAgIGJvcmRlci1yYWRpdXM6IDIwcHg7XG4gICAgcGFkZGluZzogNHB4IDEycHg7XG4gICAgZm9udC1zaXplOiAxMXB4O1xuICAgIGNvbG9yOiAjOGU5MWExO1xuICAgIG1hcmdpbi1sZWZ0OiAxMnB4O1xuICAgIHdoaXRlLXNwYWNlOiBub3dyYXA7XG59XG5cbi5kZS1oZWFkZXItbGVmdCxcbi5kZS1oZWFkZXItcmlnaHQge1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICBnYXA6IDEwcHg7XG4gICAgZmxleC1zaHJpbms6IDA7XG59XG5cbi5jaGFydC10eXBlLXBpbGwge1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgYm9yZGVyOiAxcHggc29saWQgIzJlMmU0MDtcbiAgICBib3JkZXItcmFkaXVzOiA2cHg7XG4gICAgb3ZlcmZsb3c6IGhpZGRlbjtcbn1cblxuLnBpbGwtYnRuIHtcbiAgICBiYWNrZ3JvdW5kOiB0cmFuc3BhcmVudDtcbiAgICBjb2xvcjogIzhlOTFhMTtcbiAgICBib3JkZXI6IG5vbmU7XG4gICAgcGFkZGluZzogNnB4IDE0cHg7XG4gICAgZm9udC1zaXplOiAxMnB4O1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICB0cmFuc2l0aW9uOiBiYWNrZ3JvdW5kIDAuMTVzO1xuICAgIHdoaXRlLXNwYWNlOiBub3dyYXA7XG59XG5cbi5waWxsLWJ0bjpob3ZlciB7IGJhY2tncm91bmQ6ICMxZjIwMzA7IGNvbG9yOiAjZmZmOyB9XG4ucGlsbC1idG4uYWN0aXZlIHsgYmFja2dyb3VuZDogIzAwYTNmZjsgY29sb3I6ICNmZmY7IH1cblxuLmRlLXN1Ym1pdC1idG4ge1xuICAgIGJhY2tncm91bmQ6ICMwMGEzZmY7XG4gICAgY29sb3I6ICNmZmY7XG4gICAgYm9yZGVyOiBub25lO1xuICAgIGJvcmRlci1yYWRpdXM6IDZweDtcbiAgICBwYWRkaW5nOiA4cHggMThweDtcbiAgICBmb250LXNpemU6IDEzcHg7XG4gICAgZm9udC13ZWlnaHQ6IDcwMDtcbiAgICBjdXJzb3I6IHBvaW50ZXI7XG4gICAgbGV0dGVyLXNwYWNpbmc6IDFweDtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgZ2FwOiA2cHg7XG4gICAgdHJhbnNpdGlvbjogYmFja2dyb3VuZCAwLjE1cywgb3BhY2l0eSAwLjE1cztcbiAgICB3aGl0ZS1zcGFjZTogbm93cmFwO1xufVxuXG4uZGUtc3VibWl0LWJ0bjpob3Zlcjpub3QoOmRpc2FibGVkKSB7IGJhY2tncm91bmQ6ICMwMDg4ZDQ7IH1cbi5kZS1zdWJtaXQtYnRuOmRpc2FibGVkIHsgb3BhY2l0eTogMC40OyBjdXJzb3I6IG5vdC1hbGxvd2VkOyB9XG5cbi8qIOKUgOKUgOKUgCBDSEFSVCBBUkVBIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgCAqL1xuLmRlLWNoYXJ0LWFyZWEge1xuICAgIGZsZXg6IDE7XG4gICAgcG9zaXRpb246IHJlbGF0aXZlO1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG4gICAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkICMyNTI1MzA7XG4gICAgbWluLWhlaWdodDogMDtcbiAgICBiYWNrZ3JvdW5kOiAjMGQwZTE1O1xufVxuXG4vKiB1UGxvdCByYXcgY29udGFpbmVyICovXG4uZGUtY2hhcnQtY2FudmFzIHtcbiAgICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gICAgaW5zZXQ6IDA7XG4gICAgcGFkZGluZzogOHB4O1xuICAgIGJveC1zaXppbmc6IGJvcmRlci1ib3g7XG4gICAgYmFja2dyb3VuZDogIzBkMGUxNTtcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xufVxuXG4vKiDilIDilIAgQ29ubmVjdGlvbiBvdmVybGF5IOKUgOKUgCAqL1xuLmRlLW92ZXJsYXkge1xuICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgICBpbnNldDogMDtcbiAgICBiYWNrZ3JvdW5kOiByZ2JhKDEzLCAxNCwgMjEsIDAuOTQpO1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgYWxpZ24taXRlbXM6IGZsZXgtc3RhcnQ7ICAgICAgIC8qIHRvcC1hbGlnbiBzbyBjYXJkIGlzbid0IGhpZGRlbiBvbiBzbWFsbCBzY3JlZW5zICovXG4gICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgei1pbmRleDogMTA7XG4gICAgYmFja2Ryb3AtZmlsdGVyOiBibHVyKDRweCk7XG4gICAgb3ZlcmZsb3cteTogYXV0bzsgICAgICAgICAgICAgIC8qIHNjcm9sbCB3aGVuIGNhcmQgaXMgdGFsbGVyIHRoYW4gb3ZlcmxheSAqL1xuICAgIHBhZGRpbmc6IDI0cHggMTZweCAyNHB4IDE2cHg7XG4gICAgYm94LXNpemluZzogYm9yZGVyLWJveDtcbn1cblxuLmNvbm4tY2FyZCB7XG4gICAgYmFja2dyb3VuZDogIzE3MTgxZjtcbiAgICBib3JkZXI6IDFweCBzb2xpZCAjMjUyNTMwO1xuICAgIGJvcmRlci1yYWRpdXM6IDEycHg7XG4gICAgcGFkZGluZzogMjhweCAzMnB4O1xuICAgIHdpZHRoOiAxMDAlO1xuICAgIG1heC13aWR0aDogNDQwcHg7XG4gICAgYm94LXNoYWRvdzogMCAyMHB4IDYwcHggcmdiYSgwLCAwLCAwLCAwLjYpO1xuICAgIGZsZXgtc2hyaW5rOiAwOyAgICAgICAgICAgICAgIC8qIGRvbid0IGNvbXByZXNzIHRoZSBjYXJkICovXG59XG5cbi5jb25uLWNhcmQtaGVhZGVyIHtcbiAgICBmb250LXNpemU6IDE3cHg7XG4gICAgZm9udC13ZWlnaHQ6IDYwMDtcbiAgICBjb2xvcjogI2ZmZjtcbiAgICBtYXJnaW4tYm90dG9tOiAxOHB4O1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbn1cblxuLmNvbm4tZXJyb3Ige1xuICAgIGJhY2tncm91bmQ6IHJnYmEoMjU1LCA4MCwgODAsIDAuMTIpO1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHJnYmEoMjU1LCA4MCwgODAsIDAuMyk7XG4gICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgIHBhZGRpbmc6IDhweCAxMnB4O1xuICAgIGNvbG9yOiAjZmY2YjZiO1xuICAgIGZvbnQtc2l6ZTogMTJweDtcbiAgICBtYXJnaW4tYm90dG9tOiAxNHB4O1xufVxuXG4uY29ubi1maWVsZCB7IG1hcmdpbi1ib3R0b206IDEycHg7IH1cblxuLmNvbm4tZmllbGQgbGFiZWwge1xuICAgIGRpc3BsYXk6IGJsb2NrO1xuICAgIGZvbnQtc2l6ZTogMTFweDtcbiAgICBmb250LXdlaWdodDogNjAwO1xuICAgIGNvbG9yOiAjOGU5MWExO1xuICAgIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7XG4gICAgbGV0dGVyLXNwYWNpbmc6IDAuOHB4O1xuICAgIG1hcmdpbi1ib3R0b206IDVweDtcbn1cblxuLmNvbm4tZmllbGQgaW5wdXQge1xuICAgIHdpZHRoOiAxMDAlO1xuICAgIGJhY2tncm91bmQ6ICMwZDBlMTU7XG4gICAgYm9yZGVyOiAxcHggc29saWQgIzI1MjUzMDtcbiAgICBib3JkZXItcmFkaXVzOiA2cHg7XG4gICAgY29sb3I6ICNmZmY7XG4gICAgcGFkZGluZzogOXB4IDEycHg7XG4gICAgZm9udC1zaXplOiAxM3B4O1xuICAgIG91dGxpbmU6IG5vbmU7XG4gICAgYm94LXNpemluZzogYm9yZGVyLWJveDtcbiAgICB0cmFuc2l0aW9uOiBib3JkZXItY29sb3IgMC4xNXM7XG59XG5cbi5jb25uLWZpZWxkIGlucHV0OmZvY3VzIHsgYm9yZGVyLWNvbG9yOiAjMDBhM2ZmOyB9XG5cbi50ZXN0LWJ0biB7XG4gICAgd2lkdGg6IDEwMCU7XG4gICAgYmFja2dyb3VuZDogIzAwYTNmZjtcbiAgICBjb2xvcjogI2ZmZjtcbiAgICBib3JkZXI6IG5vbmU7XG4gICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgIHBhZGRpbmc6IDExcHg7XG4gICAgZm9udC1zaXplOiAxM3B4O1xuICAgIGZvbnQtd2VpZ2h0OiA3MDA7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIG1hcmdpbi10b3A6IDhweDtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgZ2FwOiA2cHg7XG4gICAgdHJhbnNpdGlvbjogYmFja2dyb3VuZCAwLjE1cztcbn1cblxuLnRlc3QtYnRuOmhvdmVyOm5vdCg6ZGlzYWJsZWQpIHsgYmFja2dyb3VuZDogIzAwODhkNDsgfVxuLnRlc3QtYnRuOmRpc2FibGVkIHsgb3BhY2l0eTogMC41OyBjdXJzb3I6IG5vdC1hbGxvd2VkOyB9XG5cbi8qIOKUgOKUgCBFbXB0eSAvIGxvYWRpbmcgLyBlcnJvciDilIDilIAgKi9cbi5kZS1lbXB0eS1wcm9tcHQge1xuICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTsgaW5zZXQ6IDA7XG4gICAgZGlzcGxheTogZmxleDsgZmxleC1kaXJlY3Rpb246IGNvbHVtbjtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyOyBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgICBjb2xvcjogIzQ0NDQ1NTsgZ2FwOiAxMnB4O1xuICAgIHBvaW50ZXItZXZlbnRzOiBub25lO1xufVxuXG4uZGUtZW1wdHktcHJvbXB0IHAgeyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiAjNjY2NjgwOyB9XG4uZGUtZW1wdHktcHJvbXB0IHN0cm9uZyB7IGNvbG9yOiAjMDBhM2ZmOyB9XG5cbi5kZS1sb2FkaW5nIHtcbiAgICBwb3NpdGlvbjogYWJzb2x1dGU7IGluc2V0OiAwO1xuICAgIGRpc3BsYXk6IGZsZXg7IGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjsganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgZ2FwOiAxMHB4OyBjb2xvcjogIzAwYTNmZjtcbiAgICBwb2ludGVyLWV2ZW50czogbm9uZTtcbn1cblxuLmRlLWxvYWRpbmcgcCB7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6ICM4ZTkxYTE7IG1hcmdpbjogMDsgfVxuLmxvYWRpbmctaGludCB7IGZvbnQtc2l6ZTogMTFweCAhaW1wb3J0YW50OyBjb2xvcjogIzQ0NDQ1NSAhaW1wb3J0YW50OyB9XG5cbi5kZS1lcnJvci1tc2cge1xuICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTsgdG9wOiAxNnB4OyBsZWZ0OiA1MCU7IHRyYW5zZm9ybTogdHJhbnNsYXRlWCgtNTAlKTtcbiAgICBiYWNrZ3JvdW5kOiByZ2JhKDI1NSwgODAsIDgwLCAwLjEyKTtcbiAgICBib3JkZXI6IDFweCBzb2xpZCByZ2JhKDI1NSwgODAsIDgwLCAwLjMpO1xuICAgIGJvcmRlci1yYWRpdXM6IDhweDsgcGFkZGluZzogMTBweCAxOHB4O1xuICAgIGNvbG9yOiAjZmY2YjZiOyBmb250LXNpemU6IDEzcHg7XG4gICAgZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsgZ2FwOiA4cHg7XG4gICAgei1pbmRleDogNTsgd2hpdGUtc3BhY2U6IG5vd3JhcDtcbn1cblxuLyog4pSA4pSAIFRhYmxlIHZpZXcg4pSA4pSAICovXG4uZGUtdGFibGUtY29udGFpbmVyIHtcbiAgICBoZWlnaHQ6IDEwMCU7XG4gICAgb3ZlcmZsb3c6IGhpZGRlbjtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG59XG5cbi50YWJsZS10b29sYmFyIHtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuO1xuICAgIHBhZGRpbmc6IDhweCAxNnB4O1xuICAgIGJhY2tncm91bmQ6ICMxNzE4MWY7XG4gICAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkICMyNTI1MzA7XG4gICAgZmxleC1zaHJpbms6IDA7XG59XG5cbi50YWJsZS1pbmZvIHtcbiAgICBmb250LXNpemU6IDEycHg7XG4gICAgY29sb3I6ICM4ZTkxYTE7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgIGdhcDogNXB4O1xufVxuXG4vKiBUaGUgYWN0dWFsIHRhYmxlIHNjcm9sbHMgaW5zaWRlIHRoZSBjb250YWluZXIgKi9cbi5kZS10YWJsZS1jb250YWluZXIgPiB0YWJsZSxcbi5kZS10YWJsZS13cmFwcGVyIHtcbiAgICBmbGV4OiAxO1xuICAgIG92ZXJmbG93LXk6IGF1dG87XG4gICAgZGlzcGxheTogYmxvY2s7XG59XG5cbi5kZS10YWJsZSB7XG4gICAgd2lkdGg6IDEwMCU7XG4gICAgYm9yZGVyLWNvbGxhcHNlOiBjb2xsYXBzZTtcbiAgICBmb250LXNpemU6IDEzcHg7XG59XG5cbi5kZS10YWJsZSB0aCB7XG4gICAgYmFja2dyb3VuZDogIzE3MTgxZjtcbiAgICBjb2xvcjogIzhlOTFhMTtcbiAgICBmb250LXdlaWdodDogNjAwO1xuICAgIHBhZGRpbmc6IDEwcHggMTRweDtcbiAgICB0ZXh0LWFsaWduOiBsZWZ0O1xuICAgIGJvcmRlci1ib3R0b206IDFweCBzb2xpZCAjMjUyNTMwO1xuICAgIHBvc2l0aW9uOiBzdGlja3k7IHRvcDogMDtcbiAgICB6LWluZGV4OiAxO1xufVxuXG4uZGUtdGFibGUgdGQge1xuICAgIHBhZGRpbmc6IDhweCAxNHB4O1xuICAgIGJvcmRlci1ib3R0b206IDFweCBzb2xpZCAjMWExYjI0O1xuICAgIGNvbG9yOiAjZDBkMmRjO1xuICAgIGZvbnQtdmFyaWFudC1udW1lcmljOiB0YWJ1bGFyLW51bXM7XG59XG5cbi5kZS10YWJsZSB0cjpob3ZlciB0ZCB7IGJhY2tncm91bmQ6ICMxYTFiMjU7IH1cblxuLmV4cG9ydC1idG4ge1xuICAgIGJhY2tncm91bmQ6IHRyYW5zcGFyZW50O1xuICAgIGJvcmRlcjogMXB4IHNvbGlkICMyNTI1MzA7XG4gICAgY29sb3I6ICM4ZTkxYTE7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBhZGRpbmc6IDVweCAxMnB4O1xuICAgIGZvbnQtc2l6ZTogMTJweDtcbiAgICBjdXJzb3I6IHBvaW50ZXI7XG4gICAgZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsgZ2FwOiA0cHg7XG59XG5cbi5leHBvcnQtYnRuOmhvdmVyIHsgYm9yZGVyLWNvbG9yOiAjMDBhM2ZmOyBjb2xvcjogIzAwYTNmZjsgfVxuXG4vKiDilIDilIAgU3RhdHMgdmlldyDilIDilIAgKi9cbi5kZS1zdGF0cy1ncmlkIHtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGZsZXgtd3JhcDogd3JhcDtcbiAgICBnYXA6IDE2cHg7XG4gICAgcGFkZGluZzogMjBweDtcbiAgICBvdmVyZmxvdy15OiBhdXRvO1xuICAgIGhlaWdodDogMTAwJTtcbiAgICBib3gtc2l6aW5nOiBib3JkZXItYm94O1xufVxuXG4uc3RhdC1jYXJkIHtcbiAgICBiYWNrZ3JvdW5kOiAjMTcxODFmO1xuICAgIGJvcmRlcjogMXB4IHNvbGlkICMyNTI1MzA7XG4gICAgYm9yZGVyLXJhZGl1czogMTBweDtcbiAgICBwYWRkaW5nOiAxNnB4IDIwcHg7XG4gICAgbWluLXdpZHRoOiAyMDBweDtcbn1cblxuLnN0YXQtY2FyZC1sYWJlbCB7XG4gICAgZm9udC1zaXplOiAxM3B4O1xuICAgIGZvbnQtd2VpZ2h0OiA2MDA7XG4gICAgbWFyZ2luLWJvdHRvbTogMTJweDtcbiAgICB3aGl0ZS1zcGFjZTogbm93cmFwO1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG4gICAgdGV4dC1vdmVyZmxvdzogZWxsaXBzaXM7XG59XG5cbi5zdGF0LWdyaWQgeyBkaXNwbGF5OiBncmlkOyBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IDFmciAxZnI7IGdhcDogMTBweDsgfVxuLnN0YXQtaXRlbSB7IGRpc3BsYXk6IGZsZXg7IGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47IGdhcDogMnB4OyB9XG4uc3RhdC1rZXkgeyBmb250LXNpemU6IDEwcHg7IGZvbnQtd2VpZ2h0OiA3MDA7IGNvbG9yOiAjNWE1YTdhOyBsZXR0ZXItc3BhY2luZzogMC44cHg7IH1cbi5zdGF0LXZhbCB7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDUwMDsgY29sb3I6ICNmZmY7IGZvbnQtdmFyaWFudC1udW1lcmljOiB0YWJ1bGFyLW51bXM7IH1cblxuLyog4pSA4pSA4pSAIFFVRVJZIEJVSUxERVIgU1RSSVAg4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAICovXG4uZGUtcXVlcnktYnVpbGRlciB7XG4gICAgZmxleC1zaHJpbms6IDA7XG4gICAgaGVpZ2h0OiAzOCU7XG4gICAgbWluLWhlaWdodDogMjAwcHg7XG4gICAgbWF4LWhlaWdodDogNDUlO1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgYm9yZGVyLXRvcDogMXB4IHNvbGlkICMyNTI1MzA7XG4gICAgYmFja2dyb3VuZDogIzBkMGUxNTtcbiAgICAvKiBIb3Jpem9udGFsIHNjcm9sbCBzbyBjb2x1bW5zIG5ldmVyIGNvbGxhcHNlIG9uIHNtYWxsIHNjcmVlbnMgKi9cbiAgICBvdmVyZmxvdy14OiBhdXRvO1xuICAgIG92ZXJmbG93LXk6IGhpZGRlbjtcbn1cblxuLnFiLWNvbCB7XG4gICAgZmxleDogMTtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gICAgYm9yZGVyLXJpZ2h0OiAxcHggc29saWQgIzFlMWYyYztcbiAgICAvKiBFYWNoIGNvbHVtbiBoYXMgYSBtaW5pbXVtIHdpZHRoIHNvIGl0IGRvZXNuJ3QgY3J1c2ggKi9cbiAgICBtaW4td2lkdGg6IDEzMHB4O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG59XG5cbi5xYi1jb2w6bGFzdC1jaGlsZCB7IGJvcmRlci1yaWdodDogbm9uZTsgfVxuXG4ucWItY29sLWhlYWRlciB7XG4gICAgaGVpZ2h0OiAzNHB4O1xuICAgIG1pbi1oZWlnaHQ6IDM0cHg7XG4gICAgYmFja2dyb3VuZDogIzE3MTgxZjtcbiAgICBib3JkZXItYm90dG9tOiAxcHggc29saWQgIzI1MjUzMDtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgcGFkZGluZzogMCAxMnB4O1xuICAgIGZvbnQtc2l6ZTogMTBweDtcbiAgICBmb250LXdlaWdodDogNzAwO1xuICAgIGNvbG9yOiAjOGU5MWExO1xuICAgIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7XG4gICAgbGV0dGVyLXNwYWNpbmc6IDAuNnB4O1xuICAgIGdhcDogNnB4O1xuICAgIGZsZXgtc2hyaW5rOiAwO1xuICAgIHdoaXRlLXNwYWNlOiBub3dyYXA7XG59XG5cbi5xYi1iYWRnZSB7XG4gICAgYmFja2dyb3VuZDogIzAwYTNmZjtcbiAgICBjb2xvcjogI2ZmZjtcbiAgICBib3JkZXItcmFkaXVzOiAxMHB4O1xuICAgIHBhZGRpbmc6IDFweCA3cHg7XG4gICAgZm9udC1zaXplOiAxMHB4O1xuICAgIGZvbnQtd2VpZ2h0OiA3MDA7XG59XG5cbi5xYi1jb2wtYm9keSB7XG4gICAgZmxleDogMTtcbiAgICBvdmVyZmxvdy15OiBhdXRvOyAgICAvKiB2ZXJ0aWNhbCBzY3JvbGwgaW5zaWRlIGVhY2ggY29sdW1uICovXG4gICAgb3ZlcmZsb3cteDogaGlkZGVuO1xuICAgIHBhZGRpbmc6IDRweCAwO1xuICAgIG1pbi1oZWlnaHQ6IDA7XG59XG5cbi5xYi1pdGVtIHtcbiAgICBwYWRkaW5nOiA3cHggMTJweDtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgZ2FwOiA4cHg7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGZvbnQtc2l6ZTogMTJweDtcbiAgICBjb2xvcjogI2MwYzJjYztcbiAgICB0cmFuc2l0aW9uOiBiYWNrZ3JvdW5kIDAuMXM7XG4gICAgd2hpdGUtc3BhY2U6IG5vd3JhcDtcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuICAgIHRleHQtb3ZlcmZsb3c6IGVsbGlwc2lzO1xufVxuXG4ucWItaXRlbTpob3ZlciB7IGJhY2tncm91bmQ6ICMxYTFiMjU7IH1cbi5xYi1pdGVtLmFjdGl2ZSB7IGJhY2tncm91bmQ6ICMwZDIwMzU7IGNvbG9yOiAjMDBhM2ZmOyB9XG5cbi5xYi1lbXB0eSB7IHBhZGRpbmc6IDE0cHggMTJweDsgY29sb3I6ICM0NDQ0NTU7IGZvbnQtc2l6ZTogMTJweDsgZm9udC1zdHlsZTogaXRhbGljOyB9XG5cbi8qIEZST00gY29sdW1uICovXG4ubm90LWNvbm5lY3RlZC1tc2cge1xuICAgIGRpc3BsYXk6IGZsZXg7IGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjsgZ2FwOiA4cHg7XG4gICAgcGFkZGluZzogMTZweDsgY29sb3I6ICNmZjZiNmI7XG4gICAgZm9udC1zaXplOiAxMnB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7XG59XG5cbi5jb25uZWN0ZWQtaW5mbyB7XG4gICAgcGFkZGluZzogMTBweCAxMnB4O1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgZmxleC1kaXJlY3Rpb246IGNvbHVtbjtcbiAgICBnYXA6IDVweDtcbn1cblxuLmNvbm4tYmFkZ2Uge1xuICAgIGRpc3BsYXk6IGZsZXg7IGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgZ2FwOiA0cHg7IGZvbnQtc2l6ZTogMTJweDtcbiAgICBjb2xvcjogIzNjYjQ0YjsgZm9udC13ZWlnaHQ6IDYwMDtcbn1cblxuLmNvbm4tZGV0YWlsIHsgZm9udC1zaXplOiAxMXB4OyBjb2xvcjogIzU1NTU3MDsgd29yZC1icmVhazogYnJlYWstYWxsOyB9XG5cbi5idWNrZXQtcGlsbCB7XG4gICAgZm9udC1zaXplOiAxMnB4OyBmb250LXdlaWdodDogNjAwOyBjb2xvcjogIzAwYTNmZjtcbiAgICBiYWNrZ3JvdW5kOiAjMGQyMDM1OyBib3JkZXI6IDFweCBzb2xpZCAjMDBhM2ZmMzM7XG4gICAgYm9yZGVyLXJhZGl1czogNnB4OyBwYWRkaW5nOiAzcHggOHB4O1xufVxuXG4uY29uZmlndXJlLWJ0biB7XG4gICAgYmFja2dyb3VuZDogIzAwYTNmZjsgY29sb3I6ICNmZmY7XG4gICAgYm9yZGVyOiBub25lOyBib3JkZXItcmFkaXVzOiA1cHg7XG4gICAgcGFkZGluZzogNXB4IDE0cHg7IGZvbnQtc2l6ZTogMTJweDsgY3Vyc29yOiBwb2ludGVyO1xuICAgIG1hcmdpbi10b3A6IDRweDtcbn1cblxuLnJlY29uZmlndXJlLWJ0biB7XG4gICAgYmFja2dyb3VuZDogdHJhbnNwYXJlbnQ7IGJvcmRlcjogMXB4IHNvbGlkICMyNTI1MzA7XG4gICAgY29sb3I6ICM4ZTkxYTE7IGJvcmRlci1yYWRpdXM6IDRweDtcbiAgICBwYWRkaW5nOiAzcHggOHB4OyBmb250LXNpemU6IDExcHg7IGN1cnNvcjogcG9pbnRlcjtcbiAgICBkaXNwbGF5OiBmbGV4OyBhbGlnbi1pdGVtczogY2VudGVyOyBnYXA6IDNweDsgbWFyZ2luLXRvcDogNHB4O1xuICAgIHdpZHRoOiBmaXQtY29udGVudDtcbn1cblxuLnJlY29uZmlndXJlLWJ0bjpob3ZlciB7IGJvcmRlci1jb2xvcjogIzAwYTNmZjsgY29sb3I6ICMwMGEzZmY7IH1cblxuLyogVElNRSBSQU5HRSArIEFHR1JFR0FUSU9OIGNvbHVtbiAqL1xuLnFiLXRpbWUtY29sIHsgZmxleDogMCAwIDIxMHB4OyBtaW4td2lkdGg6IDIxMHB4OyB9XG5cbi5zZWN0aW9uLWxhYmVsIHtcbiAgICBmb250LXNpemU6IDEwcHg7XG4gICAgZm9udC13ZWlnaHQ6IDcwMDtcbiAgICBjb2xvcjogIzhlOTFhMTtcbiAgICB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlO1xuICAgIGxldHRlci1zcGFjaW5nOiAwLjZweDtcbiAgICBtYXJnaW4tYm90dG9tOiA1cHg7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgIGdhcDogNHB4O1xufVxuXG4uYWdnLXRpcCB7IGN1cnNvcjogaGVscDsgY29sb3I6ICM1NTU1NzA7IH1cblxuLnRpbWUtcHJlc2V0cyB7IGRpc3BsYXk6IGZsZXg7IGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47IGdhcDogNHB4OyBtYXJnaW4tYm90dG9tOiA4cHg7IH1cblxuLnRpbWUtcHJlc2V0LWJ0biB7XG4gICAgYmFja2dyb3VuZDogdHJhbnNwYXJlbnQ7XG4gICAgYm9yZGVyOiAxcHggc29saWQgIzI1MjUzMDtcbiAgICBjb2xvcjogIzhlOTFhMTtcbiAgICBib3JkZXItcmFkaXVzOiA1cHg7XG4gICAgcGFkZGluZzogNnB4IDEwcHg7XG4gICAgZm9udC1zaXplOiAxMXB4O1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICB0ZXh0LWFsaWduOiBsZWZ0O1xuICAgIHRyYW5zaXRpb246IGFsbCAwLjFzO1xuICAgIHdoaXRlLXNwYWNlOiBub3dyYXA7XG59XG5cbi50aW1lLXByZXNldC1idG46aG92ZXIgeyBib3JkZXItY29sb3I6ICMwMGEzZmY7IGNvbG9yOiAjMDBhM2ZmOyB9XG4udGltZS1wcmVzZXQtYnRuLmFjdGl2ZSB7IGJhY2tncm91bmQ6ICMwZDIwMzU7IGJvcmRlci1jb2xvcjogIzAwYTNmZjsgY29sb3I6ICMwMGEzZmY7IGZvbnQtd2VpZ2h0OiA2MDA7IH1cblxuLyogQ3VzdG9tIGRhdGUgcmFuZ2UgaW5wdXRzICovXG4uY3VzdG9tLXJhbmdlLWlucHV0cyB7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICAgIGdhcDogNHB4O1xuICAgIGJvcmRlci10b3A6IDFweCBzb2xpZCAjMjUyNTMwO1xuICAgIHBhZGRpbmctdG9wOiA4cHg7XG4gICAgbWFyZ2luLWJvdHRvbTogOHB4O1xufVxuXG4ucmFuZ2UtbGFiZWwge1xuICAgIGZvbnQtc2l6ZTogMTBweDtcbiAgICBmb250LXdlaWdodDogNzAwO1xuICAgIGNvbG9yOiAjOGU5MWExO1xuICAgIGxldHRlci1zcGFjaW5nOiAwLjZweDtcbiAgICB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlO1xufVxuXG4ucmFuZ2UtaW5wdXQge1xuICAgIHdpZHRoOiAxMDAlO1xuICAgIGJhY2tncm91bmQ6ICMwZDBlMTU7XG4gICAgYm9yZGVyOiAxcHggc29saWQgIzI1MjUzMDtcbiAgICBib3JkZXItcmFkaXVzOiA1cHg7XG4gICAgY29sb3I6ICNmZmY7XG4gICAgcGFkZGluZzogNXB4IDhweDtcbiAgICBmb250LXNpemU6IDExcHg7XG4gICAgb3V0bGluZTogbm9uZTtcbiAgICBib3gtc2l6aW5nOiBib3JkZXItYm94O1xuICAgIGNvbG9yLXNjaGVtZTogZGFyaztcbn1cblxuLnJhbmdlLWlucHV0OmZvY3VzIHsgYm9yZGVyLWNvbG9yOiAjMDBhM2ZmOyB9XG5cbi8qIEFnZ3JlZ2F0aW9uIHdpbmRvdyBncmlkICovXG4uYWdnLWdyaWQge1xuICAgIGRpc3BsYXk6IGdyaWQ7XG4gICAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOiAxZnIgMWZyO1xuICAgIGdhcDogM3B4O1xuICAgIG1hcmdpbi1ib3R0b206IDZweDtcbn1cblxuLmFnZy1idG4ge1xuICAgIGJhY2tncm91bmQ6IHRyYW5zcGFyZW50O1xuICAgIGJvcmRlcjogMXB4IHNvbGlkICMyNTI1MzA7XG4gICAgY29sb3I6ICM4ZTkxYTE7XG4gICAgYm9yZGVyLXJhZGl1czogNHB4O1xuICAgIHBhZGRpbmc6IDRweCAzcHg7XG4gICAgZm9udC1zaXplOiAxMHB4O1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gICAgdHJhbnNpdGlvbjogYWxsIDAuMXM7XG4gICAgd2hpdGUtc3BhY2U6IG5vd3JhcDtcbn1cblxuLmFnZy1idG46aG92ZXIgeyBib3JkZXItY29sb3I6ICMwMGEzZmY7IGNvbG9yOiAjMDBhM2ZmOyB9XG4uYWdnLWJ0bi5hY3RpdmUgeyBiYWNrZ3JvdW5kOiAjMGQyMDM1OyBib3JkZXItY29sb3I6ICMwMGEzZmY7IGNvbG9yOiAjMDBhM2ZmOyBmb250LXdlaWdodDogNzAwOyB9XG5cbi8qIEZ1bmN0aW9uIGJ1dHRvbnMgKi9cbi5mbi1yb3cgeyBkaXNwbGF5OiBmbGV4OyBnYXA6IDNweDsgZmxleC13cmFwOiB3cmFwOyB9XG5cbi5mbi1idG4ge1xuICAgIGJhY2tncm91bmQ6IHRyYW5zcGFyZW50O1xuICAgIGJvcmRlcjogMXB4IHNvbGlkICMyNTI1MzA7XG4gICAgY29sb3I6ICM4ZTkxYTE7XG4gICAgYm9yZGVyLXJhZGl1czogNHB4O1xuICAgIHBhZGRpbmc6IDNweCA3cHg7XG4gICAgZm9udC1zaXplOiAxMHB4O1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICB0cmFuc2l0aW9uOiBhbGwgMC4xcztcbn1cblxuLmZuLWJ0bjpob3ZlciB7IGJvcmRlci1jb2xvcjogIzNjYjQ0YjsgY29sb3I6ICMzY2I0NGI7IH1cbi5mbi1idG4uYWN0aXZlIHsgYmFja2dyb3VuZDogIzBhMjAxMDsgYm9yZGVyLWNvbG9yOiAjM2NiNDRiOyBjb2xvcjogIzNjYjQ0YjsgZm9udC13ZWlnaHQ6IDcwMDsgfVxuXG4vKiBSYXcgbW9kZSB3YXJuaW5nICovXG4ucmF3LW5vdGUge1xuICAgIGJhY2tncm91bmQ6IHJnYmEoMjU1LCAyMjUsIDI1LCAwLjA4KTtcbiAgICBib3JkZXI6IDFweCBzb2xpZCByZ2JhKDI1NSwgMjI1LCAyNSwgMC4yKTtcbiAgICBib3JkZXItcmFkaXVzOiA1cHg7XG4gICAgcGFkZGluZzogNnB4IDhweDtcbiAgICBmb250LXNpemU6IDExcHg7XG4gICAgY29sb3I6ICNhYWE7XG4gICAgbWFyZ2luLXRvcDogNnB4O1xuICAgIGxpbmUtaGVpZ2h0OiAxLjU7XG59XG5cbi8qIFNjcm9sbGJhcnMgKi9cbjo6LXdlYmtpdC1zY3JvbGxiYXIgeyB3aWR0aDogNXB4OyBoZWlnaHQ6IDVweDsgfVxuOjotd2Via2l0LXNjcm9sbGJhci10cmFjayB7IGJhY2tncm91bmQ6ICMwZDBlMTU7IH1cbjo6LXdlYmtpdC1zY3JvbGxiYXItdGh1bWIgeyBiYWNrZ3JvdW5kOiAjMjUyNTMwOyBib3JkZXItcmFkaXVzOiA0cHg7IH1cbjo6LXdlYmtpdC1zY3JvbGxiYXItdGh1bWI6aG92ZXIgeyBiYWNrZ3JvdW5kOiAjM2EzYTUwOyB9XG5cbi8qIFNwaW4gYW5pbWF0aW9uICovXG5Aa2V5ZnJhbWVzIHNwaW4geyB0byB7IHRyYW5zZm9ybTogcm90YXRlKDM2MGRlZyk7IH0gfVxuLnNwaW4geyBhbmltYXRpb246IHNwaW4gMC44cyBsaW5lYXIgaW5maW5pdGU7IGRpc3BsYXk6IGlubGluZS1ibG9jazsgfVxuIl19 */`, "",{"version":3,"sources":["webpack://./src/app/analytics/analytics.component.css"],"names":[],"mappings":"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","sourcesContent":["/* =========================================================\n   DATA EXPLORER — Full-height dark theme\n   ========================================================= */\n:host {\n    display: block;\n    height: 100%;\n    width: 100%;\n    overflow: hidden;\n}\n\n.data-explorer {\n    display: flex;\n    flex-direction: column;\n    height: 100%;\n    width: 100%;\n    background-color: #0d0e15;\n    color: #bec2cc;\n    font-family: 'Roboto', 'Inter', sans-serif;\n    overflow: hidden;\n    box-sizing: border-box;\n}\n\n/* ─── HEADER ─────────────────────────────────────────────── */\n.de-header {\n    flex-shrink: 0;\n    height: 52px;\n    min-height: 52px;\n    background-color: #17181f;\n    border-bottom: 1px solid #252530;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    padding: 0 20px;\n    overflow: hidden;\n}\n\n.de-title {\n    font-size: 18px;\n    font-weight: 600;\n    color: #ffffff;\n    letter-spacing: 0.5px;\n    white-space: nowrap;\n}\n\n/* Result meta badge in header */\n.result-meta {\n    display: flex;\n    align-items: center;\n    gap: 5px;\n    background: #1a1b25;\n    border: 1px solid #252530;\n    border-radius: 20px;\n    padding: 4px 12px;\n    font-size: 11px;\n    color: #8e91a1;\n    margin-left: 12px;\n    white-space: nowrap;\n}\n\n.de-header-left,\n.de-header-right {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    flex-shrink: 0;\n}\n\n.chart-type-pill {\n    display: flex;\n    border: 1px solid #2e2e40;\n    border-radius: 6px;\n    overflow: hidden;\n}\n\n.pill-btn {\n    background: transparent;\n    color: #8e91a1;\n    border: none;\n    padding: 6px 14px;\n    font-size: 12px;\n    cursor: pointer;\n    transition: background 0.15s;\n    white-space: nowrap;\n}\n\n.pill-btn:hover { background: #1f2030; color: #fff; }\n.pill-btn.active { background: #00a3ff; color: #fff; }\n\n.de-submit-btn {\n    background: #00a3ff;\n    color: #fff;\n    border: none;\n    border-radius: 6px;\n    padding: 8px 18px;\n    font-size: 13px;\n    font-weight: 700;\n    cursor: pointer;\n    letter-spacing: 1px;\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    transition: background 0.15s, opacity 0.15s;\n    white-space: nowrap;\n}\n\n.de-submit-btn:hover:not(:disabled) { background: #0088d4; }\n.de-submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }\n\n/* ─── CHART AREA ─────────────────────────────────────────── */\n.de-chart-area {\n    flex: 1;\n    position: relative;\n    overflow: hidden;\n    border-bottom: 1px solid #252530;\n    min-height: 0;\n    background: #0d0e15;\n}\n\n/* uPlot raw container */\n.de-chart-canvas {\n    position: absolute;\n    inset: 0;\n    padding: 8px;\n    box-sizing: border-box;\n    background: #0d0e15;\n    overflow: hidden;\n}\n\n/* ── Connection overlay ── */\n.de-overlay {\n    position: absolute;\n    inset: 0;\n    background: rgba(13, 14, 21, 0.94);\n    display: flex;\n    align-items: flex-start;       /* top-align so card isn't hidden on small screens */\n    justify-content: center;\n    z-index: 10;\n    backdrop-filter: blur(4px);\n    overflow-y: auto;              /* scroll when card is taller than overlay */\n    padding: 24px 16px 24px 16px;\n    box-sizing: border-box;\n}\n\n.conn-card {\n    background: #17181f;\n    border: 1px solid #252530;\n    border-radius: 12px;\n    padding: 28px 32px;\n    width: 100%;\n    max-width: 440px;\n    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);\n    flex-shrink: 0;               /* don't compress the card */\n}\n\n.conn-card-header {\n    font-size: 17px;\n    font-weight: 600;\n    color: #fff;\n    margin-bottom: 18px;\n    display: flex;\n    align-items: center;\n}\n\n.conn-error {\n    background: rgba(255, 80, 80, 0.12);\n    border: 1px solid rgba(255, 80, 80, 0.3);\n    border-radius: 6px;\n    padding: 8px 12px;\n    color: #ff6b6b;\n    font-size: 12px;\n    margin-bottom: 14px;\n}\n\n.conn-field { margin-bottom: 12px; }\n\n.conn-field label {\n    display: block;\n    font-size: 11px;\n    font-weight: 600;\n    color: #8e91a1;\n    text-transform: uppercase;\n    letter-spacing: 0.8px;\n    margin-bottom: 5px;\n}\n\n.conn-field input {\n    width: 100%;\n    background: #0d0e15;\n    border: 1px solid #252530;\n    border-radius: 6px;\n    color: #fff;\n    padding: 9px 12px;\n    font-size: 13px;\n    outline: none;\n    box-sizing: border-box;\n    transition: border-color 0.15s;\n}\n\n.conn-field input:focus { border-color: #00a3ff; }\n\n.test-btn {\n    width: 100%;\n    background: #00a3ff;\n    color: #fff;\n    border: none;\n    border-radius: 6px;\n    padding: 11px;\n    font-size: 13px;\n    font-weight: 700;\n    cursor: pointer;\n    margin-top: 8px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: 6px;\n    transition: background 0.15s;\n}\n\n.test-btn:hover:not(:disabled) { background: #0088d4; }\n.test-btn:disabled { opacity: 0.5; cursor: not-allowed; }\n\n/* ── Empty / loading / error ── */\n.de-empty-prompt {\n    position: absolute; inset: 0;\n    display: flex; flex-direction: column;\n    align-items: center; justify-content: center;\n    color: #444455; gap: 12px;\n    pointer-events: none;\n}\n\n.de-empty-prompt p { font-size: 14px; color: #666680; }\n.de-empty-prompt strong { color: #00a3ff; }\n\n.de-loading {\n    position: absolute; inset: 0;\n    display: flex; flex-direction: column;\n    align-items: center; justify-content: center;\n    gap: 10px; color: #00a3ff;\n    pointer-events: none;\n}\n\n.de-loading p { font-size: 14px; color: #8e91a1; margin: 0; }\n.loading-hint { font-size: 11px !important; color: #444455 !important; }\n\n.de-error-msg {\n    position: absolute; top: 16px; left: 50%; transform: translateX(-50%);\n    background: rgba(255, 80, 80, 0.12);\n    border: 1px solid rgba(255, 80, 80, 0.3);\n    border-radius: 8px; padding: 10px 18px;\n    color: #ff6b6b; font-size: 13px;\n    display: flex; align-items: center; gap: 8px;\n    z-index: 5; white-space: nowrap;\n}\n\n/* ── Table view ── */\n.de-table-container {\n    height: 100%;\n    overflow: hidden;\n    display: flex;\n    flex-direction: column;\n}\n\n.table-toolbar {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    padding: 8px 16px;\n    background: #17181f;\n    border-bottom: 1px solid #252530;\n    flex-shrink: 0;\n}\n\n.table-info {\n    font-size: 12px;\n    color: #8e91a1;\n    display: flex;\n    align-items: center;\n    gap: 5px;\n}\n\n/* The actual table scrolls inside the container */\n.de-table-container > table,\n.de-table-wrapper {\n    flex: 1;\n    overflow-y: auto;\n    display: block;\n}\n\n.de-table {\n    width: 100%;\n    border-collapse: collapse;\n    font-size: 13px;\n}\n\n.de-table th {\n    background: #17181f;\n    color: #8e91a1;\n    font-weight: 600;\n    padding: 10px 14px;\n    text-align: left;\n    border-bottom: 1px solid #252530;\n    position: sticky; top: 0;\n    z-index: 1;\n}\n\n.de-table td {\n    padding: 8px 14px;\n    border-bottom: 1px solid #1a1b24;\n    color: #d0d2dc;\n    font-variant-numeric: tabular-nums;\n}\n\n.de-table tr:hover td { background: #1a1b25; }\n\n.export-btn {\n    background: transparent;\n    border: 1px solid #252530;\n    color: #8e91a1;\n    border-radius: 5px;\n    padding: 5px 12px;\n    font-size: 12px;\n    cursor: pointer;\n    display: flex; align-items: center; gap: 4px;\n}\n\n.export-btn:hover { border-color: #00a3ff; color: #00a3ff; }\n\n/* ── Stats view ── */\n.de-stats-grid {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 16px;\n    padding: 20px;\n    overflow-y: auto;\n    height: 100%;\n    box-sizing: border-box;\n}\n\n.stat-card {\n    background: #17181f;\n    border: 1px solid #252530;\n    border-radius: 10px;\n    padding: 16px 20px;\n    min-width: 200px;\n}\n\n.stat-card-label {\n    font-size: 13px;\n    font-weight: 600;\n    margin-bottom: 12px;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }\n.stat-item { display: flex; flex-direction: column; gap: 2px; }\n.stat-key { font-size: 10px; font-weight: 700; color: #5a5a7a; letter-spacing: 0.8px; }\n.stat-val { font-size: 16px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; }\n\n/* ─── QUERY BUILDER STRIP ────────────────────────────────── */\n.de-query-builder {\n    flex-shrink: 0;\n    height: 38%;\n    min-height: 200px;\n    max-height: 45%;\n    display: flex;\n    border-top: 1px solid #252530;\n    background: #0d0e15;\n    /* Horizontal scroll so columns never collapse on small screens */\n    overflow-x: auto;\n    overflow-y: hidden;\n}\n\n.qb-col {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    border-right: 1px solid #1e1f2c;\n    /* Each column has a minimum width so it doesn't crush */\n    min-width: 130px;\n    overflow: hidden;\n}\n\n.qb-col:last-child { border-right: none; }\n\n.qb-col-header {\n    height: 34px;\n    min-height: 34px;\n    background: #17181f;\n    border-bottom: 1px solid #252530;\n    display: flex;\n    align-items: center;\n    padding: 0 12px;\n    font-size: 10px;\n    font-weight: 700;\n    color: #8e91a1;\n    text-transform: uppercase;\n    letter-spacing: 0.6px;\n    gap: 6px;\n    flex-shrink: 0;\n    white-space: nowrap;\n}\n\n.qb-badge {\n    background: #00a3ff;\n    color: #fff;\n    border-radius: 10px;\n    padding: 1px 7px;\n    font-size: 10px;\n    font-weight: 700;\n}\n\n.qb-col-body {\n    flex: 1;\n    overflow-y: auto;    /* vertical scroll inside each column */\n    overflow-x: hidden;\n    padding: 4px 0;\n    min-height: 0;\n}\n\n.qb-item {\n    padding: 7px 12px;\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    cursor: pointer;\n    font-size: 12px;\n    color: #c0c2cc;\n    transition: background 0.1s;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n.qb-item:hover { background: #1a1b25; }\n.qb-item.active { background: #0d2035; color: #00a3ff; }\n\n.qb-empty { padding: 14px 12px; color: #444455; font-size: 12px; font-style: italic; }\n\n/* FROM column */\n.not-connected-msg {\n    display: flex; flex-direction: column;\n    align-items: center; gap: 8px;\n    padding: 16px; color: #ff6b6b;\n    font-size: 12px; text-align: center;\n}\n\n.connected-info {\n    padding: 10px 12px;\n    display: flex;\n    flex-direction: column;\n    gap: 5px;\n}\n\n.conn-badge {\n    display: flex; align-items: center;\n    gap: 4px; font-size: 12px;\n    color: #3cb44b; font-weight: 600;\n}\n\n.conn-detail { font-size: 11px; color: #555570; word-break: break-all; }\n\n.bucket-pill {\n    font-size: 12px; font-weight: 600; color: #00a3ff;\n    background: #0d2035; border: 1px solid #00a3ff33;\n    border-radius: 6px; padding: 3px 8px;\n}\n\n.configure-btn {\n    background: #00a3ff; color: #fff;\n    border: none; border-radius: 5px;\n    padding: 5px 14px; font-size: 12px; cursor: pointer;\n    margin-top: 4px;\n}\n\n.reconfigure-btn {\n    background: transparent; border: 1px solid #252530;\n    color: #8e91a1; border-radius: 4px;\n    padding: 3px 8px; font-size: 11px; cursor: pointer;\n    display: flex; align-items: center; gap: 3px; margin-top: 4px;\n    width: fit-content;\n}\n\n.reconfigure-btn:hover { border-color: #00a3ff; color: #00a3ff; }\n\n/* TIME RANGE + AGGREGATION column */\n.qb-time-col { flex: 0 0 210px; min-width: 210px; }\n\n.section-label {\n    font-size: 10px;\n    font-weight: 700;\n    color: #8e91a1;\n    text-transform: uppercase;\n    letter-spacing: 0.6px;\n    margin-bottom: 5px;\n    display: flex;\n    align-items: center;\n    gap: 4px;\n}\n\n.agg-tip { cursor: help; color: #555570; }\n\n.time-presets { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }\n\n.time-preset-btn {\n    background: transparent;\n    border: 1px solid #252530;\n    color: #8e91a1;\n    border-radius: 5px;\n    padding: 6px 10px;\n    font-size: 11px;\n    cursor: pointer;\n    text-align: left;\n    transition: all 0.1s;\n    white-space: nowrap;\n}\n\n.time-preset-btn:hover { border-color: #00a3ff; color: #00a3ff; }\n.time-preset-btn.active { background: #0d2035; border-color: #00a3ff; color: #00a3ff; font-weight: 600; }\n\n/* Custom date range inputs */\n.custom-range-inputs {\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n    border-top: 1px solid #252530;\n    padding-top: 8px;\n    margin-bottom: 8px;\n}\n\n.range-label {\n    font-size: 10px;\n    font-weight: 700;\n    color: #8e91a1;\n    letter-spacing: 0.6px;\n    text-transform: uppercase;\n}\n\n.range-input {\n    width: 100%;\n    background: #0d0e15;\n    border: 1px solid #252530;\n    border-radius: 5px;\n    color: #fff;\n    padding: 5px 8px;\n    font-size: 11px;\n    outline: none;\n    box-sizing: border-box;\n    color-scheme: dark;\n}\n\n.range-input:focus { border-color: #00a3ff; }\n\n/* Aggregation window grid */\n.agg-grid {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 3px;\n    margin-bottom: 6px;\n}\n\n.agg-btn {\n    background: transparent;\n    border: 1px solid #252530;\n    color: #8e91a1;\n    border-radius: 4px;\n    padding: 4px 3px;\n    font-size: 10px;\n    cursor: pointer;\n    text-align: center;\n    transition: all 0.1s;\n    white-space: nowrap;\n}\n\n.agg-btn:hover { border-color: #00a3ff; color: #00a3ff; }\n.agg-btn.active { background: #0d2035; border-color: #00a3ff; color: #00a3ff; font-weight: 700; }\n\n/* Function buttons */\n.fn-row { display: flex; gap: 3px; flex-wrap: wrap; }\n\n.fn-btn {\n    background: transparent;\n    border: 1px solid #252530;\n    color: #8e91a1;\n    border-radius: 4px;\n    padding: 3px 7px;\n    font-size: 10px;\n    cursor: pointer;\n    transition: all 0.1s;\n}\n\n.fn-btn:hover { border-color: #3cb44b; color: #3cb44b; }\n.fn-btn.active { background: #0a2010; border-color: #3cb44b; color: #3cb44b; font-weight: 700; }\n\n/* Raw mode warning */\n.raw-note {\n    background: rgba(255, 225, 25, 0.08);\n    border: 1px solid rgba(255, 225, 25, 0.2);\n    border-radius: 5px;\n    padding: 6px 8px;\n    font-size: 11px;\n    color: #aaa;\n    margin-top: 6px;\n    line-height: 1.5;\n}\n\n/* Scrollbars */\n::-webkit-scrollbar { width: 5px; height: 5px; }\n::-webkit-scrollbar-track { background: #0d0e15; }\n::-webkit-scrollbar-thumb { background: #252530; border-radius: 4px; }\n::-webkit-scrollbar-thumb:hover { background: #3a3a50; }\n\n/* Spin animation */\n@keyframes spin { to { transform: rotate(360deg); } }\n.spin { animation: spin 0.8s linear infinite; display: inline-block; }\n"],"sourceRoot":""}]);
+// Exports
+module.exports = ___CSS_LOADER_EXPORT___.toString();
+
+
+/***/ }),
+
 /***/ 56715:
 /*!**********************************************!*\
   !*** ./src/app/app.component.css?ngResource ***!
@@ -54955,6 +56268,16 @@ ___CSS_LOADER_EXPORT___.push([module.id, `
     width: 100%;
     height: 100% !important;
     background-color:#FFFFFF
+}
+
+/* Analytics page — full dark background, no white gap */
+.work-analytics {
+    background-color: #0d0e15;
+    height: calc(100% - 46px);
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .work-void {
@@ -54996,7 +56319,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `
 .hidden {
   display: none !important;
 }
-/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImFwcC5jb21wb25lbnQuY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiI7QUFDQTtJQUNJLFdBQVc7SUFDWCx1QkFBdUI7SUFDdkI7QUFDSjs7QUFFQTtJQUNJLFlBQVk7SUFDWixXQUFXO0FBQ2Y7O0FBRUE7SUFDSSx3QkFBd0I7SUFDeEIsMkJBQTJCO0lBQzNCLGdCQUFnQjtBQUNwQjs7QUFFQTtJQUNJLHdCQUF3QjtJQUN4QixZQUFZO0lBQ1osZ0JBQWdCO0FBQ3BCOztBQUVBO0lBQ0ksaUNBQWlDO0FBQ3JDOztBQUVBO0lBQ0ksWUFBWTtJQUNaLGlCQUFpQjtJQUNqQixVQUFVO0FBQ2Q7O0FBRUE7SUFDSSxrQkFBa0I7SUFDbEIsWUFBWTtJQUNaLFVBQVU7SUFDViwwQkFBMEI7SUFDMUIscUNBQXFDO0lBQ3JDLHVDQUF1QztBQUMzQzs7QUFFQTtFQUNFLHdCQUF3QjtBQUMxQiIsImZpbGUiOiJhcHAuY29tcG9uZW50LmNzcyIsInNvdXJjZXNDb250ZW50IjpbIlxyXG4uY29udGFpbmVyIHtcclxuICAgIHdpZHRoOiAxMDAlO1xyXG4gICAgaGVpZ2h0OiAxMDAlICFpbXBvcnRhbnQ7XHJcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiNGRkZGRkZcclxufVxyXG5cclxuLndvcmstdm9pZCB7XHJcbiAgICBoZWlnaHQ6IDEwMCU7XHJcbiAgICB3aWR0aDogMTAwJTtcclxufVxyXG5cclxuLndvcmstZWRpdG9yIHtcclxuICAgIGJhY2tncm91bmQtY29sb3I6I0ZGRkZGRjtcclxuICAgIGhlaWdodDogY2FsYygxMDAlIC0gKDQ2cHgpKTtcclxuICAgIG1pbi13aWR0aDogODAwcHg7XHJcbn1cclxuXHJcbi53b3JrLWhvbWUge1xyXG4gICAgYmFja2dyb3VuZC1jb2xvcjojRkZGRkZGO1xyXG4gICAgaGVpZ2h0OiAxMDAlO1xyXG4gICAgbWluLXdpZHRoOiA2NDBweDtcclxufVxyXG5cclxuLmhlYWRlciB7XHJcbiAgICAvKiBoZWlnaHQ6IDQwcHggIWltcG9ydGFudDsgICAgICovXHJcbn1cclxuXHJcbi5mb290ZXIge1xyXG4gICAgaGVpZ2h0OiAyMHB4O1xyXG4gICAgcG9zaXRpb246YWJzb2x1dGU7XHJcbiAgICBib3R0b206MHB4O1xyXG59XHJcblxyXG4uZmFiLWJ1dHRvbiB7XHJcbiAgICBwb3NpdGlvbjogYWJzb2x1dGU7XHJcbiAgICBib3R0b206IDIwcHg7XHJcbiAgICBsZWZ0OiAxMHB4O1xyXG4gICAgY29sb3I6IHJnYmEoMjU1LDI1NSwyNTUsMSk7XHJcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiByZ2JhKDY4LDEzOCwyNTUsIDApO1xyXG4gICAgLyogYmFja2dyb3VuZC1jb2xvcjogcmdiYSgwLDAsMCwwLjkpOyAqL1xyXG59XHJcblxyXG4uaGlkZGVuIHtcclxuICBkaXNwbGF5OiBub25lICFpbXBvcnRhbnQ7XHJcbn0iXX0= */`, "",{"version":3,"sources":["webpack://./src/app/app.component.css"],"names":[],"mappings":";AACA;IACI,WAAW;IACX,uBAAuB;IACvB;AACJ;;AAEA;IACI,YAAY;IACZ,WAAW;AACf;;AAEA;IACI,wBAAwB;IACxB,2BAA2B;IAC3B,gBAAgB;AACpB;;AAEA;IACI,wBAAwB;IACxB,YAAY;IACZ,gBAAgB;AACpB;;AAEA;IACI,iCAAiC;AACrC;;AAEA;IACI,YAAY;IACZ,iBAAiB;IACjB,UAAU;AACd;;AAEA;IACI,kBAAkB;IAClB,YAAY;IACZ,UAAU;IACV,0BAA0B;IAC1B,qCAAqC;IACrC,uCAAuC;AAC3C;;AAEA;EACE,wBAAwB;AAC1B;AACA,ouDAAouD","sourcesContent":["\r\n.container {\r\n    width: 100%;\r\n    height: 100% !important;\r\n    background-color:#FFFFFF\r\n}\r\n\r\n.work-void {\r\n    height: 100%;\r\n    width: 100%;\r\n}\r\n\r\n.work-editor {\r\n    background-color:#FFFFFF;\r\n    height: calc(100% - (46px));\r\n    min-width: 800px;\r\n}\r\n\r\n.work-home {\r\n    background-color:#FFFFFF;\r\n    height: 100%;\r\n    min-width: 640px;\r\n}\r\n\r\n.header {\r\n    /* height: 40px !important;     */\r\n}\r\n\r\n.footer {\r\n    height: 20px;\r\n    position:absolute;\r\n    bottom:0px;\r\n}\r\n\r\n.fab-button {\r\n    position: absolute;\r\n    bottom: 20px;\r\n    left: 10px;\r\n    color: rgba(255,255,255,1);\r\n    background-color: rgba(68,138,255, 0);\r\n    /* background-color: rgba(0,0,0,0.9); */\r\n}\r\n\r\n.hidden {\r\n  display: none !important;\r\n}"],"sourceRoot":""}]);
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImFwcC5jb21wb25lbnQuY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiI7QUFDQTtJQUNJLFdBQVc7SUFDWCx1QkFBdUI7SUFDdkI7QUFDSjs7QUFFQSx3REFBd0Q7QUFDeEQ7SUFDSSx5QkFBeUI7SUFDekIseUJBQXlCO0lBQ3pCLFdBQVc7SUFDWCxnQkFBZ0I7SUFDaEIsYUFBYTtJQUNiLHNCQUFzQjtBQUMxQjs7QUFFQTtJQUNJLFlBQVk7SUFDWixXQUFXO0FBQ2Y7O0FBRUE7SUFDSSx3QkFBd0I7SUFDeEIsMkJBQTJCO0lBQzNCLGdCQUFnQjtBQUNwQjs7QUFFQTtJQUNJLHdCQUF3QjtJQUN4QixZQUFZO0lBQ1osZ0JBQWdCO0FBQ3BCOztBQUVBO0lBQ0ksaUNBQWlDO0FBQ3JDOztBQUVBO0lBQ0ksWUFBWTtJQUNaLGlCQUFpQjtJQUNqQixVQUFVO0FBQ2Q7O0FBRUE7SUFDSSxrQkFBa0I7SUFDbEIsWUFBWTtJQUNaLFVBQVU7SUFDViwwQkFBMEI7SUFDMUIscUNBQXFDO0lBQ3JDLHVDQUF1QztBQUMzQzs7QUFFQTtFQUNFLHdCQUF3QjtBQUMxQiIsImZpbGUiOiJhcHAuY29tcG9uZW50LmNzcyIsInNvdXJjZXNDb250ZW50IjpbIlxyXG4uY29udGFpbmVyIHtcclxuICAgIHdpZHRoOiAxMDAlO1xyXG4gICAgaGVpZ2h0OiAxMDAlICFpbXBvcnRhbnQ7XHJcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiNGRkZGRkZcclxufVxyXG5cclxuLyogQW5hbHl0aWNzIHBhZ2Ug4oCUIGZ1bGwgZGFyayBiYWNrZ3JvdW5kLCBubyB3aGl0ZSBnYXAgKi9cclxuLndvcmstYW5hbHl0aWNzIHtcclxuICAgIGJhY2tncm91bmQtY29sb3I6ICMwZDBlMTU7XHJcbiAgICBoZWlnaHQ6IGNhbGMoMTAwJSAtIDQ2cHgpO1xyXG4gICAgd2lkdGg6IDEwMCU7XHJcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xyXG4gICAgZGlzcGxheTogZmxleDtcclxuICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XHJcbn1cclxuXHJcbi53b3JrLXZvaWQge1xyXG4gICAgaGVpZ2h0OiAxMDAlO1xyXG4gICAgd2lkdGg6IDEwMCU7XHJcbn1cclxuXHJcbi53b3JrLWVkaXRvciB7XHJcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiNGRkZGRkY7XHJcbiAgICBoZWlnaHQ6IGNhbGMoMTAwJSAtICg0NnB4KSk7XHJcbiAgICBtaW4td2lkdGg6IDgwMHB4O1xyXG59XHJcblxyXG4ud29yay1ob21lIHtcclxuICAgIGJhY2tncm91bmQtY29sb3I6I0ZGRkZGRjtcclxuICAgIGhlaWdodDogMTAwJTtcclxuICAgIG1pbi13aWR0aDogNjQwcHg7XHJcbn1cclxuXHJcbi5oZWFkZXIge1xyXG4gICAgLyogaGVpZ2h0OiA0MHB4ICFpbXBvcnRhbnQ7ICAgICAqL1xyXG59XHJcblxyXG4uZm9vdGVyIHtcclxuICAgIGhlaWdodDogMjBweDtcclxuICAgIHBvc2l0aW9uOmFic29sdXRlO1xyXG4gICAgYm90dG9tOjBweDtcclxufVxyXG5cclxuLmZhYi1idXR0b24ge1xyXG4gICAgcG9zaXRpb246IGFic29sdXRlO1xyXG4gICAgYm90dG9tOiAyMHB4O1xyXG4gICAgbGVmdDogMTBweDtcclxuICAgIGNvbG9yOiByZ2JhKDI1NSwyNTUsMjU1LDEpO1xyXG4gICAgYmFja2dyb3VuZC1jb2xvcjogcmdiYSg2OCwxMzgsMjU1LCAwKTtcclxuICAgIC8qIGJhY2tncm91bmQtY29sb3I6IHJnYmEoMCwwLDAsMC45KTsgKi9cclxufVxyXG5cclxuLmhpZGRlbiB7XHJcbiAgZGlzcGxheTogbm9uZSAhaW1wb3J0YW50O1xyXG59Il19 */`, "",{"version":3,"sources":["webpack://./src/app/app.component.css"],"names":[],"mappings":";AACA;IACI,WAAW;IACX,uBAAuB;IACvB;AACJ;;AAEA,wDAAwD;AACxD;IACI,yBAAyB;IACzB,yBAAyB;IACzB,WAAW;IACX,gBAAgB;IAChB,aAAa;IACb,sBAAsB;AAC1B;;AAEA;IACI,YAAY;IACZ,WAAW;AACf;;AAEA;IACI,wBAAwB;IACxB,2BAA2B;IAC3B,gBAAgB;AACpB;;AAEA;IACI,wBAAwB;IACxB,YAAY;IACZ,gBAAgB;AACpB;;AAEA;IACI,iCAAiC;AACrC;;AAEA;IACI,YAAY;IACZ,iBAAiB;IACjB,UAAU;AACd;;AAEA;IACI,kBAAkB;IAClB,YAAY;IACZ,UAAU;IACV,0BAA0B;IAC1B,qCAAqC;IACrC,uCAAuC;AAC3C;;AAEA;EACE,wBAAwB;AAC1B;AACA,4rEAA4rE","sourcesContent":["\r\n.container {\r\n    width: 100%;\r\n    height: 100% !important;\r\n    background-color:#FFFFFF\r\n}\r\n\r\n/* Analytics page — full dark background, no white gap */\r\n.work-analytics {\r\n    background-color: #0d0e15;\r\n    height: calc(100% - 46px);\r\n    width: 100%;\r\n    overflow: hidden;\r\n    display: flex;\r\n    flex-direction: column;\r\n}\r\n\r\n.work-void {\r\n    height: 100%;\r\n    width: 100%;\r\n}\r\n\r\n.work-editor {\r\n    background-color:#FFFFFF;\r\n    height: calc(100% - (46px));\r\n    min-width: 800px;\r\n}\r\n\r\n.work-home {\r\n    background-color:#FFFFFF;\r\n    height: 100%;\r\n    min-width: 640px;\r\n}\r\n\r\n.header {\r\n    /* height: 40px !important;     */\r\n}\r\n\r\n.footer {\r\n    height: 20px;\r\n    position:absolute;\r\n    bottom:0px;\r\n}\r\n\r\n.fab-button {\r\n    position: absolute;\r\n    bottom: 20px;\r\n    left: 10px;\r\n    color: rgba(255,255,255,1);\r\n    background-color: rgba(68,138,255, 0);\r\n    /* background-color: rgba(0,0,0,0.9); */\r\n}\r\n\r\n.hidden {\r\n  display: none !important;\r\n}"],"sourceRoot":""}]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___.toString();
 
@@ -66514,6 +67837,17 @@ module.exports = "<div class=\"header-panel\">\r\n    <div *ngIf=\"showType === 
 
 /***/ }),
 
+/***/ 2810:
+/*!***************************************************************!*\
+  !*** ./src/app/analytics/analytics.component.html?ngResource ***!
+  \***************************************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = "<div class=\"data-explorer\">\n\n  <!-- ══════════════ HEADER TOOLBAR ══════════════ -->\n  <div class=\"de-header\">\n    <div class=\"de-header-left\">\n      <mat-icon style=\"font-size:22px; margin-right:8px; vertical-align:middle; color:#00a3ff;\">analytics</mat-icon>\n      <span class=\"de-title\">Data Explorer</span>\n\n      <!-- Result meta badge -->\n      <div class=\"result-meta\" *ngIf=\"resultMeta && !isLoading\">\n        <mat-icon style=\"font-size:13px; vertical-align:middle; color:#00a3ff;\">info</mat-icon>\n        <span *ngIf=\"!resultMeta.rawMode\">Aggregated · {{ resultMeta.windowEvery }} · {{ resultMeta.totalPoints | number }} pts</span>\n        <span *ngIf=\"resultMeta.rawMode\">Raw Mode · {{ resultMeta.totalPoints | number }} pts</span>\n      </div>\n    </div>\n    <div class=\"de-header-right\">\n      <div class=\"chart-type-pill\">\n        <button class=\"pill-btn\" [class.active]=\"chartType === 'graph'\" (click)=\"switchView('graph')\">📈 Graph</button>\n        <button class=\"pill-btn\" [class.active]=\"chartType === 'table'\" (click)=\"switchView('table')\">📋 Table</button>\n        <button class=\"pill-btn\" [class.active]=\"chartType === 'stats'\" (click)=\"switchView('stats')\">📊 Stats</button>\n      </div>\n      <button class=\"de-submit-btn\"\n              *ngIf=\"canLoadMore\"\n              [disabled]=\"isLoading\"\n              style=\"background-color: #2b2b3b; margin-right: 8px;\"\n              (click)=\"loadMoreRaw()\">\n        <mat-icon *ngIf=\"isLoading\" class=\"spin\" style=\"font-size:15px; vertical-align:middle;\">autorenew</mat-icon>\n        {{ isLoading ? 'Loading...' : 'LOAD MORE' }}\n      </button>\n      <button class=\"de-submit-btn\"\n              [disabled]=\"!isConnected || selectedMeasurements.length === 0 || selectedTags.length === 0 || isLoading\"\n              (click)=\"submit()\">\n        <mat-icon *ngIf=\"isLoading\" class=\"spin\" style=\"font-size:15px; vertical-align:middle;\">autorenew</mat-icon>\n        {{ isLoading ? 'Loading...' : 'SUBMIT' }}\n      </button>\n    </div>\n  </div>\n\n  <!-- ══════════════ CHART / DATA AREA ══════════════ -->\n  <div class=\"de-chart-area\">\n\n    <!-- Connection overlay -->\n    <div class=\"de-overlay\" *ngIf=\"showConnectionForm\">\n      <div class=\"conn-card\">\n        <div class=\"conn-card-header\">\n          <mat-icon style=\"color:#00a3ff; margin-right:8px;\">cloud</mat-icon>\n          Connect to InfluxDB\n        </div>\n        <div class=\"conn-error\" *ngIf=\"connectionError\">{{ connectionError }}</div>\n        <div class=\"conn-field\">\n          <label>URL</label>\n          <input [(ngModel)]=\"editConn.url\" placeholder=\"http://www.xpredictcontrols.com:8086/\"\n                 (keydown)=\"$event.stopPropagation()\" (click)=\"$event.stopPropagation()\" />\n        </div>\n        <div class=\"conn-field\">\n          <label>Token</label>\n          <input [(ngModel)]=\"editConn.token\" type=\"text\" placeholder=\"your-influx-token\"\n                 (keydown)=\"$event.stopPropagation()\" (click)=\"$event.stopPropagation()\"\n                 autocomplete=\"off\" spellcheck=\"false\" />\n        </div>\n        <div class=\"conn-field\">\n          <label>Organisation</label>\n          <input [(ngModel)]=\"editConn.org\" placeholder=\"xpredict\"\n                 (keydown)=\"$event.stopPropagation()\" (click)=\"$event.stopPropagation()\" />\n        </div>\n        <div class=\"conn-field\">\n          <label>Bucket</label>\n          <input [(ngModel)]=\"editConn.bucket\" placeholder=\"HDR0026\"\n                 (keydown)=\"$event.stopPropagation()\" (click)=\"$event.stopPropagation()\" />\n        </div>\n        <button class=\"test-btn\" [disabled]=\"isTesting\" (click)=\"testConnection()\">\n          <mat-icon *ngIf=\"!isTesting\" style=\"font-size:16px; vertical-align:middle;\">electrical_services</mat-icon>\n          <mat-icon *ngIf=\"isTesting\"  class=\"spin\" style=\"font-size:16px; vertical-align:middle;\">autorenew</mat-icon>\n          {{ isTesting ? 'Connecting...' : 'Test & Connect' }}\n        </button>\n      </div>\n    </div>\n\n    <!-- Error banner -->\n    <div class=\"de-error-msg\" *ngIf=\"errorMsg && !showConnectionForm\">\n      <mat-icon style=\"color:#ff6b6b; font-size:18px;\">error_outline</mat-icon> {{ errorMsg }}\n    </div>\n\n    <!-- Loading -->\n    <div class=\"de-loading\" *ngIf=\"isLoading && !showConnectionForm\">\n      <mat-icon class=\"spin\" style=\"font-size:40px; color:#00a3ff;\">autorenew</mat-icon>\n      <p>Fetching &amp; aggregating data…</p>\n      <p class=\"loading-hint\">Using server-side aggregation to reduce data size</p>\n    </div>\n\n    <!-- Empty guide -->\n    <div class=\"de-empty-prompt\" *ngIf=\"!showConnectionForm && !hasData && !isLoading && !errorMsg\">\n      <mat-icon style=\"font-size:52px; color:#2a2a3a;\">show_chart</mat-icon>\n      <p>Select <strong>measurement → group → tag</strong> below, then click <strong>SUBMIT</strong></p>\n    </div>\n\n    <!-- GRAPH: raw uPlot div, always stays in DOM when hasData -->\n    <div #chartContainer\n         [hidden]=\"chartType !== 'graph' || !hasData || showConnectionForm || isLoading\"\n         class=\"de-chart-canvas\"></div>\n\n    <!-- TABLE -->\n    <div *ngIf=\"chartType === 'table' && hasData && !showConnectionForm && !isLoading\"\n         class=\"de-table-container\">\n      <div class=\"table-toolbar\">\n        <div class=\"table-info\" *ngIf=\"resultMeta\">\n          <mat-icon style=\"font-size:13px; vertical-align:middle; color:#8e91a1;\">table_rows</mat-icon>\n          {{ tableData.length | number }} rows\n          <span *ngIf=\"!resultMeta.rawMode\"> · aggregated every {{ resultMeta.windowEvery }}</span>\n          <span *ngIf=\"resultMeta.rawMode\"> · raw (limited)</span>\n        </div>\n        <button class=\"export-btn\" (click)=\"exportCSV()\">\n          <mat-icon style=\"font-size:15px; vertical-align:middle;\">download</mat-icon> Export CSV\n        </button>\n      </div>\n      <div style=\"flex:1; overflow-y:auto; overflow-x:auto;\">\n        <table class=\"de-table\">\n          <thead>\n            <tr>\n              <th>Time</th>\n              <th *ngFor=\"let tag of selectedTags\">{{ tag }}</th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr *ngFor=\"let row of tableData\">\n              <td>{{ row.time }}</td>\n              <td *ngFor=\"let tag of selectedTags\">{{ row[tag] | number:'1.0-4' }}</td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n\n    <!-- STATS -->\n    <div *ngIf=\"chartType === 'stats' && hasData && !showConnectionForm && !isLoading\"\n         class=\"de-stats-grid\">\n      <div class=\"stat-card\" *ngFor=\"let tag of selectedTags; let i = index\">\n        <div class=\"stat-card-label\" [style.color]=\"SERIES_COLORS[i % SERIES_COLORS.length]\">{{ tag }}</div>\n        <div class=\"stat-grid\" *ngIf=\"stats[tag]\">\n          <div class=\"stat-item\"><span class=\"stat-key\">MIN</span><span class=\"stat-val\">{{ stats[tag].min | number:'1.0-4' }}</span></div>\n          <div class=\"stat-item\"><span class=\"stat-key\">MAX</span><span class=\"stat-val\">{{ stats[tag].max | number:'1.0-4' }}</span></div>\n          <div class=\"stat-item\"><span class=\"stat-key\">AVG</span><span class=\"stat-val\">{{ stats[tag].avg | number:'1.0-4' }}</span></div>\n          <div class=\"stat-item\"><span class=\"stat-key\">LAST</span><span class=\"stat-val\">{{ stats[tag].last | number:'1.0-4' }}</span></div>\n          <div class=\"stat-item\" style=\"grid-column: 1/-1;\"><span class=\"stat-key\">DATA POINTS</span><span class=\"stat-val\" style=\"font-size:13px;\">{{ stats[tag].count | number }}</span></div>\n        </div>\n        <div *ngIf=\"!stats[tag]\" style=\"color:#555; font-size:12px;\">No data</div>\n      </div>\n    </div>\n\n  </div>\n\n  <!-- ══════════════ QUERY BUILDER STRIP ══════════════ -->\n  <div class=\"de-query-builder\">\n\n    <!-- ① FROM -->\n    <div class=\"qb-col\">\n      <div class=\"qb-col-header\">FROM</div>\n      <div class=\"qb-col-body\">\n        <div *ngIf=\"!isConnected\" class=\"not-connected-msg\">\n          <mat-icon style=\"font-size:22px; color:#ff6b6b;\">cloud_off</mat-icon>\n          <span>Not connected</span>\n          <button class=\"configure-btn\" (click)=\"showConnectionForm = true\">Configure</button>\n        </div>\n        <div *ngIf=\"isConnected\" class=\"connected-info\">\n          <div class=\"conn-badge\">\n            <mat-icon style=\"font-size:14px; color:#3cb44b; vertical-align:middle;\">cloud_done</mat-icon> Connected\n          </div>\n          <div class=\"conn-detail\" style=\"word-break:break-all;\">{{ editConn.url }}</div>\n          <div class=\"bucket-pill\">📦 {{ editConn.bucket }}</div>\n          <button class=\"reconfigure-btn\" (click)=\"disconnectAndReconfigure()\">\n            <mat-icon style=\"font-size:12px;\">edit</mat-icon> Change\n          </button>\n        </div>\n      </div>\n    </div>\n\n    <!-- ② _measurement (multi-select) -->\n    <div class=\"qb-col\">\n      <div class=\"qb-col-header\">\n        _measurement <span class=\"qb-badge\">{{ selectedMeasurements.length }}/{{ measurements.length }}</span>\n      </div>\n      <div class=\"qb-col-body\">\n        <div *ngIf=\"measurements.length === 0\" class=\"qb-empty\">{{ isConnected ? 'No measurements' : 'Connect first' }}</div>\n        <div class=\"qb-item\"\n             *ngFor=\"let m of measurements\"\n             [class.active]=\"selectedMeasurements.includes(m)\"\n             (click)=\"toggleMeasurement(m)\">\n          <mat-icon style=\"font-size:13px; width:13px; height:13px; flex-shrink:0;\"\n                    [style.color]=\"selectedMeasurements.includes(m) ? '#00a3ff' : ''\">\n            {{ selectedMeasurements.includes(m) ? 'check_box' : 'check_box_outline_blank' }}\n          </mat-icon>\n          <span>{{ m }}</span>\n        </div>\n      </div>\n    </div>\n\n    <!-- ③ group (multi-select) -->\n    <div class=\"qb-col\">\n      <div class=\"qb-col-header\">\n        GROUP ({{groupKey}}) <span class=\"qb-badge\">{{ selectedGroups.length }}/{{ groups.length }}</span>\n      </div>\n      <div class=\"qb-col-body\">\n        <div *ngIf=\"selectedMeasurements.length === 0\" class=\"qb-empty\">Select measurement first</div>\n        <div *ngIf=\"selectedMeasurements.length > 0 && groups.length === 0\" class=\"qb-empty\">No groups found</div>\n        <div class=\"qb-item\"\n             *ngFor=\"let g of groups\"\n             [class.active]=\"selectedGroups.includes(g)\"\n             (click)=\"toggleGroup(g)\">\n          <mat-icon style=\"font-size:13px; width:13px; height:13px; flex-shrink:0;\"\n                    [style.color]=\"selectedGroups.includes(g) ? '#00a3ff' : ''\">\n            {{ selectedGroups.includes(g) ? 'check_box' : 'check_box_outline_blank' }}\n          </mat-icon>\n          <span>{{ g }}</span>\n        </div>\n      </div>\n    </div>\n\n    <!-- ④ tag (multi-select) -->\n    <div class=\"qb-col\">\n      <div class=\"qb-col-header\">\n        TAG ({{tagKey}}) <span class=\"qb-badge\">{{ selectedTags.length }}/{{ tags.length }}</span>\n      </div>\n      <div class=\"qb-col-body\">\n        <div *ngIf=\"selectedGroups.length === 0\" class=\"qb-empty\">Select group first</div>\n        <div *ngIf=\"selectedGroups.length > 0 && tags.length === 0\" class=\"qb-empty\">No tags found</div>\n        <div class=\"qb-item\"\n             *ngFor=\"let tag of tags; let i = index\"\n             [class.active]=\"selectedTags.includes(tag)\"\n             (click)=\"toggleTag(tag)\">\n          <mat-icon style=\"font-size:13px; width:13px; height:13px; flex-shrink:0;\"\n                    [style.color]=\"selectedTags.includes(tag) ? SERIES_COLORS[selectedTags.indexOf(tag) % SERIES_COLORS.length] : ''\">\n            {{ selectedTags.includes(tag) ? 'check_box' : 'check_box_outline_blank' }}\n          </mat-icon>\n          <span>{{ tag }}</span>\n        </div>\n      </div>\n    </div>\n\n    <!-- ⑤ _field -->\n    <div class=\"qb-col\" style=\"min-width:100px; max-width:120px;\">\n      <div class=\"qb-col-header\">_field <span class=\"qb-badge\">1</span></div>\n      <div class=\"qb-col-body\">\n        <div class=\"qb-item active\">\n          <mat-icon style=\"font-size:13px; width:13px; height:13px; color:#00a3ff; flex-shrink:0;\">check_box</mat-icon>\n          <span>value</span>\n        </div>\n      </div>\n    </div>\n\n    <!-- ⑥ TIME RANGE + AGGREGATION -->\n    <div class=\"qb-col qb-time-col\">\n      <div class=\"qb-col-header\">TIME &amp; AGGREGATION</div>\n      <div class=\"qb-col-body\" style=\"padding:8px; overflow-y:auto;\">\n\n        <!-- Time presets -->\n        <div class=\"section-label\">Time range</div>\n        <div class=\"time-presets\">\n          <button class=\"time-preset-btn\"\n                  *ngFor=\"let p of timePresets\"\n                  [class.active]=\"!isCustomRange && selectedPreset?.label === p.label\"\n                  (click)=\"selectPreset(p)\">{{ p.label }}</button>\n          <button class=\"time-preset-btn\" [class.active]=\"isCustomRange\" (click)=\"selectCustom()\">Custom</button>\n        </div>\n\n        <!-- Custom date inputs -->\n        <div *ngIf=\"isCustomRange\" class=\"custom-range-inputs\">\n          <label class=\"range-label\">From</label>\n          <input type=\"datetime-local\" [(ngModel)]=\"customFrom\" class=\"range-input\"\n                 (keydown)=\"$event.stopPropagation()\" (click)=\"$event.stopPropagation()\" />\n          <label class=\"range-label\" style=\"margin-top:6px;\">To</label>\n          <input type=\"datetime-local\" [(ngModel)]=\"customTo\" class=\"range-input\"\n                 (keydown)=\"$event.stopPropagation()\" (click)=\"$event.stopPropagation()\" />\n        </div>\n\n        <!-- Aggregation window -->\n        <div class=\"section-label\" style=\"margin-top:12px;\">\n          Aggregation window\n          <span class=\"agg-tip\" title=\"Reduces data points sent from server\">ⓘ</span>\n        </div>\n        <div class=\"agg-grid\">\n          <button class=\"agg-btn\"\n                  *ngFor=\"let w of aggregationWindows\"\n                  [class.active]=\"selectedWindow === w.value\"\n                  (click)=\"selectedWindow = w.value\">{{ w.label }}</button>\n        </div>\n\n        <!-- Aggregation function (hidden for raw mode) -->\n        <div *ngIf=\"selectedWindow !== 'raw'\">\n          <div class=\"section-label\" style=\"margin-top:10px;\">Function</div>\n          <div class=\"fn-row\">\n            <button class=\"fn-btn\"\n                    *ngFor=\"let f of aggregationFns\"\n                    [class.active]=\"selectedFn === f.value\"\n                    (click)=\"selectedFn = f.value\">{{ f.label }}</button>\n          </div>\n        </div>\n\n        <!-- Raw mode options -->\n        <div *ngIf=\"selectedWindow === 'raw'\" style=\"margin-top:10px;\">\n          <div class=\"section-label\">Max limit per tag</div>\n          <input type=\"number\" [(ngModel)]=\"rawRowLimit\" class=\"range-input\" style=\"width:100%; margin-top:5px;\" />\n          <div class=\"raw-note\" style=\"margin-top:5px;\">\n            <mat-icon style=\"font-size:13px; vertical-align:middle; color:#ffe119;\">warning</mat-icon>\n            High limits may slow down browser.\n          </div>\n        </div>\n\n      </div>\n    </div>\n\n  </div>\n</div>\n";
+
+/***/ }),
+
 /***/ 33383:
 /*!***********************************************!*\
   !*** ./src/app/app.component.html?ngResource ***!
@@ -66554,7 +67888,7 @@ module.exports = "<div class=\"container\">\r\n    <div class=\"filter\" *ngIf=\
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<div *ngIf=\"mode === devicesViewMap\">\r\n    <div *ngIf=\"server && server.property\">\r\n        <div class=\"main-line-flow\" [style.left.px]=\"getMainLineLeftPosition()\" [style.top.px]=\"getMainLineTopPosition('flow')\" [style.width.px]=\"lineFlowSize\"\r\n            [style.height.px]=\"getMainLineHeight('flow')\"></div>\r\n        <div *ngFor=\"let flow of devicesValue('flow'); index as i\" class=\"flow-line\" [style.left.px]=\"getDeviceLineLeftPosition(i, 'flow')\"\r\n            [style.top.px]=\"getDeviceLineTopPosition('flow')\" [style.width.px]=\"lineFlowSize\" [style.height.px]=\"flowLineHeight\"></div>\r\n        <div class=\"connection-line\" [style.left.px]=\"getDeviceConnectionLeftPosition('flow')\" [style.top.px]=\"getDeviceConnectionTopPosition('flow')\"\r\n            [style.width.px]=\"getDeviceConnectionWidth('flow')\" [style.height.px]=\"lineFlowSize\"></div>\r\n\r\n        <div class=\"main-line\" [style.left.px]=\"getMainLineLeftPosition()\" [style.top.px]=\"getMainLineTopPosition()\" [style.width.px]=\"lineDeviceSize\"\r\n            [style.height.px]=\"getMainLineHeight()\">\r\n        </div>\r\n        <div *ngFor=\"let device of devicesValue(); index as i\" class=\"device-line\" [style.left.px]=\"getDeviceLineLeftPosition(i)\" [style.top.px]=\"getDeviceLineTopPosition()\"\r\n            [style.width.px]=\"lineDeviceSize\" [style.height.px]=\"deviceLineHeight\"></div>\r\n        <div class=\"connection-line\" [style.left.px]=\"getDeviceConnectionLeftPosition()\" [style.top.px]=\"getDeviceConnectionTopPosition()\"\r\n            [style.width.px]=\"getDeviceConnectionWidth()\" [style.height.px]=\"lineDeviceSize\"></div>\r\n    </div>\r\n    <div class=\"container\">\r\n        <div class=\"main-device\" *ngIf=\"server?.property\" [style.left.px]=\"getMainLeftPosition()\" [style.top.px]=\"getMainTopPosition()\" [style.width.px]=\"mainWidth\"\r\n            [style.height.px]=\"mainHeight\" [style.borderWidth.px]=\"mainBorder\">\r\n            <span class=\"device-header\" style=\"padding-top: 10px;\">XSCADA Server</span>\r\n            <span class=\"device-pro\">{{ server.property.address }}</span>\r\n            <!-- <mat-icon (click)=\"onListDevice(server)\" class=\"device-icon device-list\">list_alt</mat-icon> -->\r\n            <!-- <mat-icon (click)=\"onEditDevice(server)\" class=\"device-icon device-edit\" >edit</mat-icon> -->\r\n            <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onListDevice(server)\" class=\"device-icon device-list mat-button-sm\" [style.right.px]=\"(readonly) ? 2 : 30\" matTooltip=\"{{'device.property-tags' | translate}}\">\r\n                <mat-icon>link</mat-icon>\r\n            </button>\r\n            <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onEditDevice(server)\" class=\"device-edit mat-button-sm\" matTooltip=\"{{'device.property-edit' | translate}}\">\r\n                <mat-icon style=\"font-size: 17px\">edit</mat-icon>\r\n            </button>\r\n        </div>\r\n\r\n        <div *ngFor=\"let flow of devicesValue('flow'); index as i\" class=\"node-flow\" [style.color]=\"(flow.enabled) ? '#000000' : '#828282'\"\r\n            [style.left.px]=\"getDeviceLeftPosition(i, 'flow')\" [style.top.px]=\"getDeviceTopPosition('flow')\" [style.width.px]=\"flowWidth\" [style.height.px]=\"flowHeight\"\r\n            [style.borderWidth.px]=\"flowBorder\">\r\n            <span class=\"device-header\" style=\"color: black;\">{{ flow.name }}</span>\r\n            <span class=\"device-pro\" *ngIf=\"flow.property\">{{ flow.property.address }}</span>\r\n            <span class=\"device-pro\" style=\"padding-bottom: 10px;\">{{ getDevicePropertyToShow(flow) }}</span>\r\n            <div class=\"device-status\" *ngIf=\"flow.enabled\" [style.background-color]=\"getDeviceStatusColor(flow)\"></div>\r\n            <button *ngIf=\"!readonly && withListConfig(flow)\" mat-icon-button (click)=\"onListDevice(flow)\" class=\"device-list mat-button-sm\" [style.right.px]=\"(readonly) ? 0 : 30\" matTooltip=\"{{'device.property-tags' | translate}}\">\r\n                <mat-icon>link</mat-icon>\r\n            </button>\r\n            <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onEditDevice(flow)\" class=\"device-edit mat-button-sm\" matTooltip=\"{{'device.property-edit' | translate}}\">\r\n                <mat-icon style=\"font-size: 17px\">edit</mat-icon>\r\n            </button>\r\n            <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onRemoveDevice(flow)\" class=\"device-delete mat-button-sm\" matTooltip=\"{{'device.property-remove' | translate}}\">\r\n                <mat-icon style=\"font-size: 17px\">clear</mat-icon>\r\n            </button>\r\n        </div>\r\n\r\n        <div *ngFor=\"let device of devicesValue(); index as i\" [ngClass]=\"getNodeClass(device)\" [style.color]=\"(device.enabled) ? '#FFFFFF' : '#C5C5C5'\"\r\n            [style.left.px]=\"getDeviceLeftPosition(i)\" [style.top.px]=\"getDeviceTopPosition()\" [style.width.px]=\"deviceWidth\" [style.height.px]=\"deviceHeight\"\r\n            [style.borderWidth.px]=\"deviceBorder\">\r\n            <span class=\"device-header\">{{ device.name }}</span>\r\n            <span class=\"device-pro\" *ngIf=\"device.property\">{{ device.property.address }}</span>\r\n            <span class=\"device-pro\" style=\"padding-bottom: 10px;\">{{ getDevicePropertyToShow(device) }}</span>\r\n            <div class=\"device-status\" *ngIf=\"device.enabled\" [style.background-color]=\"getDeviceStatusColor(device)\"></div>\r\n            <button *ngIf=\"!readonly && withListConfig(device)\" mat-icon-button (click)=\"onListDevice(device)\" class=\"device-list mat-button-sm\" [style.right.px]=\"(readonly) ? 0 : 30\" matTooltip=\"{{'device.property-tags' | translate}}\">\r\n                <mat-icon>link</mat-icon>\r\n            </button>\r\n            <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onEditDevice(device)\" class=\"device-edit mat-button-sm\" matTooltip=\"{{'device.property-edit' | translate}}\">\r\n                <mat-icon style=\"font-size: 17px\">edit</mat-icon>\r\n            </button>\r\n            <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onRemoveDevice(device)\" class=\"device-delete mat-button-sm\" matTooltip=\"{{'device.property-remove' | translate}}\">\r\n                <mat-icon style=\"font-size: 17px\">clear</mat-icon>\r\n            </button>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"container\" [ngClass]=\"mode === devicesViewList ? 'showTable' : 'hideTable'\">\r\n    <mat-table #table [dataSource]=\"dataSource\" matSort>\r\n        <!-- Edit Column -->\r\n        <ng-container matColumnDef=\"select\">\r\n            <mat-header-cell *matHeaderCellDef [ngClass]=\"!readonly ? 'selectWidthClass' : 'selectHideClass'\">\r\n                <button *ngIf=\"!readonly\" mat-icon-button (click)=\"addDevice()\" class=\"remove\" matTooltip=\"{{'device.property-add' | translate}}\">\r\n                    <mat-icon>add</mat-icon>\r\n                </button>\r\n            </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\" [ngClass]=\"!readonly ? 'selectWidthClass' : 'selectHideClass'\">\r\n                <button *ngIf=\"!readonly && withListConfig(element)\" mat-icon-button (click)=\"onListDevice(element)\" class=\"remove\" matTooltip=\"{{'device.property-tags' | translate}}\">\r\n                    <mat-icon>link</mat-icon>\r\n                </button>\r\n                <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onEditDevice(element)\" class=\"remove\" matTooltip=\"{{'device.property-edit' | translate}}\">\r\n                    <mat-icon>edit</mat-icon>\r\n                </button>\r\n            </mat-cell>\r\n        </ng-container>\r\n        <!-- Name Column -->\r\n        <ng-container matColumnDef=\"name\">\r\n            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'devices.list-name' | translate}} </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\">{{element.name}} </mat-cell>\r\n        </ng-container>\r\n        <!-- Type Column -->\r\n        <ng-container matColumnDef=\"type\">\r\n            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'devices.list-type' | translate}} </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\">{{element.type}} </mat-cell>\r\n        </ng-container>\r\n        <!-- Polling Column -->\r\n        <ng-container matColumnDef=\"polling\">\r\n            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'devices.list-polling' | translate}} </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\">{{element.polling}} </mat-cell>\r\n        </ng-container>\r\n        <!-- Address Column -->\r\n        <ng-container matColumnDef=\"address\">\r\n            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'devices.list-address' | translate}} </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\">{{getDeviceAddress(element)}} </mat-cell>\r\n        </ng-container>\r\n        <!-- Status Column -->\r\n        <ng-container matColumnDef=\"status\">\r\n            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'devices.list-status' | translate}} </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\" [style.color]=\"getDeviceStatusColor(element)\">{{getDeviceStatusText(element)}} </mat-cell>\r\n        </ng-container>\r\n        <!-- Enabled Column -->\r\n        <ng-container matColumnDef=\"enabled\">\r\n            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'devices.list-enabled' | translate}} </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\">{{element.enabled}} </mat-cell>\r\n        </ng-container>\r\n        <!-- Button remove Column -->\r\n        <ng-container matColumnDef=\"remove\">\r\n            <mat-header-cell *matHeaderCellDef></mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\">\r\n                <button *ngIf=\"!readonly && !isServer(element)\" mat-icon-button (click)=\"$event.stopPropagation();onRemoveDevice(element)\" class=\"remove\" matTooltip=\"{{'device.property-remove' | translate}}\">\r\n                    <mat-icon>clear</mat-icon>\r\n                </button>\r\n            </mat-cell>\r\n        </ng-container>\r\n\r\n        <mat-header-row *matHeaderRowDef=\"displayedColumns\" [ngStyle]=\"{'min-width.px': tableWidth}\"></mat-header-row>\r\n        <mat-row *matRowDef=\"let row; columns: displayedColumns;\" class=\"my-mat-row\" [ngStyle]=\"{'min-width.px': tableWidth}\"></mat-row>\r\n    </mat-table>\r\n    <mat-paginator [pageSizeOptions]=\"[10, 25, 100]\" [pageSize]=\"25\" style=\"position: relative; right: 100px;\"></mat-paginator>\r\n</div>";
+module.exports = "<div *ngIf=\"mode === devicesViewMap\">\r\n    <div *ngIf=\"server && server.property\">\r\n        <div class=\"main-line-flow\" [style.left.px]=\"getMainLineLeftPosition()\" [style.top.px]=\"getMainLineTopPosition('flow')\" [style.width.px]=\"lineFlowSize\"\r\n            [style.height.px]=\"getMainLineHeight('flow')\"></div>\r\n        <div *ngFor=\"let flow of devicesValue('flow'); index as i\" class=\"flow-line\" [style.left.px]=\"getDeviceLineLeftPosition(i, 'flow')\"\r\n            [style.top.px]=\"getDeviceLineTopPosition('flow')\" [style.width.px]=\"lineFlowSize\" [style.height.px]=\"flowLineHeight\"></div>\r\n        <div class=\"connection-line\" [style.left.px]=\"getDeviceConnectionLeftPosition('flow')\" [style.top.px]=\"getDeviceConnectionTopPosition('flow')\"\r\n            [style.width.px]=\"getDeviceConnectionWidth('flow')\" [style.height.px]=\"lineFlowSize\"></div>\r\n\r\n        <div class=\"main-line\" [style.left.px]=\"getMainLineLeftPosition()\" [style.top.px]=\"getMainLineTopPosition()\" [style.width.px]=\"lineDeviceSize\"\r\n            [style.height.px]=\"getMainLineHeight()\">\r\n        </div>\r\n        <div *ngFor=\"let device of devicesValue(); index as i\" class=\"device-line\" [style.left.px]=\"getDeviceLineLeftPosition(i)\" [style.top.px]=\"getDeviceLineTopPosition()\"\r\n            [style.width.px]=\"lineDeviceSize\" [style.height.px]=\"deviceLineHeight\"></div>\r\n        <div class=\"connection-line\" [style.left.px]=\"getDeviceConnectionLeftPosition()\" [style.top.px]=\"getDeviceConnectionTopPosition()\"\r\n            [style.width.px]=\"getDeviceConnectionWidth()\" [style.height.px]=\"lineDeviceSize\"></div>\r\n    </div>\r\n    <div class=\"container\">\r\n        <div class=\"main-device\" *ngIf=\"server?.property\" [style.left.px]=\"getMainLeftPosition()\" [style.top.px]=\"getMainTopPosition()\" [style.width.px]=\"mainWidth\"\r\n            [style.height.px]=\"mainHeight\" [style.borderWidth.px]=\"mainBorder\">\r\n            <span class=\"device-header\" style=\"padding-top: 10px;\">XCADA Server</span>\r\n            <span class=\"device-pro\">{{ server.property.address }}</span>\r\n            <!-- <mat-icon (click)=\"onListDevice(server)\" class=\"device-icon device-list\">list_alt</mat-icon> -->\r\n            <!-- <mat-icon (click)=\"onEditDevice(server)\" class=\"device-icon device-edit\" >edit</mat-icon> -->\r\n            <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onListDevice(server)\" class=\"device-icon device-list mat-button-sm\" [style.right.px]=\"(readonly) ? 2 : 30\" matTooltip=\"{{'device.property-tags' | translate}}\">\r\n                <mat-icon>link</mat-icon>\r\n            </button>\r\n            <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onEditDevice(server)\" class=\"device-edit mat-button-sm\" matTooltip=\"{{'device.property-edit' | translate}}\">\r\n                <mat-icon style=\"font-size: 17px\">edit</mat-icon>\r\n            </button>\r\n        </div>\r\n\r\n        <div *ngFor=\"let flow of devicesValue('flow'); index as i\" class=\"node-flow\" [style.color]=\"(flow.enabled) ? '#000000' : '#828282'\"\r\n            [style.left.px]=\"getDeviceLeftPosition(i, 'flow')\" [style.top.px]=\"getDeviceTopPosition('flow')\" [style.width.px]=\"flowWidth\" [style.height.px]=\"flowHeight\"\r\n            [style.borderWidth.px]=\"flowBorder\">\r\n            <span class=\"device-header\" style=\"color: black;\">{{ flow.name }}</span>\r\n            <span class=\"device-pro\" *ngIf=\"flow.property\">{{ flow.property.address }}</span>\r\n            <span class=\"device-pro\" style=\"padding-bottom: 10px;\">{{ getDevicePropertyToShow(flow) }}</span>\r\n            <div class=\"device-status\" *ngIf=\"flow.enabled\" [style.background-color]=\"getDeviceStatusColor(flow)\"></div>\r\n            <button *ngIf=\"!readonly && withListConfig(flow)\" mat-icon-button (click)=\"onListDevice(flow)\" class=\"device-list mat-button-sm\" [style.right.px]=\"(readonly) ? 0 : 30\" matTooltip=\"{{'device.property-tags' | translate}}\">\r\n                <mat-icon>link</mat-icon>\r\n            </button>\r\n            <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onEditDevice(flow)\" class=\"device-edit mat-button-sm\" matTooltip=\"{{'device.property-edit' | translate}}\">\r\n                <mat-icon style=\"font-size: 17px\">edit</mat-icon>\r\n            </button>\r\n            <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onRemoveDevice(flow)\" class=\"device-delete mat-button-sm\" matTooltip=\"{{'device.property-remove' | translate}}\">\r\n                <mat-icon style=\"font-size: 17px\">clear</mat-icon>\r\n            </button>\r\n        </div>\r\n\r\n        <div *ngFor=\"let device of devicesValue(); index as i\" [ngClass]=\"getNodeClass(device)\" [style.color]=\"(device.enabled) ? '#FFFFFF' : '#C5C5C5'\"\r\n            [style.left.px]=\"getDeviceLeftPosition(i)\" [style.top.px]=\"getDeviceTopPosition()\" [style.width.px]=\"deviceWidth\" [style.height.px]=\"deviceHeight\"\r\n            [style.borderWidth.px]=\"deviceBorder\">\r\n            <span class=\"device-header\">{{ device.name }}</span>\r\n            <span class=\"device-pro\" *ngIf=\"device.property\">{{ device.property.address }}</span>\r\n            <span class=\"device-pro\" style=\"padding-bottom: 10px;\">{{ getDevicePropertyToShow(device) }}</span>\r\n            <div class=\"device-status\" *ngIf=\"device.enabled\" [style.background-color]=\"getDeviceStatusColor(device)\"></div>\r\n            <button *ngIf=\"!readonly && withListConfig(device)\" mat-icon-button (click)=\"onListDevice(device)\" class=\"device-list mat-button-sm\" [style.right.px]=\"(readonly) ? 0 : 30\" matTooltip=\"{{'device.property-tags' | translate}}\">\r\n                <mat-icon>link</mat-icon>\r\n            </button>\r\n            <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onEditDevice(device)\" class=\"device-edit mat-button-sm\" matTooltip=\"{{'device.property-edit' | translate}}\">\r\n                <mat-icon style=\"font-size: 17px\">edit</mat-icon>\r\n            </button>\r\n            <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onRemoveDevice(device)\" class=\"device-delete mat-button-sm\" matTooltip=\"{{'device.property-remove' | translate}}\">\r\n                <mat-icon style=\"font-size: 17px\">clear</mat-icon>\r\n            </button>\r\n        </div>\r\n    </div>\r\n</div>\r\n<div class=\"container\" [ngClass]=\"mode === devicesViewList ? 'showTable' : 'hideTable'\">\r\n    <mat-table #table [dataSource]=\"dataSource\" matSort>\r\n        <!-- Edit Column -->\r\n        <ng-container matColumnDef=\"select\">\r\n            <mat-header-cell *matHeaderCellDef [ngClass]=\"!readonly ? 'selectWidthClass' : 'selectHideClass'\">\r\n                <button *ngIf=\"!readonly\" mat-icon-button (click)=\"addDevice()\" class=\"remove\" matTooltip=\"{{'device.property-add' | translate}}\">\r\n                    <mat-icon>add</mat-icon>\r\n                </button>\r\n            </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\" [ngClass]=\"!readonly ? 'selectWidthClass' : 'selectHideClass'\">\r\n                <button *ngIf=\"!readonly && withListConfig(element)\" mat-icon-button (click)=\"onListDevice(element)\" class=\"remove\" matTooltip=\"{{'device.property-tags' | translate}}\">\r\n                    <mat-icon>link</mat-icon>\r\n                </button>\r\n                <button *ngIf=\"!readonly\" mat-icon-button (click)=\"onEditDevice(element)\" class=\"remove\" matTooltip=\"{{'device.property-edit' | translate}}\">\r\n                    <mat-icon>edit</mat-icon>\r\n                </button>\r\n            </mat-cell>\r\n        </ng-container>\r\n        <!-- Name Column -->\r\n        <ng-container matColumnDef=\"name\">\r\n            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'devices.list-name' | translate}} </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\">{{element.name}} </mat-cell>\r\n        </ng-container>\r\n        <!-- Type Column -->\r\n        <ng-container matColumnDef=\"type\">\r\n            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'devices.list-type' | translate}} </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\">{{element.type}} </mat-cell>\r\n        </ng-container>\r\n        <!-- Polling Column -->\r\n        <ng-container matColumnDef=\"polling\">\r\n            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'devices.list-polling' | translate}} </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\">{{element.polling}} </mat-cell>\r\n        </ng-container>\r\n        <!-- Address Column -->\r\n        <ng-container matColumnDef=\"address\">\r\n            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'devices.list-address' | translate}} </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\">{{getDeviceAddress(element)}} </mat-cell>\r\n        </ng-container>\r\n        <!-- Status Column -->\r\n        <ng-container matColumnDef=\"status\">\r\n            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'devices.list-status' | translate}} </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\" [style.color]=\"getDeviceStatusColor(element)\">{{getDeviceStatusText(element)}} </mat-cell>\r\n        </ng-container>\r\n        <!-- Enabled Column -->\r\n        <ng-container matColumnDef=\"enabled\">\r\n            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'devices.list-enabled' | translate}} </mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\">{{element.enabled}} </mat-cell>\r\n        </ng-container>\r\n        <!-- Button remove Column -->\r\n        <ng-container matColumnDef=\"remove\">\r\n            <mat-header-cell *matHeaderCellDef></mat-header-cell>\r\n            <mat-cell *matCellDef=\"let element\">\r\n                <button *ngIf=\"!readonly && !isServer(element)\" mat-icon-button (click)=\"$event.stopPropagation();onRemoveDevice(element)\" class=\"remove\" matTooltip=\"{{'device.property-remove' | translate}}\">\r\n                    <mat-icon>clear</mat-icon>\r\n                </button>\r\n            </mat-cell>\r\n        </ng-container>\r\n\r\n        <mat-header-row *matHeaderRowDef=\"displayedColumns\" [ngStyle]=\"{'min-width.px': tableWidth}\"></mat-header-row>\r\n        <mat-row *matRowDef=\"let row; columns: displayedColumns;\" class=\"my-mat-row\" [ngStyle]=\"{'min-width.px': tableWidth}\"></mat-row>\r\n    </mat-table>\r\n    <mat-paginator [pageSizeOptions]=\"[10, 25, 100]\" [pageSize]=\"25\" style=\"position: relative; right: 100px;\"></mat-paginator>\r\n</div>";
 
 /***/ }),
 
@@ -67753,7 +69087,7 @@ module.exports = "<div>\r\n    <link rel=\"stylesheet\" href=\"//unpkg.byted-sta
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<div class=\"header-panel\" *ngIf=\"editorMode\">\r\n    <button mat-button title=\"{{'header.save-project' | translate}}\" [matMenuTriggerFor]=\"prjview\" #prjviewtrigger=\"matMenuTrigger\" class=\"main-btn\" [disabled]=\"!headerPanel.savePanel\">\r\n        <mat-icon aria-label=\"Save Project\">save</mat-icon>\r\n    </button>\r\n    <button mat-button title=\"Navigate\" [matMenuTriggerFor]=\"navigateMenu\" class=\"main-btn\" [disabled]=\"!headerPanel.savePanel\">\r\n        <mat-icon aria-label=\"Navigate\">exit_to_app</mat-icon>\r\n    </button>\r\n    <button mat-button title=\"Logout\" (click)=\"onLogout()\" class=\"main-btn\">\r\n        <mat-icon aria-label=\"Logout\">power_settings_new</mat-icon>\r\n    </button>\r\n    <mat-menu #navigateMenu=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n        <button mat-menu-item (click)=\"onNavigateToModule()\">Select Module</button>\r\n        <button mat-menu-item (click)=\"onNavigateToProject()\">Select Project</button>\r\n    </mat-menu>\r\n    <mat-menu #prjview=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n        <mat-divider class=\"menu-separator\"></mat-divider>\r\n        <!-- <button mat-menu-item (click)=\"onNewProject()\">{{'header.new-project' | translate}}</button> -->\r\n        <!-- <mat-divider class=\"menu-separator\"></mat-divider> -->\r\n        <button mat-menu-item (click)=\"onSaveProject()\">{{'header.save-project' | translate}}</button>\r\n        <mat-divider class=\"menu-separator\"></mat-divider>\r\n        <!-- <button mat-menu-item (click)=\"onSaveProjectAs()\">{{'header.saveas-project' | translate}}</button> -->\r\n        <mat-divider class=\"menu-separator\"></mat-divider>\r\n        <!-- <button mat-menu-item (click)=\"onOpenProject();$event.stopPropagation()\">{{'header.open-project' | translate}}</button>\r\n        <mat-divider class=\"menu-separator\"></mat-divider> -->\r\n        <button mat-menu-item (click)=\"onRenameProject()\">{{'header.rename-project' | translate}}</button>\r\n        <!-- <input type=\"file\" #fileImportInput style=\"display: none\" id=\"projectFileUpload\" (change)=\"onFileChangeListener($event)\" accept=\".json\" /> -->\r\n    </mat-menu>\r\n    <button mat-button title=\"{{'header.edit-project' | translate}}\" class=\"main-btn\" (click)=\"onSetup()\" [disabled]=\"!headerPanel.editProjectPanel\">\r\n        <mat-icon aria-label=\"Edit Views\">settings</mat-icon>\r\n    </button>\r\n\r\n</div>\r\n\r\n<!-- <div class=\"header-right\" *ngIf=\"editorMode\">\r\n    <div class=\"header-help\">\r\n        <button mat-button title=\"{{'header.help' | translate}}\" [matMenuTriggerFor]=\"helpmenu\" class=\"main-btn\">\r\n            <mat-icon aria-label=\"HELP\">help_outline</mat-icon>\r\n        </button>\r\n        <mat-menu #helpmenu=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n            <button mat-menu-item (click)=\"onShowHelp('help')\">{{'header.help-tutorial' | translate}}</button>\r\n            <mat-divider class=\"menu-separator\"></mat-divider>\r\n            <button mat-menu-item (click)=\"onShowHelp('info')\">{{'header.help-info' | translate}}</button>\r\n            <mat-divider class=\"menu-separator\"></mat-divider>\r\n            <button mat-menu-item (click)=\"onChangeTheme()\">{{'header.change-thema' | translate}}</button>\r\n        </mat-menu>\r\n    </div>\r\n</div> -->\r\n<app-tutorial #tutorial></app-tutorial>\r\n";
+module.exports = "<div class=\"header-panel\" *ngIf=\"editorMode\">\r\n    <button mat-button title=\"{{'header.save-project' | translate}}\" [matMenuTriggerFor]=\"prjview\" #prjviewtrigger=\"matMenuTrigger\" class=\"main-btn\" [disabled]=\"!headerPanel.savePanel\">\r\n        <mat-icon aria-label=\"Save Project\">save</mat-icon>\r\n    </button>\r\n    <button mat-button title=\"Navigate\" [matMenuTriggerFor]=\"navigateMenu\" class=\"main-btn\" [disabled]=\"!headerPanel.savePanel\">\r\n        <mat-icon aria-label=\"Navigate\">exit_to_app</mat-icon>\r\n    </button>\r\n    <button mat-button title=\"Logout\" (click)=\"onLogout()\" class=\"main-btn\">\r\n        <mat-icon aria-label=\"Logout\">power_settings_new</mat-icon>\r\n    </button>\r\n    <mat-menu #navigateMenu=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n        <button mat-menu-item (click)=\"onNavigateToModule()\">Select Module</button>\r\n        <button mat-menu-item (click)=\"onNavigateToProject()\">Select Project</button>\r\n        <button mat-menu-item (click)=\"onNavigateToAnalytics()\">Analytics</button>\r\n    </mat-menu>\r\n    <mat-menu #prjview=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n        <mat-divider class=\"menu-separator\"></mat-divider>\r\n        <!-- <button mat-menu-item (click)=\"onNewProject()\">{{'header.new-project' | translate}}</button> -->\r\n        <!-- <mat-divider class=\"menu-separator\"></mat-divider> -->\r\n        <button mat-menu-item (click)=\"onSaveProject()\">{{'header.save-project' | translate}}</button>\r\n        <mat-divider class=\"menu-separator\"></mat-divider>\r\n        <!-- <button mat-menu-item (click)=\"onSaveProjectAs()\">{{'header.saveas-project' | translate}}</button> -->\r\n        <mat-divider class=\"menu-separator\"></mat-divider>\r\n        <!-- <button mat-menu-item (click)=\"onOpenProject();$event.stopPropagation()\">{{'header.open-project' | translate}}</button>\r\n        <mat-divider class=\"menu-separator\"></mat-divider> -->\r\n        <button mat-menu-item (click)=\"onRenameProject()\">{{'header.rename-project' | translate}}</button>\r\n        <!-- <input type=\"file\" #fileImportInput style=\"display: none\" id=\"projectFileUpload\" (change)=\"onFileChangeListener($event)\" accept=\".json\" /> -->\r\n    </mat-menu>\r\n    <button mat-button title=\"{{'header.edit-project' | translate}}\" class=\"main-btn\" (click)=\"onSetup()\" [disabled]=\"!headerPanel.editProjectPanel\">\r\n        <mat-icon aria-label=\"Edit Views\">settings</mat-icon>\r\n    </button>\r\n\r\n</div>\r\n\r\n<!-- <div class=\"header-right\" *ngIf=\"editorMode\">\r\n    <div class=\"header-help\">\r\n        <button mat-button title=\"{{'header.help' | translate}}\" [matMenuTriggerFor]=\"helpmenu\" class=\"main-btn\">\r\n            <mat-icon aria-label=\"HELP\">help_outline</mat-icon>\r\n        </button>\r\n        <mat-menu #helpmenu=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n            <button mat-menu-item (click)=\"onShowHelp('help')\">{{'header.help-tutorial' | translate}}</button>\r\n            <mat-divider class=\"menu-separator\"></mat-divider>\r\n            <button mat-menu-item (click)=\"onShowHelp('info')\">{{'header.help-info' | translate}}</button>\r\n            <mat-divider class=\"menu-separator\"></mat-divider>\r\n            <button mat-menu-item (click)=\"onChangeTheme()\">{{'header.change-thema' | translate}}</button>\r\n        </mat-menu>\r\n    </div>\r\n</div> -->\r\n<app-tutorial #tutorial></app-tutorial>\r\n";
 
 /***/ }),
 
@@ -67830,7 +69164,7 @@ module.exports = "<div [style.background-color]=\"backgroudColor\" style=\"heigh
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<div class=\"landing-page\">\r\n\r\n  <!-- Left 70%: Lottie / SVG Graphic -->\r\n  <div class=\"left-panel\">\r\n    <div id=\"lottie-animation\"></div>\r\n    <div class=\"init-text\">Initializing ...</div>\r\n  </div>\r\n\r\n  <!-- Right 30%: Login Form -->\r\n  <div class=\"right-panel\">\r\n    <header class=\"header\">\r\n      <h1>XSCADA</h1>\r\n      <img src=\"https://img.icons8.com/ios-filled/50/ffffff/simulation.png\" alt=\"Simulation Logo\"/>\r\n    </header>\r\n\r\n    <main class=\"login-section\">\r\n      <!-- Embed FUXA login component -->\r\n      <app-login></app-login>\r\n    </main>\r\n\r\n    <footer class=\"footer\">\r\n      XSCADA &copy; 2025\r\n    </footer>\r\n  </div>\r\n\r\n</div>\r\n";
+module.exports = "<div class=\"landing-page\">\r\n\r\n  <!-- Left 70%: Lottie / SVG Graphic -->\r\n  <div class=\"left-panel\">\r\n    <div id=\"lottie-animation\"></div>\r\n    <div class=\"init-text\">Initializing ...</div>\r\n  </div>\r\n\r\n  <!-- Right 30%: Login Form -->\r\n  <div class=\"right-panel\">\r\n    <header class=\"header\">\r\n      <h1>XCADA</h1>\r\n      <img src=\"https://img.icons8.com/ios-filled/50/ffffff/simulation.png\" alt=\"Simulation Logo\"/>\r\n    </header>\r\n\r\n    <main class=\"login-section\">\r\n      <!-- Embed FUXA login component -->\r\n      <app-login></app-login>\r\n    </main>\r\n\r\n    <footer class=\"footer\">\r\n      XCADA &copy; 2025\r\n    </footer>\r\n  </div>\r\n\r\n</div>\r\n";
 
 /***/ }),
 

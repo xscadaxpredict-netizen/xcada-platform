@@ -1,8 +1,9 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild, ChangeDetectorRef, Inject } from '@angular/core';
 import { DOCUMENT, Location } from '@angular/common';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Subscription, fromEvent, interval, merge, switchMap, tap } from 'rxjs';
+import { filter } from 'rxjs/operators';
 
 import { environment } from '../environments/environment';
 
@@ -47,6 +48,21 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit() {
     console.log(`XSCADA v${environment.version}`);
     this.heartbeatService.startHeartbeatPolling();
+
+    // Add/remove 'analytics-page' class on body for dark-theme override
+    this.router.events.pipe(
+      filter(e => e instanceof NavigationEnd)
+    ).subscribe((e: NavigationEnd) => {
+      if (e.urlAfterRedirects.startsWith('/analytics')) {
+        this.document.body.classList.add('analytics-page');
+      } else {
+        this.document.body.classList.remove('analytics-page');
+      }
+    });
+    // also check on first load
+    if (this.location.path().startsWith('/analytics')) {
+      this.document.body.classList.add('analytics-page');
+    }
 
     // capture events for the token refresh
     const inactivityDuration = 1 * 60 * 1000;
@@ -149,6 +165,9 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     const route = this.location.path();
     if (route.startsWith('/view')) {
       return 'work-void';
+    }
+    if (route.startsWith('/analytics')) {
+      return 'work-analytics';
     }
     return this.isHidden() ? 'work-home' : 'work-editor';
   }

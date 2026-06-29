@@ -46,7 +46,7 @@ function init(_server, _runtime) {
                 fs.existsSync(widgetsCatalogPath)
             );
 
-            apiApp.use('/widgets-catalog',express.static(widgetsCatalogPath));
+            apiApp.use('/widgets-catalog', express.static(widgetsCatalogPath));
 
             // -------------------------------------------------
 
@@ -105,6 +105,14 @@ function init(_server, _runtime) {
 
             reportsApi.init(runtime, authJwt.verifyToken, verifyGroups);
             apiApp.use(reportsApi.app());
+
+            var analyticsApi = require('./analytics');
+            analyticsApi.init(runtime, authJwt.verifyToken);
+            apiApp.use(analyticsApi.app());
+
+            var influxExplorerApi = require('./influx-explorer');
+            influxExplorerApi.init(runtime, authJwt.verifyToken);
+            apiApp.use(influxExplorerApi.app());
 
             const limiter = rateLimit({
                 windowMs: 5 * 60 * 1000,
@@ -228,15 +236,15 @@ function verifyGroups(req) {
         return runtime.settings.userRole && req.userId !== 'admin'
             ? userInfo
             : userInfo
-            ? userInfo.groups
-            : req.userGroups;
+                ? userInfo.groups
+                : req.userGroups;
     } else {
         return authJwt.adminGroups[0];
     }
 }
 
-function start() {}
-function stop() {}
+function start() { }
+function stop() { }
 
 module.exports = {
     init,

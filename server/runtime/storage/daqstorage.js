@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const SqliteDB = require("./sqlite");
 const InfluxDB = require("./influxdb");
-const TDengine  =require("./tdengine");
+const TDengine = require("./tdengine");
 const CurrentStorage = require("./sqlite/currentstorage");
 // var DaqNode = require('./daqnode');
 var calculator = require('./calculator');
@@ -48,7 +48,7 @@ function addDaqNode(_id, fncgetprop) {
     if (!daqDB[id]) {
         if (id === DaqStoreTypeEnum.influxDB || id === DaqStoreTypeEnum.influxDB18) {
             daqDB[id] = InfluxDB.create(settings, logger, currentStorateDB);
-        } else if(id === DaqStoreTypeEnum.TDengine){
+        } else if (id === DaqStoreTypeEnum.TDengine) {
             daqDB[id] = TDengine.create(settings, logger, currentStorateDB);
         } else {
             daqDB[id] = SqliteDB.create(settings, logger, id, currentStorateDB);
@@ -91,7 +91,7 @@ function getNodesValues(tagsid, fromts, tots, options) {
                     resolve(['', ...tagsid.map(col => '')]);
                 } else if (options) {
                     let calcValues = [];
-                    for (let idx = 0 ; idx < values.length; idx++) {
+                    for (let idx = 0; idx < values.length; idx++) {
                         if (options.functions[idx]) {
                             calcValues.push(calculator.getFunctionValues(values[idx], fromts, tots, options.functions[idx], options.interval, options.formats[idx]));
                         } else {
@@ -110,9 +110,9 @@ function getNodesValues(tagsid, fromts, tots, options) {
                 } else {
                     var result = {};
                     for (let i = 0; i < tagsid.length; i++) {
-                        result[tagsid[i]] = values[i].map(v => { return { x: new Date(v.dt), y: v.value} });
-                        result[tagsid[i]].push({ x: new Date(tots), y: null});
-                        result[tagsid[i]].unshift({ x: new Date(fromts), y: null});
+                        result[tagsid[i]] = values[i].map(v => { return { x: new Date(v.dt), y: v.value } });
+                        result[tagsid[i]].push({ x: new Date(tots), y: null });
+                        result[tagsid[i]].unshift({ x: new Date(fromts), y: null });
                     }
                     resolve(result);
                 }
@@ -130,18 +130,51 @@ function checkRetention() {
         if (settings.daqstore && _getDbType() === DaqStoreTypeEnum.SQlite && settings.daqstore.retention !== 'none') {
             try {
                 SqliteDB.checkRetention(utils.getRetentionLimit(settings.daqstore.retention), settings.dbDir,
-                (fileDeleted) => {
-                    logger.info(`daqstorage.checkRetention file ${fileDeleted} removed`);
-                },
-                (err) => {
-                    logger.error(`daqstorage.checkRetention remove file failed! ${err}`);
-                });
+                    (fileDeleted) => {
+                        logger.info(`daqstorage.checkRetention file ${fileDeleted} removed`);
+                    },
+                    (err) => {
+                        logger.error(`daqstorage.checkRetention remove file failed! ${err}`);
+                    });
             } catch (err) {
                 logger.error(err);
             }
         }
         logger.info(`daqstorage.checkRetention processed`);
         resolve();
+    });
+}
+
+function getMeasurements() {
+    return new Promise(function (resolve, reject) {
+        var dbType = _getDbType();
+        if ((dbType === DaqStoreTypeEnum.influxDB || dbType === DaqStoreTypeEnum.influxDB18) && daqDB[dbType] && daqDB[dbType].getMeasurements) {
+            daqDB[dbType].getMeasurements().then(resolve).catch(reject);
+        } else {
+            resolve([]);
+        }
+    });
+}
+
+function queryTagData(tagid, fromts, tots, aggregateWindow) {
+    return new Promise(function (resolve, reject) {
+        var dbType = _getDbType();
+        if ((dbType === DaqStoreTypeEnum.influxDB || dbType === DaqStoreTypeEnum.influxDB18) && daqDB[dbType] && daqDB[dbType].queryTagData) {
+            daqDB[dbType].queryTagData(tagid, fromts, tots, aggregateWindow).then(resolve).catch(reject);
+        } else {
+            resolve([]);
+        }
+    });
+}
+
+function getStats(tagid, fromts, tots) {
+    return new Promise(function (resolve, reject) {
+        var dbType = _getDbType();
+        if ((dbType === DaqStoreTypeEnum.influxDB || dbType === DaqStoreTypeEnum.influxDB18) && daqDB[dbType] && daqDB[dbType].getStats) {
+            daqDB[dbType].getStats(tagid, fromts, tots).then(resolve).catch(reject);
+        } else {
+            resolve({ min: 0, max: 0, avg: 0, last: 0 });
+        }
     });
 }
 
@@ -187,4 +220,7 @@ module.exports = {
     getNodesValues: getNodesValues,
     checkRetention: checkRetention,
     getCurrentStorageFnc: getCurrentStorageFnc,
+    getMeasurements: getMeasurements,
+    queryTagData: queryTagData,
+    getStats: getStats,
 };

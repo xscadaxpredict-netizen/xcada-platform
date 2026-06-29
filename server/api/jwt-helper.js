@@ -2,7 +2,7 @@
 const jwt = require('jsonwebtoken');
 
 var secureEnabled = false;
-var secretCode = 'XSCADA@789';
+var secretCode = 'XCADA@789';
 var tokenExpiresIn = 60 * 60;   // 60 minutes
 const adminGroups = [-1, 255];
 

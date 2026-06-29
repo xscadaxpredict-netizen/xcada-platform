@@ -1,0 +1,312 @@
+<div class="data-explorer">
+
+  <!-- ══════════════ HEADER TOOLBAR ══════════════ -->
+  <div class="de-header">
+    <div class="de-header-left">
+      <mat-icon style="font-size:22px; margin-right:8px; vertical-align:middle; color:#00a3ff;">analytics</mat-icon>
+      <span class="de-title">Data Explorer</span>
+
+      <!-- Result meta badge -->
+      <div class="result-meta" *ngIf="resultMeta && !isLoading">
+        <mat-icon style="font-size:13px; vertical-align:middle; color:#00a3ff;">info</mat-icon>
+        <span *ngIf="!resultMeta.rawMode">Aggregated · {{ resultMeta.windowEvery }} · {{ resultMeta.totalPoints | number }} pts</span>
+        <span *ngIf="resultMeta.rawMode">Raw Mode · {{ resultMeta.totalPoints | number }} pts</span>
+      </div>
+    </div>
+    <div class="de-header-right">
+      <div class="chart-type-pill">
+        <button class="pill-btn" [class.active]="chartType === 'graph'" (click)="switchView('graph')">📈 Graph</button>
+        <button class="pill-btn" [class.active]="chartType === 'table'" (click)="switchView('table')">📋 Table</button>
+        <button class="pill-btn" [class.active]="chartType === 'stats'" (click)="switchView('stats')">📊 Stats</button>
+      </div>
+      <button class="de-submit-btn"
+              *ngIf="canLoadMore"
+              [disabled]="isLoading"
+              style="background-color: #2b2b3b; margin-right: 8px;"
+              (click)="loadMoreRaw()">
+        <mat-icon *ngIf="isLoading" class="spin" style="font-size:15px; vertical-align:middle;">autorenew</mat-icon>
+        {{ isLoading ? 'Loading...' : 'LOAD MORE' }}
+      </button>
+      <button class="de-submit-btn"
+              [disabled]="!isConnected || selectedMeasurements.length === 0 || selectedTags.length === 0 || isLoading"
+              (click)="submit()">
+        <mat-icon *ngIf="isLoading" class="spin" style="font-size:15px; vertical-align:middle;">autorenew</mat-icon>
+        {{ isLoading ? 'Loading...' : 'SUBMIT' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════ CHART / DATA AREA ══════════════ -->
+  <div class="de-chart-area">
+
+    <!-- Connection overlay -->
+    <div class="de-overlay" *ngIf="showConnectionForm">
+      <div class="conn-card">
+        <div class="conn-card-header">
+          <mat-icon style="color:#00a3ff; margin-right:8px;">cloud</mat-icon>
+          Connect to XCADA Cloud
+        </div>
+        <div class="conn-error" *ngIf="connectionError">{{ connectionError }}</div>
+        <div class="conn-field">
+          <label>URL</label>
+          <input [(ngModel)]="editConn.url" placeholder="http://www.xpredictcontrols.com:8086/"
+                 (keydown)="$event.stopPropagation()" (click)="$event.stopPropagation()" />
+        </div>
+        <div class="conn-field">
+          <label>Token</label>
+          <input [(ngModel)]="editConn.token" type="text" placeholder="your-influx-token"
+                 (keydown)="$event.stopPropagation()" (click)="$event.stopPropagation()"
+                 autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="conn-field">
+          <label>Organisation</label>
+          <input [(ngModel)]="editConn.org" placeholder="xpredict"
+                 (keydown)="$event.stopPropagation()" (click)="$event.stopPropagation()" />
+        </div>
+        <div class="conn-field">
+          <label>Bucket</label>
+          <input [(ngModel)]="editConn.bucket" placeholder="HDR0026"
+                 (keydown)="$event.stopPropagation()" (click)="$event.stopPropagation()" />
+        </div>
+        <button class="test-btn" [disabled]="isTesting" (click)="testConnection()">
+          <mat-icon *ngIf="!isTesting" style="font-size:16px; vertical-align:middle;">electrical_services</mat-icon>
+          <mat-icon *ngIf="isTesting"  class="spin" style="font-size:16px; vertical-align:middle;">autorenew</mat-icon>
+          {{ isTesting ? 'Connecting...' : 'Test & Connect' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Error banner -->
+    <div class="de-error-msg" *ngIf="errorMsg && !showConnectionForm">
+      <mat-icon style="color:#ff6b6b; font-size:18px;">error_outline</mat-icon> {{ errorMsg }}
+    </div>
+
+    <!-- Loading -->
+    <div class="de-loading" *ngIf="isLoading && !showConnectionForm">
+      <mat-icon class="spin" style="font-size:40px; color:#00a3ff;">autorenew</mat-icon>
+      <p>Fetching &amp; aggregating data…</p>
+      <p class="loading-hint">Using server-side aggregation to reduce data size</p>
+    </div>
+
+    <!-- Empty guide -->
+    <div class="de-empty-prompt" *ngIf="!showConnectionForm && !hasData && !isLoading && !errorMsg">
+      <mat-icon style="font-size:52px; color:#2a2a3a;">show_chart</mat-icon>
+      <p>Select <strong>measurement → group → tag</strong> below, then click <strong>SUBMIT</strong></p>
+    </div>
+
+    <!-- GRAPH: raw uPlot div, always stays in DOM when hasData -->
+    <div #chartContainer
+         [hidden]="chartType !== 'graph' || !hasData || showConnectionForm || isLoading"
+         class="de-chart-canvas"></div>
+
+    <!-- TABLE -->
+    <div *ngIf="chartType === 'table' && hasData && !showConnectionForm && !isLoading"
+         class="de-table-container">
+      <div class="table-toolbar">
+        <div class="table-info" *ngIf="resultMeta">
+          <mat-icon style="font-size:13px; vertical-align:middle; color:#8e91a1;">table_rows</mat-icon>
+          {{ tableData.length | number }} rows
+          <span *ngIf="!resultMeta.rawMode"> · aggregated every {{ resultMeta.windowEvery }}</span>
+          <span *ngIf="resultMeta.rawMode"> · raw (limited)</span>
+        </div>
+        <button class="export-btn" (click)="exportCSV()">
+          <mat-icon style="font-size:15px; vertical-align:middle;">download</mat-icon> Export CSV
+        </button>
+      </div>
+      <div style="flex:1; overflow-y:auto; overflow-x:auto;">
+        <table class="de-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th *ngFor="let tag of selectedTags">{{ tag }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of tableData">
+              <td>{{ row.time }}</td>
+              <td *ngFor="let tag of selectedTags">{{ row[tag] | number:'1.0-4' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div *ngIf="chartType === 'stats' && hasData && !showConnectionForm && !isLoading"
+         class="de-stats-grid">
+      <div class="stat-card" *ngFor="let tag of selectedTags; let i = index">
+        <div class="stat-card-label" [style.color]="SERIES_COLORS[i % SERIES_COLORS.length]">{{ tag }}</div>
+        <div class="stat-grid" *ngIf="stats[tag]">
+          <div class="stat-item"><span class="stat-key">MIN</span><span class="stat-val">{{ stats[tag].min | number:'1.0-4' }}</span></div>
+          <div class="stat-item"><span class="stat-key">MAX</span><span class="stat-val">{{ stats[tag].max | number:'1.0-4' }}</span></div>
+          <div class="stat-item"><span class="stat-key">AVG</span><span class="stat-val">{{ stats[tag].avg | number:'1.0-4' }}</span></div>
+          <div class="stat-item"><span class="stat-key">LAST</span><span class="stat-val">{{ stats[tag].last | number:'1.0-4' }}</span></div>
+          <div class="stat-item" style="grid-column: 1/-1;"><span class="stat-key">DATA POINTS</span><span class="stat-val" style="font-size:13px;">{{ stats[tag].count | number }}</span></div>
+        </div>
+        <div *ngIf="!stats[tag]" style="color:#555; font-size:12px;">No data</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════ QUERY BUILDER STRIP ══════════════ -->
+  <div class="de-query-builder">
+
+    <!-- ① FROM -->
+    <div class="qb-col">
+      <div class="qb-col-header">FROM</div>
+      <div class="qb-col-body">
+        <div *ngIf="!isConnected" class="not-connected-msg">
+          <mat-icon style="font-size:22px; color:#ff6b6b;">cloud_off</mat-icon>
+          <span>Not connected</span>
+          <button class="configure-btn" (click)="showConnectionForm = true">Configure</button>
+        </div>
+        <div *ngIf="isConnected" class="connected-info">
+          <div class="conn-badge">
+            <mat-icon style="font-size:14px; color:#3cb44b; vertical-align:middle;">cloud_done</mat-icon> Connected
+          </div>
+          <div class="conn-detail" style="word-break:break-all;">{{ editConn.url }}</div>
+          <div class="bucket-pill">📦 {{ editConn.bucket }}</div>
+          <button class="reconfigure-btn" (click)="disconnectAndReconfigure()">
+            <mat-icon style="font-size:12px;">edit</mat-icon> Change
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② _measurement (multi-select) -->
+    <div class="qb-col">
+      <div class="qb-col-header">
+        _measurement <span class="qb-badge">{{ selectedMeasurements.length }}/{{ measurements.length }}</span>
+      </div>
+      <div class="qb-col-body">
+        <div *ngIf="measurements.length === 0" class="qb-empty">{{ isConnected ? 'No measurements' : 'Connect first' }}</div>
+        <div class="qb-item"
+             *ngFor="let m of measurements"
+             [class.active]="selectedMeasurements.includes(m)"
+             (click)="toggleMeasurement(m)">
+          <mat-icon style="font-size:13px; width:13px; height:13px; flex-shrink:0;"
+                    [style.color]="selectedMeasurements.includes(m) ? '#00a3ff' : ''">
+            {{ selectedMeasurements.includes(m) ? 'check_box' : 'check_box_outline_blank' }}
+          </mat-icon>
+          <span>{{ m }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ group (multi-select) -->
+    <div class="qb-col">
+      <div class="qb-col-header">
+        GROUP ({{groupKey}}) <span class="qb-badge">{{ selectedGroups.length }}/{{ groups.length }}</span>
+      </div>
+      <div class="qb-col-body">
+        <div *ngIf="selectedMeasurements.length === 0" class="qb-empty">Select measurement first</div>
+        <div *ngIf="selectedMeasurements.length > 0 && groups.length === 0" class="qb-empty">No groups found</div>
+        <div class="qb-item"
+             *ngFor="let g of groups"
+             [class.active]="selectedGroups.includes(g)"
+             (click)="toggleGroup(g)">
+          <mat-icon style="font-size:13px; width:13px; height:13px; flex-shrink:0;"
+                    [style.color]="selectedGroups.includes(g) ? '#00a3ff' : ''">
+            {{ selectedGroups.includes(g) ? 'check_box' : 'check_box_outline_blank' }}
+          </mat-icon>
+          <span>{{ g }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ tag (multi-select) -->
+    <div class="qb-col">
+      <div class="qb-col-header">
+        TAG ({{tagKey}}) <span class="qb-badge">{{ selectedTags.length }}/{{ tags.length }}</span>
+      </div>
+      <div class="qb-col-body">
+        <div *ngIf="selectedGroups.length === 0" class="qb-empty">Select group first</div>
+        <div *ngIf="selectedGroups.length > 0 && tags.length === 0" class="qb-empty">No tags found</div>
+        <div class="qb-item"
+             *ngFor="let tag of tags; let i = index"
+             [class.active]="selectedTags.includes(tag)"
+             (click)="toggleTag(tag)">
+          <mat-icon style="font-size:13px; width:13px; height:13px; flex-shrink:0;"
+                    [style.color]="selectedTags.includes(tag) ? SERIES_COLORS[selectedTags.indexOf(tag) % SERIES_COLORS.length] : ''">
+            {{ selectedTags.includes(tag) ? 'check_box' : 'check_box_outline_blank' }}
+          </mat-icon>
+          <span>{{ tag }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑤ _field -->
+    <div class="qb-col" style="min-width:100px; max-width:120px;">
+      <div class="qb-col-header">_field <span class="qb-badge">1</span></div>
+      <div class="qb-col-body">
+        <div class="qb-item active">
+          <mat-icon style="font-size:13px; width:13px; height:13px; color:#00a3ff; flex-shrink:0;">check_box</mat-icon>
+          <span>value</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑥ TIME RANGE + AGGREGATION -->
+    <div class="qb-col qb-time-col">
+      <div class="qb-col-header">TIME &amp; AGGREGATION</div>
+      <div class="qb-col-body" style="padding:8px; overflow-y:auto;">
+
+        <!-- Time presets -->
+        <div class="section-label">Time range</div>
+        <div class="time-presets">
+          <button class="time-preset-btn"
+                  *ngFor="let p of timePresets"
+                  [class.active]="!isCustomRange && selectedPreset?.label === p.label"
+                  (click)="selectPreset(p)">{{ p.label }}</button>
+          <button class="time-preset-btn" [class.active]="isCustomRange" (click)="selectCustom()">Custom</button>
+        </div>
+
+        <!-- Custom date inputs -->
+        <div *ngIf="isCustomRange" class="custom-range-inputs">
+          <label class="range-label">From</label>
+          <input type="datetime-local" [(ngModel)]="customFrom" class="range-input"
+                 (keydown)="$event.stopPropagation()" (click)="$event.stopPropagation()" />
+          <label class="range-label" style="margin-top:6px;">To</label>
+          <input type="datetime-local" [(ngModel)]="customTo" class="range-input"
+                 (keydown)="$event.stopPropagation()" (click)="$event.stopPropagation()" />
+        </div>
+
+        <!-- Aggregation window -->
+        <div class="section-label" style="margin-top:12px;">
+          Aggregation window
+          <span class="agg-tip" title="Reduces data points sent from server">ⓘ</span>
+        </div>
+        <div class="agg-grid">
+          <button class="agg-btn"
+                  *ngFor="let w of aggregationWindows"
+                  [class.active]="selectedWindow === w.value"
+                  (click)="selectedWindow = w.value">{{ w.label }}</button>
+        </div>
+
+        <!-- Aggregation function (hidden for raw mode) -->
+        <div *ngIf="selectedWindow !== 'raw'">
+          <div class="section-label" style="margin-top:10px;">Function</div>
+          <div class="fn-row">
+            <button class="fn-btn"
+                    *ngFor="let f of aggregationFns"
+                    [class.active]="selectedFn === f.value"
+                    (click)="selectedFn = f.value">{{ f.label }}</button>
+          </div>
+        </div>
+
+        <!-- Raw mode options -->
+        <div *ngIf="selectedWindow === 'raw'" style="margin-top:10px;">
+          <div class="section-label">Max limit per tag</div>
+          <input type="number" [(ngModel)]="rawRowLimit" class="range-input" style="width:100%; margin-top:5px;" />
+          <div class="raw-note" style="margin-top:5px;">
+            <mat-icon style="font-size:13px; vertical-align:middle; color:#ffe119;">warning</mat-icon>
+            High limits may slow down browser.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

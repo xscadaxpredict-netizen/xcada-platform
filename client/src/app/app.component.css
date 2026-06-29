@@ -5,6 +5,16 @@
     background-color:#FFFFFF
 }
 
+/* Analytics page — full dark background, no white gap */
+.work-analytics {
+    background-color: #0d0e15;
+    height: calc(100% - 46px);
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
 .work-void {
     height: 100%;
     width: 100%;

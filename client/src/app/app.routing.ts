@@ -21,6 +21,7 @@ import { UsersRolesComponent } from './users/users-roles/users-roles.component';
 import { MapsLocationListComponent } from './maps/maps-location-list/maps-location-list.component';
 import { LanguageTextListComponent } from './language/language-text-list/language-text-list.component';
 import { ViewListComponent } from './view/view-list/view-list.component';
+import { AnalyticsDashboardComponent } from './analytics/analytics.component';
 // custom
 
 const appRoutes: Routes = [ 
@@ -45,6 +46,7 @@ const appRoutes: Routes = [
     { path: 'events', component: LogsViewComponent, canActivate: [AuthGuard] },
     { path: 'view', component: ViewComponent },
     { path: 'mapsLocations', component: MapsLocationListComponent, canActivate: [AuthGuard] },
+    { path: 'analytics', component: AnalyticsDashboardComponent, canActivate: [AuthGuard] },
 
     // otherwise redirect to home
     { path: '**', redirectTo: '' }

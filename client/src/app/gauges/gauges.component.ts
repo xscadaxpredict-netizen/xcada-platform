@@ -261,7 +261,7 @@ export class GaugesManager {
             this.mapGauges[ga.id] = gauge;
         } else if (ga.type.startsWith(HtmlBagComponent.TypeTag)) {
             this.mapGauges[ga.id] = HtmlBagComponent.detectChange(ga, res, ref);
-        } else if (ga.type.startsWith(PipeComponent.TypeTag)) {
+        } else if (ga.type.startsWith(PipeComponent.TypeTag) || ga.type.startsWith('svg-ext-shapes-pipe')) {
             this.mapGauges[ga.id] = PipeComponent.detectChange(ga, res, this.winRef);
             return this.mapGauges[ga.id];
         } else if (ga.type.startsWith(SliderComponent.TypeTag)) {
@@ -708,7 +708,7 @@ export class GaugesManager {
 
     static getEditDialogTypeToUse(type: string): GaugeDialogType {
         for (let i = 0; i < GaugesManager.Gauges.length; i++) {
-            if (type.startsWith(GaugesManager.Gauges[i].TypeTag)) {
+            if (type.startsWith(GaugesManager.Gauges[i].TypeTag) || (type.startsWith('svg-ext-shapes-pipe') && GaugesManager.Gauges[i].TypeTag === 'svg-ext-pipe')) {
                 if (typeof GaugesManager.Gauges[i]['getDialogType'] === 'function') {
                     return GaugesManager.Gauges[i]['getDialogType']();
                 } else {
@@ -720,7 +720,7 @@ export class GaugesManager {
 
     static isBitmaskSupported(type: string): boolean {
         for (let i = 0; i < GaugesManager.Gauges.length; i++) {
-            if (type.startsWith(GaugesManager.Gauges[i].TypeTag)) {
+            if (type.startsWith(GaugesManager.Gauges[i].TypeTag) || (type.startsWith('svg-ext-shapes-pipe') && GaugesManager.Gauges[i].TypeTag === 'svg-ext-pipe')) {
                 if (typeof GaugesManager.Gauges[i]['isBitmaskSupported'] === 'function') {
                     return GaugesManager.Gauges[i]['isBitmaskSupported']();
                 } else {

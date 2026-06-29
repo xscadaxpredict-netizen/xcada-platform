@@ -988,7 +988,15 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
         if (elems) {
             if (elems.length <= 1) {
                 this.selectedElement = elems[0];
-                this.selectedElement.type = elems[0].type || 'svg-ext-shapes-' + (this.currentMode || 'default');
+                let type = elems[0].type || elems[0].getAttribute('type');
+                if (!type) {
+                    if (this.currentMode === 'pipe') {
+                        type = 'svg-ext-pipe';
+                    } else {
+                        type = 'svg-ext-shapes-' + (this.currentMode || 'default');
+                    }
+                }
+                this.selectedElement.type = type;
                 this.checkColors(this.selectedElement);
                 this.checkGaugeInView(this.selectedElement);
             }
@@ -1880,20 +1888,22 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
         if (settings) {
             this.setGaugeSettings(settings);
             this.isSavingViewContent = true;
-            if (this.currentView) {
-                this.currentView.svgcontent = this.getContent();
-            }
-            this.saveView(this.currentView);
             let result_gauge = this.gaugesManager.initInEditor(settings, this.resolver, this.viewContainerRef);
             if (result_gauge?.element && result_gauge.element.id !== settings.id) {
                 // by init a path we need to change the id
                 delete this.currentView.items[settings.id];
                 settings.id = result_gauge.element.id;
-                if (this.currentView) {
-                    this.currentView.svgcontent = this.getContent();
+                this.currentView.items[settings.id] = settings;
+                
+                // Reselect the new element so the property panel stays open
+                if (this.winRef.nativeWindow.svgEditor) {
+                    this.winRef.nativeWindow.svgEditor.selectOnly([result_gauge.element], true);
                 }
-                this.saveView(this.currentView);
             }
+            if (this.currentView) {
+                this.currentView.svgcontent = this.getContent();
+            }
+            this.saveView(this.currentView);
             setTimeout(() => { this.isSavingViewContent = false; }, 500);
         }
     }
