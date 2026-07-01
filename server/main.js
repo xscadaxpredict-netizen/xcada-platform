@@ -244,6 +244,7 @@ const io = socketIO(server, {
     pingInterval: 60000,    // send ping interval
     pingTimeout: 120000,    // close connection if pong is not received
     allowEIO3: true,        //Whether to enable compatibility with Socket.IO v2 clients.
+    destroyUpgrade: false,  // Allow Node-RED WebSocket upgrades (/nodered/comms) to pass through
     cors: {
         origin: "*",
         methods: ["GET", "POST"],
