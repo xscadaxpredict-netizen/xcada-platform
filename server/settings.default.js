@@ -94,6 +94,16 @@ module.exports = {
 
     //Location to output webcam capture
     webcamSnapShotsDir: '_webcam_snapshots',
+
+    // Enable Node-RED integration
+    nodeRedEnabled: true,
+
+    // Node-RED access mode: "secure" (auth required) or "legacy-open" (no auth)
+    nodeRedAuthMode: "secure",
+
+    // Node-RED: allow unsafe stdlib modules in functionGlobalContext
+    // WARNING: Enabling this exposes modules like child_process/net to flows.
+    nodeRedUnsafeModules: false,
     //cleanup old snapshots Default false
     webcamSnapShotsCleanup: false,
     //snapshots retention in days

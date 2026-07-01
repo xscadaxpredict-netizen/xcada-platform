@@ -12,7 +12,8 @@ const paths = require('./paths');
 const logger = require('./runtime/logger');
 const utils = require('./runtime/utils');
 var events = require("./runtime/events").create();
-
+const runtime = require('./runtime');
+const authJwt = require('./api/jwt-helper');
 const FUXA = require('./fuxa.js');
 
 const express = require('express');
@@ -400,8 +401,24 @@ function getListenPath() {
 }
 
 // Start FUXA
+let mountNodeRedIfInstalled;
+if (settings.nodeRedEnabled) {
+    ({ mountNodeRedIfInstalled } = require('./integrations/node-red'));
+}
+
 function startFuxa() {
-    FUXA.start().then(function () {
+    FUXA.start().then(async function () {
+        // Mount Node-RED if present; never block FUXA if it fails
+        if (settings.nodeRedEnabled && typeof mountNodeRedIfInstalled === 'function') {
+            try {
+                await mountNodeRedIfInstalled({ app, server, settings, runtime, logger, authJwt, events });
+            } catch (e) {
+                logger.warn('[Node-RED] Failed to initialize, continuing without it.', e);
+            }
+        } else if (settings.nodeRedEnabled) {
+            logger.warn('[Node-RED] Enabled but integration not available; continuing without it.');
+        }
+
         if (settings.httpStatic) {
             server.on('error', function (err) {
                 if (err.errno === 'EADDRINUSE') {

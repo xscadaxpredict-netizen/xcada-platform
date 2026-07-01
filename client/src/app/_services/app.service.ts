@@ -28,6 +28,10 @@ export class AppService {
         }
     }
 
+    nodeRedEnabled(): boolean {
+        return this.settingsService.getSettings()?.nodeRedEnabled;
+    }
+
     lockEditMode() {
         this.settingsService.lockEditMode();
     }

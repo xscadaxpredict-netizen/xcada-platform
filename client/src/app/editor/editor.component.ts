@@ -278,6 +278,9 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
 
     openBOMModal() {
         console.log("🧾 [BOM] SVG Elements and Custom Attributes:");
+        
+        // Refresh SVG elements explicitly for the active view
+        this.checkSvgElementsMap(true);
 
         if (!this.svgElements || this.svgElements.length === 0) {
             console.warn("⚠️ No SVG elements found.");
@@ -518,7 +521,12 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
             this.svgElements = Array.from(document.querySelectorAll('g, text, line, rect, image, path, circle, ellipse'))
                                     .filter((svg: any) => svg.attributes?.type?.value?.startsWith('svg-ext') ||
                                                           (svg.id?.startsWith('svg_') && !svg.parentNode?.attributes?.type?.value?.startsWith('svg-ext')))
-                                    .map(ele => <ISvgElement>{id: ele.id, name: this.currentView.items[ele.id]?.name});
+                                    .map((ele: any) => <ISvgElement>{
+                                        id: ele.id, 
+                                        name: this.currentView?.items[ele.id]?.name,
+                                        tagName: ele.tagName,
+                                        type: ele.attributes?.type?.value
+                                    });
         }
         this.svgElementSelected = this.svgElements.find(se => se.id === this.selectedElement?.id);
     }

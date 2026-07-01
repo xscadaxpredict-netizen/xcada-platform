@@ -21,6 +21,12 @@ export class AppSettings {
     logFull = false;
     /** User role enabled (default group) */
     userRole = false;
+    /** Enable Node-RED integration */
+    nodeRedEnabled = true;
+    /** Node-RED access mode: "secure" (auth required) or "legacy-open" (no auth) */
+    nodeRedAuthMode = "secure";
+    /** Node-RED: allow unsafe stdlib modules in functionGlobalContext */
+    nodeRedUnsafeModules = false;
 }
 
 export class SmtpSettings {

@@ -184,6 +184,25 @@
                     </div>
                 </div>
             </mat-tab>
+            <mat-tab label="Node-RED">
+                <div class="block mt20 tab-system">
+                    <div class="my-form-field block system-input">
+                        <span>Enable Node-RED Integration</span>
+                        <mat-slide-toggle color="primary" [(ngModel)]="settings.nodeRedEnabled"></mat-slide-toggle>
+                    </div>
+                    <div class="my-form-field block mt15 system-input">
+                        <span>Authentication Mode</span>
+                        <mat-select [(value)]="settings.nodeRedAuthMode">
+                            <mat-option value="secure">Secure (Requires login)</mat-option>
+                            <mat-option value="legacy-open">Open (No auth)</mat-option>
+                        </mat-select>
+                    </div>
+                    <div class="my-form-field block mt15 system-input">
+                        <span>Allow Unsafe Modules (child_process, net, etc.)</span>
+                        <mat-slide-toggle color="primary" [(ngModel)]="settings.nodeRedUnsafeModules"></mat-slide-toggle>
+                    </div>
+                </div>
+            </mat-tab>
         </mat-tab-group>
     </div>
     <div mat-dialog-actions class="dialog-action">

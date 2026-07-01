@@ -42,6 +42,11 @@ export class SetupComponent {
         this.router.navigate([destination], navigationExtras);
     }
 
+    onNodeRedFlows() {
+        this.onNoClick();
+        this.router.navigate(['/flows']);
+    }
+
     /**
      * edit the chart configuration
      */

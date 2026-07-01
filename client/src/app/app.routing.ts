@@ -22,6 +22,7 @@ import { MapsLocationListComponent } from './maps/maps-location-list/maps-locati
 import { LanguageTextListComponent } from './language/language-text-list/language-text-list.component';
 import { ViewListComponent } from './view/view-list/view-list.component';
 import { AnalyticsDashboardComponent } from './analytics/analytics.component';
+import { NodeRedFlowsComponent } from './integrations/node-red/node-red-flows/node-red-flows.component';
 // custom
 
 const appRoutes: Routes = [ 
@@ -31,6 +32,7 @@ const appRoutes: Routes = [
     { path: 'home', component: HomeComponent},//, canActivate: [AuthGuard] },
     { path: 'home/:viewName', component: HomeComponent},//, canActivate: [AuthGuard] },
     { path: 'editor', component: EditorComponent, canActivate: [AuthGuard]},
+    { path: 'flows', component: NodeRedFlowsComponent, canActivate: [AuthGuard] },
     { path: 'lab', component: LabComponent, canActivate: [AuthGuard] },
     { path: 'device', component: DeviceComponent, canActivate: [AuthGuard] },
     { path: DEVICE_READONLY, component: DeviceComponent, canActivate: [AuthGuard] },

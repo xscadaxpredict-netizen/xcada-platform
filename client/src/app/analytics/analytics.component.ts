@@ -365,6 +365,90 @@ export class AnalyticsDashboardComponent implements OnInit, OnDestroy {
         spanGaps: true
       }))
     ];
+    const tooltipPlugin = (tags: string[], seriesColors: string[]) => {
+      let tooltip: HTMLElement;
+      return {
+        hooks: {
+          init: (u: any) => {
+            tooltip = document.createElement("div");
+            tooltip.style.display = "none";
+            tooltip.style.position = "absolute";
+            tooltip.style.background = "rgba(30, 30, 30, 0.9)";
+            tooltip.style.color = "#eee";
+            tooltip.style.padding = "8px 12px";
+            tooltip.style.borderRadius = "4px";
+            tooltip.style.pointerEvents = "none";
+            tooltip.style.zIndex = "100";
+            tooltip.style.fontFamily = "monospace";
+            tooltip.style.fontSize = "12px";
+            tooltip.style.boxShadow = "0 4px 10px rgba(0,0,0,0.5)";
+            tooltip.style.border = "1px solid #444";
+            u.root.querySelector(".u-over").appendChild(tooltip);
+          },
+          setCursor: (u: any) => {
+            const { left, top, idx } = u.cursor;
+            if (idx === null || left < 0 || top < 0) {
+              tooltip.style.display = "none";
+              return;
+            }
+
+            const dataTime = u.data[0][idx];
+            if (dataTime == null) return;
+            const dateStr = new Date(dataTime * 1000).toLocaleString();
+
+            let html = `<div style="margin-bottom:6px; border-bottom:1px solid #555; padding-bottom:4px; font-weight:bold">${dateStr}</div>`;
+            html += `<table style="width:100%; border-collapse:collapse;">`;
+            html += `<tr><th style="text-align:left; padding-right:20px; color:#999; font-weight:normal; border-bottom:1px solid #444">Tag</th><th style="text-align:right; color:#999; font-weight:normal; border-bottom:1px solid #444">Value</th></tr>`;
+
+            let hasData = false;
+            tags.forEach((tag, i) => {
+              const val = u.data[i + 1][idx];
+              if (val != null) {
+                hasData = true;
+                const color = seriesColors[i % seriesColors.length];
+                html += `<tr>
+                    <td style="color:${color}; padding-right:20px; padding-top:4px">${tag}</td>
+                    <td style="text-align:right; padding-top:4px; font-weight:bold">${val}</td>
+                </tr>`;
+              }
+            });
+            html += `</table>`;
+
+            if (!hasData) {
+              tooltip.style.display = "none";
+              return;
+            }
+
+            tooltip.innerHTML = html;
+            tooltip.style.display = "block";
+
+            const over = u.root.querySelector(".u-over");
+            const overRect = over.getBoundingClientRect();
+
+            // Measure tooltip size
+            const ttRect = tooltip.getBoundingClientRect();
+            let ttLeft = left + 20;
+            let ttTop = top + 20;
+
+            if (ttLeft + ttRect.width > overRect.width) {
+              ttLeft = left - ttRect.width - 20;
+            }
+            if (ttTop + ttRect.height > overRect.height) {
+              ttTop = top - ttRect.height - 20;
+            }
+
+            tooltip.style.left = ttLeft + "px";
+            tooltip.style.top = ttTop + "px";
+          },
+          destroy: (u: any) => {
+            if (tooltip && tooltip.parentNode) {
+              tooltip.parentNode.removeChild(tooltip);
+            }
+          }
+        }
+      };
+    };
+
     const opts: any = {
       title: '',
       width: w,
@@ -375,7 +459,8 @@ export class AnalyticsDashboardComponent implements OnInit, OnDestroy {
         { stroke: '#8e91a1', ticks: { stroke: '#252530' }, grid: { stroke: '#252530', width: 1 } }
       ],
       cursor: { drag: { x: true, y: false } },
-      legend: { show: true }
+      legend: { show: false },
+      plugins: [ tooltipPlugin(this.selectedTags, this.SERIES_COLORS) ]
     };
     try { this.uplotInstance = new uPlot(opts, this.chartData, el); }
     catch (e) { console.error('uPlot render error', e); }

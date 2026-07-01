@@ -53,6 +53,7 @@ import { LanguageTextListComponent } from './language/language-text-list/languag
 import { LabComponent } from './lab/lab.component';
 import { DeviceComponent } from './device/device.component';
 import { DevicePropertyComponent } from './device/device-property/device-property.component';
+import { NodeRedFlowsComponent } from './integrations/node-red/node-red-flows/node-red-flows.component';
 import { TagOptionsComponent } from './device/tag-options/tag-options.component';
 import { TopicPropertyComponent } from './device/topic-property/topic-property.component';
 import { DeviceListComponent } from './device/device-list/device-list.component';
@@ -436,7 +437,8 @@ export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
         VideoPropertyComponent,
         AddCustomAttrDialogComponent,
         ExportViewDialogComponent,
-        ImportViewDialogComponent
+        ImportViewDialogComponent,
+        NodeRedFlowsComponent
     ],
     imports: [
         MatDialogModule,
