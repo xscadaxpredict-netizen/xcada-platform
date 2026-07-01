@@ -116,7 +116,8 @@ function init(_server, _runtime) {
 
             const limiter = rateLimit({
                 windowMs: 5 * 60 * 1000,
-                max: 100
+                max: 10000,
+                skip: (req) => req.url.startsWith('/nodered')
             });
             apiApp.use(limiter);
 
