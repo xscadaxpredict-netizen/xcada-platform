@@ -3,6 +3,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { mountCommsBridge } = require('./comms-bridge');
 
 function tryRequireNodeRed(runtime) {
     try {
@@ -137,7 +138,8 @@ async function mountNodeRedIfInstalled({ app, server, settings, runtime, logger,
         flowFile: 'flows.json',
         editorTheme: {
             page: {
-                title: 'Flow Editor'
+                title: 'Flow Editor',
+                scripts: ['/nodered/comms-override.js']
             },
             header: {
                 title: ' '
@@ -225,6 +227,12 @@ async function mountNodeRedIfInstalled({ app, server, settings, runtime, logger,
     // Initialize Node-RED on the existing HTTP server (must be done before server.listen)
     RED.init(server, redSettings);
 
+    // Serve the comms override script as a static file
+    app.get('/nodered/comms-override.js', (req, res) => {
+        res.setHeader('Content-Type', 'application/javascript');
+        res.sendFile(path.join(__dirname, 'nodered-comms-override.js'));
+    });
+
     const allowDashboard = createNodeRedAuthMiddleware({ settings, runtime, logger, authJwt });
 
     // Mount Node-RED admin/editor under /nodered; HTTP nodes (including dashboard)
@@ -233,6 +241,9 @@ async function mountNodeRedIfInstalled({ app, server, settings, runtime, logger,
     app.use('/dashboard', allowDashboard, RED.httpNode);
 
     await RED.start();
+
+    // Mount the HTTP-based comms bridge (SSE + POST fallback for WebSocket)
+    mountCommsBridge({ app, settings, logger });
 
     RED.httpAdmin.get('/fuxa/devices', function(req, res) {
         const devices = runtime.project.getDevices();
