@@ -139,7 +139,7 @@ async function mountNodeRedIfInstalled({ app, server, settings, runtime, logger,
         editorTheme: {
             page: {
                 title: 'Flow Editor',
-                scripts: ['/nodered/comms-override.js']
+                scripts: [path.join(__dirname, 'nodered-comms-override.js')]
             },
             header: {
                 title: ' '
