@@ -1,8 +1,8 @@
 import { Utils } from '../_helpers/utils';
 
-export const FuxaServer = {
+export const XcadaServer = {
     id: '0',
-    name: 'FUXA'
+    name: 'XCADA'
 };
 
 export const PlaceholderDevice = {

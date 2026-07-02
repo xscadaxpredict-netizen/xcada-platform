@@ -18,17 +18,17 @@
     "header.edit-users": "Opciones de usuarios",
     "header.edit-alarms": "Opciones de alarmas",
     "header.edit-texts": "Opciones de textos",
-    "header.help": "FUXA ayuda",
+    "header.help": "XCADA ayuda",
     "header.help-tutorial": "Tutorial",
     "header.help-info": "Acerca de",
     "header.info-version": "Version ",
     "header.theme": "Tema claro/oscuro",
 
-    "sidenav.title": "FUXA",
+    "sidenav.title": "XCADA",
 
-    "tutorial.title": "FUXA Tutorial",
+    "tutorial.title": "XCADA Tutorial",
 
-    "dlg.info-title": "FUXA",
+    "dlg.info-title": "XCADA",
 
     "dlg.layout-title": "Opciones de diseño",
     "dlg.layout-general": "General",
@@ -459,7 +459,7 @@
     "devices.export": "Exportar dispositivos",
     "devices.import": "Importar dispositivos",
     "device.property-client": "Propiedades de dispositivos",
-    "device.property-server": "FUXA propiedades del servidor",
+    "device.property-server": "XCADA propiedades del servidor",
     "device.property-name": "Nombre",
     "device.property-type": "Tipo",
     "device.property-polling": "Polling",

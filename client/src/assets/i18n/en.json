@@ -810,7 +810,7 @@
     "device.tags-template-name-title": "Tags template name",
     "devices.import-template": "Import Connections with template",
     "device.property-client": "Connections Property",
-    "device.property-server": "XSCADA Server Property",
+    "device.property-server": "XCADA Server Property",
     "device.property-name": "Name",
     "device.property-type": "Type",
     "device.property-polling": "Polling",

@@ -19,16 +19,16 @@
 	"header.edit-users": "Kullanıcı Ayarları",
 	"header.edit-alarms": "Alarm Ayarları",
 	"header.edit-texts": "Metin Ayarları",
-	"header.help": "FUXA Yardımı",
+	"header.help": "XCADA Yardımı",
 	"header.help-tutorial": "Öğretici",
 	"header.help-info": "Hakkında",
 	"header.info-version": "Sürüm ",
 
-	"sidenav.title": "FUXA",
+	"sidenav.title": "XCADA",
 
-	"tutorial.title": "FUXA Öğretici",
+	"tutorial.title": "XCADA Öğretici",
 
-	"dlg.info-title": "FUXA",
+	"dlg.info-title": "XCADA",
 
 	"dlg.layout-title": "Yerleşim Ayarları",
 	"dlg.layout-general": "Genel",
@@ -413,7 +413,7 @@
 	"device.list-value": "Değer",
 
 	"device.property-client": "Aygıt Özellikleri",
-	"device.property-server": "FUXA Sunucu Özellikleri",
+	"device.property-server": "XCADA Sunucu Özellikleri",
 	"device.property-name": "Ad",
 	"device.property-type": "Tipi",
 	"device.property-polling": "Aralık",
