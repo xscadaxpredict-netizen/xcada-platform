@@ -996,7 +996,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
         if (elems) {
             if (elems.length <= 1) {
                 this.selectedElement = elems[0];
-                let type = elems[0].type || elems[0].getAttribute('type');
+                let type = elems[0].type || (typeof elems[0].getAttribute === 'function' ? elems[0].getAttribute('type') : null);
                 if (!type) {
                     if (this.currentMode === 'pipe') {
                         type = 'svg-ext-pipe';

@@ -20,7 +20,7 @@
     "header.edit-users": "用户设置",
     "header.edit-alarms": "警报设置",
     "header.edit-texts": "文本设置",
-    "header.help": "FUXA帮助",
+    "header.help": "XCADA帮助",
     "header.help-tutorial": "教程",
     "header.help-info": "关于",
     "header.change-thema": "切换主题(beta)",
@@ -29,11 +29,11 @@
 
     "project.name": "项目名称",
 
-    "sidenav.title": "FUXA",
+    "sidenav.title": "XCADA",
 
-    "tutorial.title": "FUXA教程",
+    "tutorial.title": "XCADA教程",
 
-    "dlg.info-title": "FUXA",
+    "dlg.info-title": "XCADA",
 
     "dlg.layout-title": "布局设置",
     "dlg.layout-general": "常规",
@@ -875,7 +875,7 @@
     "device.tags-template-name-title": "标签模板名称",
     "devices.import-template": "导入连接模板",
     "device.property-client": "设备属性",
-    "device.property-server": "FUXA服务器属性",
+    "device.property-server": "XCADA服务器属性",
     "device.property-name": "名称",
     "device.property-type": "类型",
     "device.property-polling": "轮询",
@@ -1391,7 +1391,7 @@
     "script.template-getHistoricalTagsoptions-tooltip": "获取历史标签值的代码模板。",
 
     "client.script-access-title": "客户端脚本访问",
-    "client.script-access-info": "通过window.fuxaScriptAPI配置对前端（例如小部件）的系统函数访问。",
+    "client.script-access-info": "通过window.XCADAScriptAPI配置对前端（例如小部件）的系统函数访问。",
 
     "reports.list-title": "报告设置",
     "reports.list-name": "名称",

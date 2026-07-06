@@ -844,8 +844,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Not visible, but still used -->
-                                    <input id="text" type="text" size="35" />
                                 </div>
                                 <div id="image_panel">
                                     <div class="svg-property-split2">
@@ -1097,6 +1095,8 @@
                         <style id="styleoverrides" type="text/css" media="screen" scoped="scoped"></style>
                         <div id="svgcanvas" style="position:relative">
                         </div>
+                        <!-- Moved from text_panel to ensure it is always in DOM and focusable -->
+                        <input id="text" type="text" size="35" style="position:fixed; opacity:0; pointer-events:none; top:0; left:0; z-index:-1;" />
                     </div>
                     <!-- END Draw Area -->
                     
