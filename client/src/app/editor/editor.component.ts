@@ -593,6 +593,9 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
      * Save the View to Server
      */
     private saveView(view: View, notify = false) {
+        if (view && this.currentView && view.id === this.currentView.id) {
+            view.svgcontent = this.getContent();
+        }
         this.projectService.setView(view, notify);
     }
 

@@ -1,0 +1,228 @@
+.prediction-dialog-container {
+    width: 100%;
+    position: relative;
+    color: #e0e0e0;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    h1 {
+        margin: 0;
+        font-size: 1.15em;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .close-icon {
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.5);
+        transition: color 0.15s;
+
+        &:hover {
+            color: #fff;
+        }
+    }
+}
+
+.dialog-body {
+    padding: 20px 24px;
+    max-height: 420px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Asset Info Card */
+.asset-info-card {
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    margin-bottom: 20px;
+    border-left: 3px solid #448aff;
+
+    &.empty {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.4);
+        font-style: italic;
+        font-size: 0.9em;
+        border-left-color: rgba(255, 255, 255, 0.15);
+
+        .info-icon {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+        }
+    }
+}
+
+.asset-info-row {
+    display: flex;
+    gap: 32px;
+}
+
+.asset-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .asset-label {
+        font-size: 0.72em;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .asset-value {
+        font-size: 1.05em;
+        font-weight: 600;
+        color: #448aff;
+    }
+}
+
+/* Graph Card */
+.graph-card {
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    text-align: center;
+
+    .graph-label {
+        font-size: 0.8em;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 10px;
+        text-align: left;
+    }
+
+    .graph-image {
+        max-width: 100%;
+        max-height: 200px;
+        display: block;
+        margin: 0 auto;
+        object-fit: contain;
+        border-radius: 4px;
+    }
+}
+
+/* Parameters Section */
+.params-section {
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.no-tags-msg {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.85em;
+    padding: 10px 0;
+
+    code {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 1px 4px;
+        border-radius: 3px;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 0.9em;
+        color: #5bb5f5;
+    }
+}
+
+.param-field {
+    margin-bottom: 16px;
+}
+
+.param-label {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+}
+
+.param-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #e0e0e0;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    box-sizing: border-box;
+
+    &:focus {
+        border-color: #448aff;
+        background: rgba(68, 138, 255, 0.06);
+    }
+
+    &:hover:not(:focus) {
+        border-color: rgba(255, 255, 255, 0.25);
+    }
+}
+
+.domain-select {
+    width: 100%;
+}
+
+/* Result Card */
+.result-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(68, 138, 255, 0.25);
+    background: rgba(68, 138, 255, 0.06);
+
+    .result-icon {
+        color: #448aff;
+        margin-top: 2px;
+    }
+
+    .result-label {
+        font-size: 0.72em;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 4px;
+    }
+
+    .result-value {
+        font-size: 1.05em;
+        font-weight: 500;
+        color: #e0e0e0;
+        line-height: 1.4;
+    }
+}
+
+/* Dialog Actions */
+.dialog-action {
+    padding: 12px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}

@@ -7,6 +7,7 @@ import { Hmi, View } from '../_models/hmi';
 import { GaugesManager } from '../gauges/gauges.component';
 import { TesterService } from '../tester/tester.service';
 import { TesterComponent } from '../tester/tester.component';
+import { SimulatorComponent } from '../simulator/simulator.component';
 
 declare var SVG: any;
 declare var Raphael: any;
@@ -20,6 +21,7 @@ export class LabComponent implements OnInit, OnDestroy {
 
     @ViewChild('messagecontainer', { read: ViewContainerRef, static: false }) entry: ViewContainerRef;
     @ViewChild('tester', {static: false}) tester: TesterComponent;
+    @ViewChild('simulator', {static: false}) simulator: SimulatorComponent;
 
     currentView: View = new View();
     hmi: Hmi = new Hmi();
@@ -73,6 +75,28 @@ export class LabComponent implements OnInit, OnDestroy {
     onTest() {
         this.tester.setSignals(this.gaugesManager.getMappedGaugesSignals(true));
         this.testerService.toggle(true);
+    }
+
+    onSimulate() {
+        this.simulator.setViewItems(this.currentView?.items || {});
+        this.simulator.setSignals(this.gaugesManager.getMappedGaugesSignals(true));
+        this.testerService.toggle(true);
+    }
+
+    onLabClick(event: MouseEvent) {
+        let target = event.target as HTMLElement;
+        while (target && target !== event.currentTarget) {
+            const id = target.getAttribute('id');
+            if (id && this.currentView?.items[id]) {
+                const item = this.currentView.items[id];
+                if (item.property && item.property.graph) {
+                    this.simulator.showGraphForId(id);
+                    event.stopPropagation();
+                    break;
+                }
+            }
+            target = target.parentElement;
+        }
     }
 
     private loadHmi() {

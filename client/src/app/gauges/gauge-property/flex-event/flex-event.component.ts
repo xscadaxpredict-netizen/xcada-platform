@@ -114,10 +114,12 @@ export class FlexEventComponent implements OnInit {
             this.events.forEach(element => {
                 if (element.type) {
                     // clean unconfig
-                    if (element.action === this.eventRunScript) {
-                        delete element.actoptions['variablesMapping'];
-                    } else {
-                        delete element.actoptions[SCRIPT_PARAMS_MAP];
+                    if (element.actoptions) {
+                        if (element.action === this.eventRunScript) {
+                            delete element.actoptions['variablesMapping'];
+                        } else {
+                            delete element.actoptions[SCRIPT_PARAMS_MAP];
+                        }
                     }
                     result.push(element);
                 }

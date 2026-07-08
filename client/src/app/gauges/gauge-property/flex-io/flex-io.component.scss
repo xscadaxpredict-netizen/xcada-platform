@@ -1,0 +1,355 @@
+.specs-logic-container {
+  padding: 12px;
+  max-height: 500px;
+  overflow-y: auto;
+
+  .component-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 20px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--formBorder, rgba(39, 39, 39, 0.42));
+    background: var(--formExtInputBackground, #424242);
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: var(--formInputBorderFocus, #1177BB);
+    }
+  }
+
+  .card-main-content {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .svg-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 90px;
+    flex-shrink: 0;
+
+    .svg-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--formInputBackground, #37373D);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5b9bd5;
+    }
+
+    .component-name {
+      font-size: 0.75em;
+      font-weight: 600;
+      color: var(--formInputColor, #fff);
+      text-align: center;
+      max-width: 85px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .component-type-badge {
+      font-size: 0.6em;
+      color: var(--formInputColor, #aaa);
+      opacity: 0.6;
+      background: var(--formInputBackground, #37373D);
+      padding: 1px 5px;
+      border-radius: 3px;
+      text-align: center;
+      max-width: 85px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .details-row {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+
+    .form-field {
+      width: 130px;
+      flex-shrink: 0;
+
+      ::ng-deep .mat-form-field-wrapper {
+        margin: 0;
+        padding-bottom: 0;
+      }
+
+      ::ng-deep .mat-form-field-infix {
+        padding: 8px 0;
+        width: auto;
+      }
+
+      // Force outline to always be visible in dark theme
+      ::ng-deep .mat-form-field-outline-start,
+      ::ng-deep .mat-form-field-outline-end,
+      ::ng-deep .mat-form-field-outline-gap {
+        border-color: rgba(255, 255, 255, 0.25) !important;
+      }
+
+      ::ng-deep .mat-form-field-outline-thick {
+        .mat-form-field-outline-start,
+        .mat-form-field-outline-end,
+        .mat-form-field-outline-gap {
+          border-color: var(--formInputBorderFocus, #1177BB) !important;
+        }
+      }
+
+      ::ng-deep .mat-form-field-label {
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      ::ng-deep .mat-input-element {
+        color: var(--formInputColor, #fff);
+        font-size: 13px;
+      }
+
+      ::ng-deep .mat-select-value {
+        color: var(--formInputColor, #fff) !important;
+        font-size: 13px;
+      }
+
+      ::ng-deep .mat-select-arrow {
+        color: rgba(255, 255, 255, 0.54) !important;
+      }
+
+      // Clean float and mask outline line gap (fix line crossing label)
+      ::ng-deep .mat-form-field-label-wrapper {
+        overflow: visible !important;
+      }
+
+      ::ng-deep &.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {
+        background-color: var(--formExtInputBackground, #424242) !important;
+        padding: 0 6px !important;
+        transform: translateY(-1.1em) scale(0.75) !important;
+        width: auto !important;
+      }
+
+      ::ng-deep &.mat-focused .mat-form-field-label {
+        color: var(--formInputBorderFocus, #1177BB) !important;
+      }
+    }
+
+    .upload-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+
+      .upload-btn {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.8em;
+        border-radius: 6px;
+        white-space: nowrap;
+        padding: 0 12px;
+        line-height: 34px;
+        height: 34px;
+      }
+
+      .graph-thumb {
+        height: 34px;
+        width: 34px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 1px solid var(--formBorder, rgba(255, 255, 255, 0.15));
+      }
+    }
+
+    .script-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8em;
+      border-radius: 6px;
+      white-space: nowrap;
+      padding: 0 14px;
+      line-height: 34px;
+      height: 34px;
+    }
+  }
+
+  .script-status-row {
+    margin-left: 106px;
+    padding-top: 6px;
+    display: flex;
+    align-items: center;
+
+    .script-status {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72em;
+      font-weight: 500;
+
+      &.attached {
+        color: #4caf50;
+      }
+
+      &.empty {
+        color: var(--formInputColor, rgba(255, 255, 255, 0.4));
+        opacity: 0.6;
+      }
+
+      .status-icon {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+      }
+    }
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    color: var(--formInputColor, #888);
+    opacity: 0.5;
+    text-align: center;
+
+    .empty-icon {
+      font-size: 36px;
+      width: 36px;
+      height: 36px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.85em;
+    }
+  }
+}
+
+/* Script Editor Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.modal-container {
+  background: var(--workPanelBackground, #424242);
+  border-radius: 10px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  width: 680px;
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.2s ease-out;
+  overflow: hidden;
+  border: 1px solid var(--formBorder, rgba(255, 255, 255, 0.08));
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--formBorder, rgba(255, 255, 255, 0.1));
+  background: var(--headerBackground, #333333);
+
+  .modal-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: var(--headerColor, #fff);
+  }
+
+  button {
+    color: var(--headerColor, rgba(255, 255, 255, 0.7));
+  }
+}
+
+.modal-help {
+  padding: 8px 18px;
+  font-size: 0.78em;
+  color: var(--formInputColor, #bbb);
+  opacity: 0.7;
+  background: var(--formExtInputBackground, #37373D);
+  border-bottom: 1px solid var(--formBorder, rgba(255, 255, 255, 0.08));
+
+  code {
+    background: var(--formInputBackground, #37373D);
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9em;
+    color: #5bb5f5;
+  }
+}
+
+.modal-body {
+  flex: 1;
+  overflow: auto;
+
+  .modal-editor {
+    display: block;
+    height: 100%;
+
+    ::ng-deep .CodeMirror {
+      height: 340px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+    }
+  }
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-top: 1px solid var(--formBorder, rgba(255, 255, 255, 0.08));
+  background: var(--formExtInputBackground, #37373D);
+
+  .spacer {
+    flex: 1;
+  }
+
+  button {
+    color: var(--formInputColor, #ccc);
+  }
+
+  button + button {
+    margin-left: 8px;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

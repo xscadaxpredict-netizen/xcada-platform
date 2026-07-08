@@ -5791,8 +5791,17 @@ class GaugeProperty {
   options;
   readonly;
   text; // Text property (used by button)
+  make;
+  model;
+  category;
+  graph;
+  logicScript;
+  selectedSimulationType; // 'operation' | 'degradation' | 'prediction'
+  linkedScriptId;
+  operationScript;
+  degradationScript;
+  predictionScript;
 }
-
 class WidgetProperty extends GaugeProperty {
   type;
   scriptContent;
@@ -5923,6 +5932,7 @@ var GaugeEventActionType;
   GaugeEventActionType["onRunScript"] = "shapes.event-onrunscript";
   GaugeEventActionType["onViewToPanel"] = "shapes.event-onViewToPanel";
   GaugeEventActionType["onMonitor"] = "shapes.event-onmonitor";
+  GaugeEventActionType["onPrediction"] = "shapes.event-onprediction";
 })(GaugeEventActionType || (GaugeEventActionType = {}));
 var ViewEventType;
 (function (ViewEventType) {
@@ -13993,18 +14003,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   createTranslateLoader: () => (/* binding */ createTranslateLoader),
 /* harmony export */   myCustomTooltipDefaults: () => (/* binding */ myCustomTooltipDefaults)
 /* harmony export */ });
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_213__ = __webpack_require__(/*! @angular/core */ 61699);
-/* harmony import */ var _angular_platform_browser__WEBPACK_IMPORTED_MODULE_215__ = __webpack_require__(/*! @angular/platform-browser */ 36480);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_216__ = __webpack_require__(/*! @angular/forms */ 28849);
-/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_217__ = __webpack_require__(/*! @angular/common/http */ 54860);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_215__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var _angular_platform_browser__WEBPACK_IMPORTED_MODULE_217__ = __webpack_require__(/*! @angular/platform-browser */ 36480);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_218__ = __webpack_require__(/*! @angular/forms */ 28849);
+/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_219__ = __webpack_require__(/*! @angular/common/http */ 54860);
 /* harmony import */ var _material_module__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./material.module */ 29099);
-/* harmony import */ var _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_218__ = __webpack_require__(/*! @angular/platform-browser/animations */ 24987);
-/* harmony import */ var ngx_color_picker__WEBPACK_IMPORTED_MODULE_219__ = __webpack_require__(/*! ngx-color-picker */ 64710);
-/* harmony import */ var ngx_toastr__WEBPACK_IMPORTED_MODULE_221__ = __webpack_require__(/*! ngx-toastr */ 37240);
-/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_222__ = __webpack_require__(/*! @ngx-translate/core */ 21916);
-/* harmony import */ var _ngx_translate_http_loader__WEBPACK_IMPORTED_MODULE_212__ = __webpack_require__(/*! @ngx-translate/http-loader */ 26930);
-/* harmony import */ var angular2_draggable__WEBPACK_IMPORTED_MODULE_220__ = __webpack_require__(/*! angular2-draggable */ 81349);
-/* harmony import */ var _ctrl_ngx_codemirror__WEBPACK_IMPORTED_MODULE_225__ = __webpack_require__(/*! @ctrl/ngx-codemirror */ 67476);
+/* harmony import */ var _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_220__ = __webpack_require__(/*! @angular/platform-browser/animations */ 24987);
+/* harmony import */ var ngx_color_picker__WEBPACK_IMPORTED_MODULE_221__ = __webpack_require__(/*! ngx-color-picker */ 64710);
+/* harmony import */ var ngx_toastr__WEBPACK_IMPORTED_MODULE_223__ = __webpack_require__(/*! ngx-toastr */ 37240);
+/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_224__ = __webpack_require__(/*! @ngx-translate/core */ 21916);
+/* harmony import */ var _ngx_translate_http_loader__WEBPACK_IMPORTED_MODULE_214__ = __webpack_require__(/*! @ngx-translate/http-loader */ 26930);
+/* harmony import */ var angular2_draggable__WEBPACK_IMPORTED_MODULE_222__ = __webpack_require__(/*! angular2-draggable */ 81349);
+/* harmony import */ var _ctrl_ngx_codemirror__WEBPACK_IMPORTED_MODULE_227__ = __webpack_require__(/*! @ctrl/ngx-codemirror */ 67476);
 /* harmony import */ var _gui_helpers_daterangepicker__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./gui-helpers/daterangepicker */ 76699);
 /* harmony import */ var _app_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./app.component */ 66401);
 /* harmony import */ var _app_routing__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./app.routing */ 70034);
@@ -14044,182 +14054,184 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _device_topic_property_topic_property_component__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./device/topic-property/topic-property.component */ 5885);
 /* harmony import */ var _device_device_list_device_list_component__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./device/device-list/device-list.component */ 15661);
 /* harmony import */ var _device_device_map_device_map_component__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./device/device-map/device-map.component */ 21082);
-/* harmony import */ var _fuxa_view_fuxa_view_component__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./fuxa-view/fuxa-view.component */ 33814);
-/* harmony import */ var _cards_view_cards_view_component__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./cards-view/cards-view.component */ 96697);
-/* harmony import */ var _tester_tester_component__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./tester/tester.component */ 54442);
-/* harmony import */ var _tester_tester_service__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./tester/tester.service */ 34605);
-/* harmony import */ var _services_user_service__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./_services/user.service */ 96155);
-/* harmony import */ var _services_settings_service__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./_services/settings.service */ 22044);
-/* harmony import */ var _services_plugin_service__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./_services/plugin.service */ 99232);
-/* harmony import */ var _services_auth_service__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./_services/auth.service */ 48333);
-/* harmony import */ var _services_diagnose_service__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! ./_services/diagnose.service */ 90569);
-/* harmony import */ var _services_script_service__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! ./_services/script.service */ 67758);
-/* harmony import */ var _services_resources_service__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(/*! ./_services/resources.service */ 41878);
-/* harmony import */ var _services_rcgi_reswebapi_service__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(/*! ./_services/rcgi/reswebapi.service */ 98331);
-/* harmony import */ var _services_rcgi_resdemo_service__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(/*! ./_services/rcgi/resdemo.service */ 27126);
-/* harmony import */ var _services_rcgi_resclient_service__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(/*! ./_services/rcgi/resclient.service */ 58331);
-/* harmony import */ var _services_project_service__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(/*! ./_services/project.service */ 57610);
-/* harmony import */ var _services_hmi_service__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! ./_services/hmi.service */ 69578);
-/* harmony import */ var _services_app_service__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! ./_services/app.service */ 49982);
-/* harmony import */ var _help_tutorial_tutorial_component__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(/*! ./help/tutorial/tutorial.component */ 9775);
-/* harmony import */ var _helpers_windowref__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(/*! ./_helpers/windowref */ 12780);
-/* harmony import */ var _helpers_utils__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(/*! ./_helpers/utils */ 91019);
-/* harmony import */ var _helpers_calc__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(/*! ./_helpers/calc */ 73520);
-/* harmony import */ var _helpers_define__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(/*! ./_helpers/define */ 94107);
-/* harmony import */ var _helpers_dictionary__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(/*! ./_helpers/dictionary */ 19170);
-/* harmony import */ var _gui_helpers_fab_button_ngx_fab_button_component__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(/*! ./gui-helpers/fab-button/ngx-fab-button.component */ 66053);
-/* harmony import */ var _gui_helpers_fab_button_ngx_fab_item_button_component__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(/*! ./gui-helpers/fab-button/ngx-fab-item-button.component */ 77202);
-/* harmony import */ var _gui_helpers_treetable_treetable_component__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(/*! ./gui-helpers/treetable/treetable.component */ 10236);
-/* harmony import */ var _gui_helpers_confirm_dialog_confirm_dialog_component__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(/*! ./gui-helpers/confirm-dialog/confirm-dialog.component */ 38620);
-/* harmony import */ var _gui_helpers_sel_options_sel_options_component__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(/*! ./gui-helpers/sel-options/sel-options.component */ 84804);
-/* harmony import */ var _gui_helpers_ngx_switch_ngx_switch_component__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(/*! ./gui-helpers/ngx-switch/ngx-switch.component */ 34254);
-/* harmony import */ var _gui_helpers_edit_name_edit_name_component__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(/*! ./gui-helpers/edit-name/edit-name.component */ 79962);
-/* harmony import */ var _gui_helpers_daterange_dialog_daterange_dialog_component__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(/*! ./gui-helpers/daterange-dialog/daterange-dialog.component */ 28955);
-/* harmony import */ var _gui_helpers_bitmask_bitmask_component__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(/*! ./gui-helpers/bitmask/bitmask.component */ 76977);
-/* harmony import */ var _gui_helpers_range_number_range_number_component__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(/*! ./gui-helpers/range-number/range-number.component */ 85082);
-/* harmony import */ var _resources_lib_images_lib_images_component__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(/*! ./resources/lib-images/lib-images.component */ 8114);
-/* harmony import */ var _directives_dialog_draggable_directive__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(/*! ./_directives/dialog-draggable.directive */ 72856);
-/* harmony import */ var _directives_modal_position_cache__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(/*! ./_directives/modal-position.cache */ 88800);
-/* harmony import */ var _directives_ngx_draggable_directive__WEBPACK_IMPORTED_MODULE_76__ = __webpack_require__(/*! ./_directives/ngx-draggable.directive */ 41584);
-/* harmony import */ var _directives_number_directive__WEBPACK_IMPORTED_MODULE_77__ = __webpack_require__(/*! ./_directives/number.directive */ 90270);
-/* harmony import */ var _directives_lazyFor_directive__WEBPACK_IMPORTED_MODULE_78__ = __webpack_require__(/*! ./_directives/lazyFor.directive */ 58823);
-/* harmony import */ var _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_79__ = __webpack_require__(/*! ./gauges/gauges.component */ 80655);
-/* harmony import */ var _gauges_gauge_base_gauge_base_component__WEBPACK_IMPORTED_MODULE_80__ = __webpack_require__(/*! ./gauges/gauge-base/gauge-base.component */ 57989);
-/* harmony import */ var _gauges_controls_value_value_component__WEBPACK_IMPORTED_MODULE_81__ = __webpack_require__(/*! ./gauges/controls/value/value.component */ 98458);
-/* harmony import */ var _gauges_gauge_property_flex_variables_mapping_flex_variables_mapping_component__WEBPACK_IMPORTED_MODULE_82__ = __webpack_require__(/*! ./gauges/gauge-property/flex-variables-mapping/flex-variables-mapping.component */ 61029);
-/* harmony import */ var _gauges_gauge_property_flex_variable_map_flex_variable_map_component__WEBPACK_IMPORTED_MODULE_83__ = __webpack_require__(/*! ./gauges/gauge-property/flex-variable-map/flex-variable-map.component */ 55285);
-/* harmony import */ var _gauges_gauge_property_gauge_property_component__WEBPACK_IMPORTED_MODULE_84__ = __webpack_require__(/*! ./gauges/gauge-property/gauge-property.component */ 99633);
-/* harmony import */ var _gauges_controls_html_chart_chart_property_chart_property_component__WEBPACK_IMPORTED_MODULE_85__ = __webpack_require__(/*! ./gauges/controls/html-chart/chart-property/chart-property.component */ 22858);
-/* harmony import */ var _gauges_gauge_property_flex_input_flex_input_component__WEBPACK_IMPORTED_MODULE_86__ = __webpack_require__(/*! ./gauges/gauge-property/flex-input/flex-input.component */ 50665);
-/* harmony import */ var _gauges_gauge_property_flex_auth_flex_auth_component__WEBPACK_IMPORTED_MODULE_87__ = __webpack_require__(/*! ./gauges/gauge-property/flex-auth/flex-auth.component */ 31178);
-/* harmony import */ var _gauges_gauge_property_flex_head_flex_head_component__WEBPACK_IMPORTED_MODULE_88__ = __webpack_require__(/*! ./gauges/gauge-property/flex-head/flex-head.component */ 81841);
-/* harmony import */ var _gauges_gauge_property_flex_event_flex_event_component__WEBPACK_IMPORTED_MODULE_89__ = __webpack_require__(/*! ./gauges/gauge-property/flex-event/flex-event.component */ 70987);
-/* harmony import */ var _gauges_gauge_property_flex_action_flex_action_component__WEBPACK_IMPORTED_MODULE_90__ = __webpack_require__(/*! ./gauges/gauge-property/flex-action/flex-action.component */ 68009);
-/* harmony import */ var _gauges_gauge_property_flex_variable_flex_variable_component__WEBPACK_IMPORTED_MODULE_91__ = __webpack_require__(/*! ./gauges/gauge-property/flex-variable/flex-variable.component */ 46677);
-/* harmony import */ var _gui_helpers_mat_select_search_mat_select_search_module__WEBPACK_IMPORTED_MODULE_92__ = __webpack_require__(/*! ./gui-helpers/mat-select-search/mat-select-search.module */ 27083);
-/* harmony import */ var _gauges_controls_html_input_html_input_component__WEBPACK_IMPORTED_MODULE_93__ = __webpack_require__(/*! ./gauges/controls/html-input/html-input.component */ 64428);
-/* harmony import */ var _gauges_controls_html_button_html_button_component__WEBPACK_IMPORTED_MODULE_94__ = __webpack_require__(/*! ./gauges/controls/html-button/html-button.component */ 66843);
-/* harmony import */ var _gauges_controls_html_select_html_select_component__WEBPACK_IMPORTED_MODULE_95__ = __webpack_require__(/*! ./gauges/controls/html-select/html-select.component */ 87719);
-/* harmony import */ var _gauges_controls_html_chart_html_chart_component__WEBPACK_IMPORTED_MODULE_96__ = __webpack_require__(/*! ./gauges/controls/html-chart/html-chart.component */ 19775);
-/* harmony import */ var _gauges_controls_html_graph_html_graph_component__WEBPACK_IMPORTED_MODULE_97__ = __webpack_require__(/*! ./gauges/controls/html-graph/html-graph.component */ 47981);
-/* harmony import */ var _gauges_controls_html_iframe_html_iframe_component__WEBPACK_IMPORTED_MODULE_98__ = __webpack_require__(/*! ./gauges/controls/html-iframe/html-iframe.component */ 39845);
-/* harmony import */ var _gauges_controls_html_bag_html_bag_component__WEBPACK_IMPORTED_MODULE_99__ = __webpack_require__(/*! ./gauges/controls/html-bag/html-bag.component */ 16434);
-/* harmony import */ var _gauges_controls_html_table_html_table_component__WEBPACK_IMPORTED_MODULE_100__ = __webpack_require__(/*! ./gauges/controls/html-table/html-table.component */ 2613);
-/* harmony import */ var _gauges_controls_html_switch_html_switch_component__WEBPACK_IMPORTED_MODULE_101__ = __webpack_require__(/*! ./gauges/controls/html-switch/html-switch.component */ 72134);
-/* harmony import */ var _gauges_controls_gauge_progress_gauge_progress_component__WEBPACK_IMPORTED_MODULE_102__ = __webpack_require__(/*! ./gauges/controls/gauge-progress/gauge-progress.component */ 64421);
-/* harmony import */ var _gauges_controls_gauge_semaphore_gauge_semaphore_component__WEBPACK_IMPORTED_MODULE_103__ = __webpack_require__(/*! ./gauges/controls/gauge-semaphore/gauge-semaphore.component */ 79069);
-/* harmony import */ var _users_users_component__WEBPACK_IMPORTED_MODULE_104__ = __webpack_require__(/*! ./users/users.component */ 42227);
-/* harmony import */ var _login_login_component__WEBPACK_IMPORTED_MODULE_105__ = __webpack_require__(/*! ./login/login.component */ 2014);
-/* harmony import */ var _gauges_shapes_shapes_component__WEBPACK_IMPORTED_MODULE_106__ = __webpack_require__(/*! ./gauges/shapes/shapes.component */ 35896);
-/* harmony import */ var _gauges_shapes_proc_eng_proc_eng_component__WEBPACK_IMPORTED_MODULE_107__ = __webpack_require__(/*! ./gauges/shapes/proc-eng/proc-eng.component */ 93142);
-/* harmony import */ var _gauges_shapes_ape_shapes_ape_shapes_component__WEBPACK_IMPORTED_MODULE_108__ = __webpack_require__(/*! ./gauges/shapes/ape-shapes/ape-shapes.component */ 69395);
-/* harmony import */ var _gui_helpers_ngx_gauge_ngx_gauge_component__WEBPACK_IMPORTED_MODULE_109__ = __webpack_require__(/*! ./gui-helpers/ngx-gauge/ngx-gauge.component */ 5769);
-/* harmony import */ var _gui_helpers_ngx_nouislider_ngx_nouislider_component__WEBPACK_IMPORTED_MODULE_110__ = __webpack_require__(/*! ./gui-helpers/ngx-nouislider/ngx-nouislider.component */ 65554);
-/* harmony import */ var _gauges_controls_html_bag_bag_property_bag_property_component__WEBPACK_IMPORTED_MODULE_111__ = __webpack_require__(/*! ./gauges/controls/html-bag/bag-property/bag-property.component */ 31176);
-/* harmony import */ var _gauges_controls_pipe_pipe_property_pipe_property_component__WEBPACK_IMPORTED_MODULE_112__ = __webpack_require__(/*! ./gauges/controls/pipe/pipe-property/pipe-property.component */ 89040);
-/* harmony import */ var _gauges_controls_pipe_pipe_component__WEBPACK_IMPORTED_MODULE_113__ = __webpack_require__(/*! ./gauges/controls/pipe/pipe.component */ 82916);
-/* harmony import */ var _gauges_controls_slider_slider_component__WEBPACK_IMPORTED_MODULE_114__ = __webpack_require__(/*! ./gauges/controls/slider/slider.component */ 34493);
-/* harmony import */ var _gauges_controls_slider_slider_property_slider_property_component__WEBPACK_IMPORTED_MODULE_115__ = __webpack_require__(/*! ./gauges/controls/slider/slider-property/slider-property.component */ 23751);
-/* harmony import */ var _gauges_controls_html_switch_html_switch_property_html_switch_property_component__WEBPACK_IMPORTED_MODULE_116__ = __webpack_require__(/*! ./gauges/controls/html-switch/html-switch-property/html-switch-property.component */ 38710);
-/* harmony import */ var _gui_helpers_ngx_uplot_ngx_uplot_component__WEBPACK_IMPORTED_MODULE_117__ = __webpack_require__(/*! ./gui-helpers/ngx-uplot/ngx-uplot.component */ 75261);
-/* harmony import */ var _gauges_controls_html_chart_chart_uplot_chart_uplot_component__WEBPACK_IMPORTED_MODULE_118__ = __webpack_require__(/*! ./gauges/controls/html-chart/chart-uplot/chart-uplot.component */ 21047);
-/* harmony import */ var angular_gridster2__WEBPACK_IMPORTED_MODULE_223__ = __webpack_require__(/*! angular-gridster2 */ 52562);
-/* harmony import */ var _helpers_auth_interceptor__WEBPACK_IMPORTED_MODULE_119__ = __webpack_require__(/*! ./_helpers/auth-interceptor */ 39464);
-/* harmony import */ var _gauges_controls_html_graph_graph_bar_graph_bar_component__WEBPACK_IMPORTED_MODULE_120__ = __webpack_require__(/*! ./gauges/controls/html-graph/graph-bar/graph-bar.component */ 69225);
-/* harmony import */ var _gauges_controls_html_graph_graph_pie_graph_pie_component__WEBPACK_IMPORTED_MODULE_121__ = __webpack_require__(/*! ./gauges/controls/html-graph/graph-pie/graph-pie.component */ 17361);
-/* harmony import */ var _gauges_controls_html_graph_graph_property_graph_property_component__WEBPACK_IMPORTED_MODULE_122__ = __webpack_require__(/*! ./gauges/controls/html-graph/graph-property/graph-property.component */ 50892);
-/* harmony import */ var _gauges_controls_html_graph_graph_base_graph_base_component__WEBPACK_IMPORTED_MODULE_123__ = __webpack_require__(/*! ./gauges/controls/html-graph/graph-base/graph-base.component */ 62160);
-/* harmony import */ var ng2_charts__WEBPACK_IMPORTED_MODULE_224__ = __webpack_require__(/*! ng2-charts */ 46673);
-/* harmony import */ var _gauges_controls_html_iframe_iframe_property_iframe_property_component__WEBPACK_IMPORTED_MODULE_124__ = __webpack_require__(/*! ./gauges/controls/html-iframe/iframe-property/iframe-property.component */ 70083);
-/* harmony import */ var _gauges_controls_html_table_table_property_table_property_component__WEBPACK_IMPORTED_MODULE_125__ = __webpack_require__(/*! ./gauges/controls/html-table/table-property/table-property.component */ 24191);
-/* harmony import */ var _gauges_controls_html_table_table_customizer_table_customizer_component__WEBPACK_IMPORTED_MODULE_126__ = __webpack_require__(/*! ./gauges/controls/html-table/table-customizer/table-customizer.component */ 24908);
-/* harmony import */ var _gauges_controls_html_table_data_table_data_table_component__WEBPACK_IMPORTED_MODULE_127__ = __webpack_require__(/*! ./gauges/controls/html-table/data-table/data-table.component */ 76588);
-/* harmony import */ var _reports_report_list_report_list_component__WEBPACK_IMPORTED_MODULE_128__ = __webpack_require__(/*! ./reports/report-list/report-list.component */ 49191);
-/* harmony import */ var _reports_report_editor_report_editor_component__WEBPACK_IMPORTED_MODULE_129__ = __webpack_require__(/*! ./reports/report-editor/report-editor.component */ 90489);
-/* harmony import */ var _services_data_converter_service__WEBPACK_IMPORTED_MODULE_130__ = __webpack_require__(/*! ./_services/data-converter.service */ 39231);
-/* harmony import */ var _reports_report_editor_report_item_text_report_item_text_component__WEBPACK_IMPORTED_MODULE_131__ = __webpack_require__(/*! ./reports/report-editor/report-item-text/report-item-text.component */ 43882);
-/* harmony import */ var _reports_report_editor_report_item_table_report_item_table_component__WEBPACK_IMPORTED_MODULE_132__ = __webpack_require__(/*! ./reports/report-editor/report-item-table/report-item-table.component */ 30421);
-/* harmony import */ var _services_command_service__WEBPACK_IMPORTED_MODULE_133__ = __webpack_require__(/*! ./_services/command.service */ 80470);
-/* harmony import */ var _reports_report_editor_report_item_alarms_report_item_alarms_component__WEBPACK_IMPORTED_MODULE_134__ = __webpack_require__(/*! ./reports/report-editor/report-item-alarms/report-item-alarms.component */ 23645);
-/* harmony import */ var _reports_report_editor_report_item_chart_report_item_chart_component__WEBPACK_IMPORTED_MODULE_135__ = __webpack_require__(/*! ./reports/report-editor/report-item-chart/report-item-chart.component */ 20470);
-/* harmony import */ var _scripts_script_mode_script_mode_component__WEBPACK_IMPORTED_MODULE_136__ = __webpack_require__(/*! ./scripts/script-mode/script-mode.component */ 20394);
-/* harmony import */ var _device_device_map_device_webapi_property_dialog_device_webapi_property_dialog_component__WEBPACK_IMPORTED_MODULE_137__ = __webpack_require__(/*! ./device/device-map/device-webapi-property-dialog/device-webapi-property-dialog.component */ 58553);
-/* harmony import */ var _editor_svg_selector_svg_selector_component__WEBPACK_IMPORTED_MODULE_138__ = __webpack_require__(/*! ./editor/svg-selector/svg-selector.component */ 14456);
-/* harmony import */ var _framework_framework_module__WEBPACK_IMPORTED_MODULE_139__ = __webpack_require__(/*! ./framework/framework.module */ 10060);
-/* harmony import */ var _directives_stop_input_propagation_directive__WEBPACK_IMPORTED_MODULE_140__ = __webpack_require__(/*! ./_directives/stop-input-propagation.directive */ 87045);
-/* harmony import */ var _services_heartbeat_service__WEBPACK_IMPORTED_MODULE_141__ = __webpack_require__(/*! ./_services/heartbeat.service */ 6159);
-/* harmony import */ var _services_rcgi_rcgi_service__WEBPACK_IMPORTED_MODULE_142__ = __webpack_require__(/*! ./_services/rcgi/rcgi.service */ 31865);
-/* harmony import */ var _services_toast_notifier_service__WEBPACK_IMPORTED_MODULE_143__ = __webpack_require__(/*! ./_services/toast-notifier.service */ 50243);
-/* harmony import */ var _services_my_file_service__WEBPACK_IMPORTED_MODULE_144__ = __webpack_require__(/*! ./_services/my-file.service */ 59944);
-/* harmony import */ var _editor_tags_ids_config_tags_ids_config_component__WEBPACK_IMPORTED_MODULE_145__ = __webpack_require__(/*! ./editor/tags-ids-config/tags-ids-config.component */ 90936);
-/* harmony import */ var _angular_material_legacy_tooltip__WEBPACK_IMPORTED_MODULE_226__ = __webpack_require__(/*! @angular/material/legacy-tooltip */ 60702);
-/* harmony import */ var _gauges_controls_html_image_html_image_component__WEBPACK_IMPORTED_MODULE_146__ = __webpack_require__(/*! ./gauges/controls/html-image/html-image.component */ 44841);
-/* harmony import */ var _gui_helpers_ngx_scheduler_ngx_scheduler_component__WEBPACK_IMPORTED_MODULE_147__ = __webpack_require__(/*! ./gui-helpers/ngx-scheduler/ngx-scheduler.component */ 18782);
-/* harmony import */ var _gauges_gauge_property_flex_device_tag_flex_device_tag_component__WEBPACK_IMPORTED_MODULE_148__ = __webpack_require__(/*! ./gauges/gauge-property/flex-device-tag/flex-device-tag.component */ 63866);
-/* harmony import */ var _gauges_controls_panel_panel_component__WEBPACK_IMPORTED_MODULE_149__ = __webpack_require__(/*! ./gauges/controls/panel/panel.component */ 73444);
-/* harmony import */ var _gauges_controls_panel_panel_property_panel_property_component__WEBPACK_IMPORTED_MODULE_150__ = __webpack_require__(/*! ./gauges/controls/panel/panel-property/panel-property.component */ 24309);
-/* harmony import */ var _users_user_edit_user_edit_component__WEBPACK_IMPORTED_MODULE_151__ = __webpack_require__(/*! ./users/user-edit/user-edit.component */ 42906);
-/* harmony import */ var _fuxa_view_fuxa_view_dialog_fuxa_view_dialog_component__WEBPACK_IMPORTED_MODULE_152__ = __webpack_require__(/*! ./fuxa-view/fuxa-view-dialog/fuxa-view-dialog.component */ 37006);
-/* harmony import */ var _device_device_tag_selection_device_tag_selection_component__WEBPACK_IMPORTED_MODULE_153__ = __webpack_require__(/*! ./device/device-tag-selection/device-tag-selection.component */ 89697);
-/* harmony import */ var _gui_helpers_webcam_player_webcam_player_component__WEBPACK_IMPORTED_MODULE_154__ = __webpack_require__(/*! ./gui-helpers/webcam-player/webcam-player.component */ 55348);
-/* harmony import */ var _gui_helpers_webcam_player_webcam_player_dialog_webcam_player_dialog_component__WEBPACK_IMPORTED_MODULE_155__ = __webpack_require__(/*! ./gui-helpers/webcam-player/webcam-player-dialog/webcam-player-dialog.component */ 96941);
-/* harmony import */ var _scripts_script_editor_script_editor_param_script_editor_param_component__WEBPACK_IMPORTED_MODULE_156__ = __webpack_require__(/*! ./scripts/script-editor/script-editor-param/script-editor-param.component */ 85011);
-/* harmony import */ var _device_tag_property_tag_property_edit_s7_tag_property_edit_s7_component__WEBPACK_IMPORTED_MODULE_157__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-s7/tag-property-edit-s7.component */ 42771);
-/* harmony import */ var _device_tag_property_tag_property_edit_server_tag_property_edit_server_component__WEBPACK_IMPORTED_MODULE_158__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-server/tag-property-edit-server.component */ 35048);
-/* harmony import */ var _device_tag_property_tag_property_edit_modbus_tag_property_edit_modbus_component__WEBPACK_IMPORTED_MODULE_159__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-modbus/tag-property-edit-modbus.component */ 67344);
-/* harmony import */ var _device_tag_property_tag_property_edit_internal_tag_property_edit_internal_component__WEBPACK_IMPORTED_MODULE_160__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-internal/tag-property-edit-internal.component */ 84583);
-/* harmony import */ var _device_tag_property_tag_property_edit_opcua_tag_property_edit_opcua_component__WEBPACK_IMPORTED_MODULE_161__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-opcua/tag-property-edit-opcua.component */ 91235);
-/* harmony import */ var _device_tag_property_tag_property_edit_bacnet_tag_property_edit_bacnet_component__WEBPACK_IMPORTED_MODULE_162__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-bacnet/tag-property-edit-bacnet.component */ 37409);
-/* harmony import */ var _device_tag_property_tag_property_edit_webapi_tag_property_edit_webapi_component__WEBPACK_IMPORTED_MODULE_163__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-webapi/tag-property-edit-webapi.component */ 89064);
-/* harmony import */ var _device_tag_property_tag_property_edit_ethernetip_tag_property_edit_ethernetip_component__WEBPACK_IMPORTED_MODULE_164__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-ethernetip/tag-property-edit-ethernetip.component */ 89257);
-/* harmony import */ var _editor_view_property_view_property_component__WEBPACK_IMPORTED_MODULE_165__ = __webpack_require__(/*! ./editor/view-property/view-property.component */ 27373);
-/* harmony import */ var _directives_resize_directive__WEBPACK_IMPORTED_MODULE_166__ = __webpack_require__(/*! ./_directives/resize.directive */ 43594);
-/* harmony import */ var _editor_editor_views_list_editor_views_list_component__WEBPACK_IMPORTED_MODULE_167__ = __webpack_require__(/*! ./editor/editor-views-list/editor-views-list.component */ 98831);
-/* harmony import */ var _helpers_svg_utils__WEBPACK_IMPORTED_MODULE_168__ = __webpack_require__(/*! ./_helpers/svg-utils */ 39291);
-/* harmony import */ var _editor_editor_views_list_export_view_dialog_component__WEBPACK_IMPORTED_MODULE_169__ = __webpack_require__(/*! ./editor/editor-views-list/export-view-dialog.component */ 90197);
-/* harmony import */ var _editor_editor_views_list_import_view_dialog_component__WEBPACK_IMPORTED_MODULE_170__ = __webpack_require__(/*! ./editor/editor-views-list/import-view-dialog.component */ 56759);
-/* harmony import */ var _gauges_gauge_property_flex_widget_property_flex_widget_property_component__WEBPACK_IMPORTED_MODULE_171__ = __webpack_require__(/*! ./gauges/gauge-property/flex-widget-property/flex-widget-property.component */ 62793);
-/* harmony import */ var _editor_graph_config_graph_source_edit_graph_source_edit_component__WEBPACK_IMPORTED_MODULE_172__ = __webpack_require__(/*! ./editor/graph-config/graph-source-edit/graph-source-edit.component */ 56932);
-/* harmony import */ var _resources_lib_widgets_lib_widgets_component__WEBPACK_IMPORTED_MODULE_173__ = __webpack_require__(/*! ./resources/lib-widgets/lib-widgets.component */ 57379);
-/* harmony import */ var _gauges_controls_html_table_table_customizer_table_customizer_cell_edit_table_customizer_cell_edit_component__WEBPACK_IMPORTED_MODULE_174__ = __webpack_require__(/*! ./gauges/controls/html-table/table-customizer/table-customizer-cell-edit/table-customizer-cell-edit.component */ 75178);
-/* harmony import */ var _gauges_controls_html_table_table_alarms_table_alarms_component__WEBPACK_IMPORTED_MODULE_175__ = __webpack_require__(/*! ./gauges/controls/html-table/table-alarms/table-alarms.component */ 32179);
-/* harmony import */ var _gauges_controls_html_table_table_reports_table_reports_component__WEBPACK_IMPORTED_MODULE_176__ = __webpack_require__(/*! ./gauges/controls/html-table/table-reports/table-reports.component */ 74719);
-/* harmony import */ var _services_reports_service__WEBPACK_IMPORTED_MODULE_177__ = __webpack_require__(/*! ./_services/reports.service */ 7839);
-/* harmony import */ var _editor_chart_config_chart_line_property_chart_line_property_component__WEBPACK_IMPORTED_MODULE_178__ = __webpack_require__(/*! ./editor/chart-config/chart-line-property/chart-line-property.component */ 29017);
-/* harmony import */ var _editor_layout_property_layout_menu_item_property_layout_menu_item_property_component__WEBPACK_IMPORTED_MODULE_179__ = __webpack_require__(/*! ./editor/layout-property/layout-menu-item-property/layout-menu-item-property.component */ 42350);
-/* harmony import */ var _editor_layout_property_layout_header_item_property_layout_header_item_property_component__WEBPACK_IMPORTED_MODULE_180__ = __webpack_require__(/*! ./editor/layout-property/layout-header-item-property/layout-header-item-property.component */ 98555);
-/* harmony import */ var _gauges_gauge_property_permission_dialog_permission_dialog_component__WEBPACK_IMPORTED_MODULE_181__ = __webpack_require__(/*! ./gauges/gauge-property/permission-dialog/permission-dialog.component */ 87570);
-/* harmony import */ var _users_users_role_edit_users_role_edit_component__WEBPACK_IMPORTED_MODULE_182__ = __webpack_require__(/*! ./users/users-role-edit/users-role-edit.component */ 65734);
-/* harmony import */ var _users_users_roles_users_roles_component__WEBPACK_IMPORTED_MODULE_183__ = __webpack_require__(/*! ./users/users-roles/users-roles.component */ 89473);
-/* harmony import */ var _gauges_gauge_property_action_properties_dialog_action_properties_dialog_component__WEBPACK_IMPORTED_MODULE_184__ = __webpack_require__(/*! ./gauges/gauge-property/action-properties-dialog/action-properties-dialog.component */ 3853);
-/* harmony import */ var _gauges_gauge_property_action_properties_dialog_action_property_service__WEBPACK_IMPORTED_MODULE_185__ = __webpack_require__(/*! ./gauges/gauge-property/action-properties-dialog/action-property.service */ 8985);
-/* harmony import */ var _maps_maps_location_list_maps_location_list_component__WEBPACK_IMPORTED_MODULE_186__ = __webpack_require__(/*! ./maps/maps-location-list/maps-location-list.component */ 86909);
-/* harmony import */ var _services_maps_locations_service__WEBPACK_IMPORTED_MODULE_187__ = __webpack_require__(/*! ./_services/maps-locations.service */ 22908);
-/* harmony import */ var _maps_maps_location_property_maps_location_property_component__WEBPACK_IMPORTED_MODULE_188__ = __webpack_require__(/*! ./maps/maps-location-property/maps-location-property.component */ 64008);
-/* harmony import */ var _maps_maps_view_maps_view_component__WEBPACK_IMPORTED_MODULE_189__ = __webpack_require__(/*! ./maps/maps-view/maps-view.component */ 64241);
-/* harmony import */ var _maps_maps_location_import_maps_location_import_component__WEBPACK_IMPORTED_MODULE_190__ = __webpack_require__(/*! ./maps/maps-location-import/maps-location-import.component */ 81721);
-/* harmony import */ var _maps_maps_view_maps_fab_button_menu_maps_fab_button_menu_component__WEBPACK_IMPORTED_MODULE_191__ = __webpack_require__(/*! ./maps/maps-view/maps-fab-button-menu/maps-fab-button-menu.component */ 84722);
-/* harmony import */ var _device_tag_property_tag_property_edit_adsclient_tag_property_edit_adsclient_component__WEBPACK_IMPORTED_MODULE_192__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-adsclient/tag-property-edit-adsclient.component */ 74542);
-/* harmony import */ var _device_tag_property_tag_property_edit_gpio_tag_property_edit_gpio_component__WEBPACK_IMPORTED_MODULE_193__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-gpio/tag-property-edit-gpio.component */ 43002);
-/* harmony import */ var _language_language_type_property_language_type_property_component__WEBPACK_IMPORTED_MODULE_194__ = __webpack_require__(/*! ./language/language-type-property/language-type-property.component */ 7537);
-/* harmony import */ var _language_language_text_property_language_text_property_component__WEBPACK_IMPORTED_MODULE_195__ = __webpack_require__(/*! ./language/language-text-property/language-text-property.component */ 11234);
-/* harmony import */ var _services_language_service__WEBPACK_IMPORTED_MODULE_196__ = __webpack_require__(/*! ./_services/language.service */ 46368);
-/* harmony import */ var _resources_kiosk_widgets_kiosk_widgets_component__WEBPACK_IMPORTED_MODULE_197__ = __webpack_require__(/*! ./resources/kiosk-widgets/kiosk-widgets.component */ 16855);
-/* harmony import */ var _editor_client_script_access_client_script_access_component__WEBPACK_IMPORTED_MODULE_198__ = __webpack_require__(/*! ./editor/client-script-access/client-script-access.component */ 78776);
-/* harmony import */ var _device_tag_property_tag_property_edit_webcam_tag_property_edit_webcam_component__WEBPACK_IMPORTED_MODULE_199__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-webcam/tag-property-edit-webcam.component */ 4497);
-/* harmony import */ var _gui_helpers_edit_placeholder_edit_placeholder_component__WEBPACK_IMPORTED_MODULE_200__ = __webpack_require__(/*! ./gui-helpers/edit-placeholder/edit-placeholder.component */ 63167);
-/* harmony import */ var _device_adapter_device_adapter_service__WEBPACK_IMPORTED_MODULE_201__ = __webpack_require__(/*! ./device-adapter/device-adapter.service */ 24299);
-/* harmony import */ var _gauges_controls_html_video_video_property_video_property_component__WEBPACK_IMPORTED_MODULE_202__ = __webpack_require__(/*! ./gauges/controls/html-video/video-property/video-property.component */ 82385);
-/* harmony import */ var _editor_add_custom_attr_dialog_add_custom_attr_dialog_component__WEBPACK_IMPORTED_MODULE_203__ = __webpack_require__(/*! ./editor/add-custom-attr-dialog/add-custom-attr-dialog.component */ 16114);
-/* harmony import */ var _angular_material_dialog__WEBPACK_IMPORTED_MODULE_214__ = __webpack_require__(/*! @angular/material/dialog */ 17401);
-/* harmony import */ var _editor_bom_bom_selector_component__WEBPACK_IMPORTED_MODULE_204__ = __webpack_require__(/*! ./editor/bom/bom-selector.component */ 57429);
-/* harmony import */ var _editor_Reference_reference_component__WEBPACK_IMPORTED_MODULE_205__ = __webpack_require__(/*! ./editor/Reference/reference.component */ 74614);
-/* harmony import */ var _projects_new_project_new_project_component__WEBPACK_IMPORTED_MODULE_206__ = __webpack_require__(/*! ./projects/new-project/new-project.component */ 8555);
-/* harmony import */ var _projects_projects_list_projects_list_component__WEBPACK_IMPORTED_MODULE_207__ = __webpack_require__(/*! ./projects/projects-list/projects-list.component */ 3913);
-/* harmony import */ var _view_view_list_view_list_component__WEBPACK_IMPORTED_MODULE_208__ = __webpack_require__(/*! ./view/view-list/view-list.component */ 14000);
-/* harmony import */ var _module_module_component__WEBPACK_IMPORTED_MODULE_209__ = __webpack_require__(/*! ./module/module.component */ 76903);
-/* harmony import */ var _view_clone_views_dialog_clone_views_dialog_component__WEBPACK_IMPORTED_MODULE_210__ = __webpack_require__(/*! ./view/clone-views-dialog/clone-views-dialog.component */ 85245);
-/* harmony import */ var _analytics_analytics_component__WEBPACK_IMPORTED_MODULE_211__ = __webpack_require__(/*! ./analytics/analytics.component */ 69548);
+/* harmony import */ var _simulator_simulator_component__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./simulator/simulator.component */ 62702);
+/* harmony import */ var _fuxa_view_fuxa_view_component__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./fuxa-view/fuxa-view.component */ 33814);
+/* harmony import */ var _cards_view_cards_view_component__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./cards-view/cards-view.component */ 96697);
+/* harmony import */ var _tester_tester_component__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./tester/tester.component */ 54442);
+/* harmony import */ var _tester_tester_service__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./tester/tester.service */ 34605);
+/* harmony import */ var _services_user_service__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./_services/user.service */ 96155);
+/* harmony import */ var _services_settings_service__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./_services/settings.service */ 22044);
+/* harmony import */ var _services_plugin_service__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./_services/plugin.service */ 99232);
+/* harmony import */ var _services_auth_service__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! ./_services/auth.service */ 48333);
+/* harmony import */ var _services_diagnose_service__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! ./_services/diagnose.service */ 90569);
+/* harmony import */ var _services_script_service__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(/*! ./_services/script.service */ 67758);
+/* harmony import */ var _services_resources_service__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(/*! ./_services/resources.service */ 41878);
+/* harmony import */ var _services_rcgi_reswebapi_service__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(/*! ./_services/rcgi/reswebapi.service */ 98331);
+/* harmony import */ var _services_rcgi_resdemo_service__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(/*! ./_services/rcgi/resdemo.service */ 27126);
+/* harmony import */ var _services_rcgi_resclient_service__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(/*! ./_services/rcgi/resclient.service */ 58331);
+/* harmony import */ var _services_project_service__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(/*! ./_services/project.service */ 57610);
+/* harmony import */ var _services_hmi_service__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(/*! ./_services/hmi.service */ 69578);
+/* harmony import */ var _services_app_service__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(/*! ./_services/app.service */ 49982);
+/* harmony import */ var _help_tutorial_tutorial_component__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(/*! ./help/tutorial/tutorial.component */ 9775);
+/* harmony import */ var _helpers_windowref__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(/*! ./_helpers/windowref */ 12780);
+/* harmony import */ var _helpers_utils__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(/*! ./_helpers/utils */ 91019);
+/* harmony import */ var _helpers_calc__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(/*! ./_helpers/calc */ 73520);
+/* harmony import */ var _helpers_define__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(/*! ./_helpers/define */ 94107);
+/* harmony import */ var _helpers_dictionary__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(/*! ./_helpers/dictionary */ 19170);
+/* harmony import */ var _gui_helpers_fab_button_ngx_fab_button_component__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(/*! ./gui-helpers/fab-button/ngx-fab-button.component */ 66053);
+/* harmony import */ var _gui_helpers_fab_button_ngx_fab_item_button_component__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(/*! ./gui-helpers/fab-button/ngx-fab-item-button.component */ 77202);
+/* harmony import */ var _gui_helpers_treetable_treetable_component__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(/*! ./gui-helpers/treetable/treetable.component */ 10236);
+/* harmony import */ var _gui_helpers_confirm_dialog_confirm_dialog_component__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(/*! ./gui-helpers/confirm-dialog/confirm-dialog.component */ 38620);
+/* harmony import */ var _gui_helpers_sel_options_sel_options_component__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(/*! ./gui-helpers/sel-options/sel-options.component */ 84804);
+/* harmony import */ var _gui_helpers_ngx_switch_ngx_switch_component__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(/*! ./gui-helpers/ngx-switch/ngx-switch.component */ 34254);
+/* harmony import */ var _gui_helpers_edit_name_edit_name_component__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(/*! ./gui-helpers/edit-name/edit-name.component */ 79962);
+/* harmony import */ var _gui_helpers_daterange_dialog_daterange_dialog_component__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(/*! ./gui-helpers/daterange-dialog/daterange-dialog.component */ 28955);
+/* harmony import */ var _gui_helpers_bitmask_bitmask_component__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(/*! ./gui-helpers/bitmask/bitmask.component */ 76977);
+/* harmony import */ var _gui_helpers_range_number_range_number_component__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(/*! ./gui-helpers/range-number/range-number.component */ 85082);
+/* harmony import */ var _resources_lib_images_lib_images_component__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(/*! ./resources/lib-images/lib-images.component */ 8114);
+/* harmony import */ var _directives_dialog_draggable_directive__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(/*! ./_directives/dialog-draggable.directive */ 72856);
+/* harmony import */ var _directives_modal_position_cache__WEBPACK_IMPORTED_MODULE_76__ = __webpack_require__(/*! ./_directives/modal-position.cache */ 88800);
+/* harmony import */ var _directives_ngx_draggable_directive__WEBPACK_IMPORTED_MODULE_77__ = __webpack_require__(/*! ./_directives/ngx-draggable.directive */ 41584);
+/* harmony import */ var _directives_number_directive__WEBPACK_IMPORTED_MODULE_78__ = __webpack_require__(/*! ./_directives/number.directive */ 90270);
+/* harmony import */ var _directives_lazyFor_directive__WEBPACK_IMPORTED_MODULE_79__ = __webpack_require__(/*! ./_directives/lazyFor.directive */ 58823);
+/* harmony import */ var _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_80__ = __webpack_require__(/*! ./gauges/gauges.component */ 80655);
+/* harmony import */ var _gauges_gauge_base_gauge_base_component__WEBPACK_IMPORTED_MODULE_81__ = __webpack_require__(/*! ./gauges/gauge-base/gauge-base.component */ 57989);
+/* harmony import */ var _gauges_controls_value_value_component__WEBPACK_IMPORTED_MODULE_82__ = __webpack_require__(/*! ./gauges/controls/value/value.component */ 98458);
+/* harmony import */ var _gauges_gauge_property_flex_variables_mapping_flex_variables_mapping_component__WEBPACK_IMPORTED_MODULE_83__ = __webpack_require__(/*! ./gauges/gauge-property/flex-variables-mapping/flex-variables-mapping.component */ 61029);
+/* harmony import */ var _gauges_gauge_property_flex_variable_map_flex_variable_map_component__WEBPACK_IMPORTED_MODULE_84__ = __webpack_require__(/*! ./gauges/gauge-property/flex-variable-map/flex-variable-map.component */ 55285);
+/* harmony import */ var _gauges_gauge_property_gauge_property_component__WEBPACK_IMPORTED_MODULE_85__ = __webpack_require__(/*! ./gauges/gauge-property/gauge-property.component */ 99633);
+/* harmony import */ var _gauges_controls_html_chart_chart_property_chart_property_component__WEBPACK_IMPORTED_MODULE_86__ = __webpack_require__(/*! ./gauges/controls/html-chart/chart-property/chart-property.component */ 22858);
+/* harmony import */ var _gauges_gauge_property_flex_input_flex_input_component__WEBPACK_IMPORTED_MODULE_87__ = __webpack_require__(/*! ./gauges/gauge-property/flex-input/flex-input.component */ 50665);
+/* harmony import */ var _gauges_gauge_property_flex_auth_flex_auth_component__WEBPACK_IMPORTED_MODULE_88__ = __webpack_require__(/*! ./gauges/gauge-property/flex-auth/flex-auth.component */ 31178);
+/* harmony import */ var _gauges_gauge_property_flex_head_flex_head_component__WEBPACK_IMPORTED_MODULE_89__ = __webpack_require__(/*! ./gauges/gauge-property/flex-head/flex-head.component */ 81841);
+/* harmony import */ var _gauges_gauge_property_flex_event_flex_event_component__WEBPACK_IMPORTED_MODULE_90__ = __webpack_require__(/*! ./gauges/gauge-property/flex-event/flex-event.component */ 70987);
+/* harmony import */ var _gauges_gauge_property_flex_action_flex_action_component__WEBPACK_IMPORTED_MODULE_91__ = __webpack_require__(/*! ./gauges/gauge-property/flex-action/flex-action.component */ 68009);
+/* harmony import */ var _gauges_gauge_property_flex_variable_flex_variable_component__WEBPACK_IMPORTED_MODULE_92__ = __webpack_require__(/*! ./gauges/gauge-property/flex-variable/flex-variable.component */ 46677);
+/* harmony import */ var _gui_helpers_mat_select_search_mat_select_search_module__WEBPACK_IMPORTED_MODULE_93__ = __webpack_require__(/*! ./gui-helpers/mat-select-search/mat-select-search.module */ 27083);
+/* harmony import */ var _gauges_controls_html_input_html_input_component__WEBPACK_IMPORTED_MODULE_94__ = __webpack_require__(/*! ./gauges/controls/html-input/html-input.component */ 64428);
+/* harmony import */ var _gauges_controls_html_button_html_button_component__WEBPACK_IMPORTED_MODULE_95__ = __webpack_require__(/*! ./gauges/controls/html-button/html-button.component */ 66843);
+/* harmony import */ var _gauges_controls_html_select_html_select_component__WEBPACK_IMPORTED_MODULE_96__ = __webpack_require__(/*! ./gauges/controls/html-select/html-select.component */ 87719);
+/* harmony import */ var _gauges_controls_html_chart_html_chart_component__WEBPACK_IMPORTED_MODULE_97__ = __webpack_require__(/*! ./gauges/controls/html-chart/html-chart.component */ 19775);
+/* harmony import */ var _gauges_controls_html_graph_html_graph_component__WEBPACK_IMPORTED_MODULE_98__ = __webpack_require__(/*! ./gauges/controls/html-graph/html-graph.component */ 47981);
+/* harmony import */ var _gauges_controls_html_iframe_html_iframe_component__WEBPACK_IMPORTED_MODULE_99__ = __webpack_require__(/*! ./gauges/controls/html-iframe/html-iframe.component */ 39845);
+/* harmony import */ var _gauges_controls_html_bag_html_bag_component__WEBPACK_IMPORTED_MODULE_100__ = __webpack_require__(/*! ./gauges/controls/html-bag/html-bag.component */ 16434);
+/* harmony import */ var _gauges_controls_html_table_html_table_component__WEBPACK_IMPORTED_MODULE_101__ = __webpack_require__(/*! ./gauges/controls/html-table/html-table.component */ 2613);
+/* harmony import */ var _gauges_controls_html_switch_html_switch_component__WEBPACK_IMPORTED_MODULE_102__ = __webpack_require__(/*! ./gauges/controls/html-switch/html-switch.component */ 72134);
+/* harmony import */ var _gauges_controls_gauge_progress_gauge_progress_component__WEBPACK_IMPORTED_MODULE_103__ = __webpack_require__(/*! ./gauges/controls/gauge-progress/gauge-progress.component */ 64421);
+/* harmony import */ var _gauges_controls_gauge_semaphore_gauge_semaphore_component__WEBPACK_IMPORTED_MODULE_104__ = __webpack_require__(/*! ./gauges/controls/gauge-semaphore/gauge-semaphore.component */ 79069);
+/* harmony import */ var _users_users_component__WEBPACK_IMPORTED_MODULE_105__ = __webpack_require__(/*! ./users/users.component */ 42227);
+/* harmony import */ var _login_login_component__WEBPACK_IMPORTED_MODULE_106__ = __webpack_require__(/*! ./login/login.component */ 2014);
+/* harmony import */ var _gauges_shapes_shapes_component__WEBPACK_IMPORTED_MODULE_107__ = __webpack_require__(/*! ./gauges/shapes/shapes.component */ 35896);
+/* harmony import */ var _gauges_shapes_proc_eng_proc_eng_component__WEBPACK_IMPORTED_MODULE_108__ = __webpack_require__(/*! ./gauges/shapes/proc-eng/proc-eng.component */ 93142);
+/* harmony import */ var _gauges_shapes_ape_shapes_ape_shapes_component__WEBPACK_IMPORTED_MODULE_109__ = __webpack_require__(/*! ./gauges/shapes/ape-shapes/ape-shapes.component */ 69395);
+/* harmony import */ var _gui_helpers_ngx_gauge_ngx_gauge_component__WEBPACK_IMPORTED_MODULE_110__ = __webpack_require__(/*! ./gui-helpers/ngx-gauge/ngx-gauge.component */ 5769);
+/* harmony import */ var _gui_helpers_ngx_nouislider_ngx_nouislider_component__WEBPACK_IMPORTED_MODULE_111__ = __webpack_require__(/*! ./gui-helpers/ngx-nouislider/ngx-nouislider.component */ 65554);
+/* harmony import */ var _gauges_controls_html_bag_bag_property_bag_property_component__WEBPACK_IMPORTED_MODULE_112__ = __webpack_require__(/*! ./gauges/controls/html-bag/bag-property/bag-property.component */ 31176);
+/* harmony import */ var _gauges_controls_pipe_pipe_property_pipe_property_component__WEBPACK_IMPORTED_MODULE_113__ = __webpack_require__(/*! ./gauges/controls/pipe/pipe-property/pipe-property.component */ 89040);
+/* harmony import */ var _gauges_controls_pipe_pipe_component__WEBPACK_IMPORTED_MODULE_114__ = __webpack_require__(/*! ./gauges/controls/pipe/pipe.component */ 82916);
+/* harmony import */ var _gauges_controls_slider_slider_component__WEBPACK_IMPORTED_MODULE_115__ = __webpack_require__(/*! ./gauges/controls/slider/slider.component */ 34493);
+/* harmony import */ var _gauges_controls_slider_slider_property_slider_property_component__WEBPACK_IMPORTED_MODULE_116__ = __webpack_require__(/*! ./gauges/controls/slider/slider-property/slider-property.component */ 23751);
+/* harmony import */ var _gauges_controls_html_switch_html_switch_property_html_switch_property_component__WEBPACK_IMPORTED_MODULE_117__ = __webpack_require__(/*! ./gauges/controls/html-switch/html-switch-property/html-switch-property.component */ 38710);
+/* harmony import */ var _gui_helpers_ngx_uplot_ngx_uplot_component__WEBPACK_IMPORTED_MODULE_118__ = __webpack_require__(/*! ./gui-helpers/ngx-uplot/ngx-uplot.component */ 75261);
+/* harmony import */ var _gauges_controls_html_chart_chart_uplot_chart_uplot_component__WEBPACK_IMPORTED_MODULE_119__ = __webpack_require__(/*! ./gauges/controls/html-chart/chart-uplot/chart-uplot.component */ 21047);
+/* harmony import */ var angular_gridster2__WEBPACK_IMPORTED_MODULE_225__ = __webpack_require__(/*! angular-gridster2 */ 52562);
+/* harmony import */ var _helpers_auth_interceptor__WEBPACK_IMPORTED_MODULE_120__ = __webpack_require__(/*! ./_helpers/auth-interceptor */ 39464);
+/* harmony import */ var _gauges_controls_html_graph_graph_bar_graph_bar_component__WEBPACK_IMPORTED_MODULE_121__ = __webpack_require__(/*! ./gauges/controls/html-graph/graph-bar/graph-bar.component */ 69225);
+/* harmony import */ var _gauges_controls_html_graph_graph_pie_graph_pie_component__WEBPACK_IMPORTED_MODULE_122__ = __webpack_require__(/*! ./gauges/controls/html-graph/graph-pie/graph-pie.component */ 17361);
+/* harmony import */ var _gauges_controls_html_graph_graph_property_graph_property_component__WEBPACK_IMPORTED_MODULE_123__ = __webpack_require__(/*! ./gauges/controls/html-graph/graph-property/graph-property.component */ 50892);
+/* harmony import */ var _gauges_controls_html_graph_graph_base_graph_base_component__WEBPACK_IMPORTED_MODULE_124__ = __webpack_require__(/*! ./gauges/controls/html-graph/graph-base/graph-base.component */ 62160);
+/* harmony import */ var ng2_charts__WEBPACK_IMPORTED_MODULE_226__ = __webpack_require__(/*! ng2-charts */ 46673);
+/* harmony import */ var _gauges_controls_html_iframe_iframe_property_iframe_property_component__WEBPACK_IMPORTED_MODULE_125__ = __webpack_require__(/*! ./gauges/controls/html-iframe/iframe-property/iframe-property.component */ 70083);
+/* harmony import */ var _gauges_controls_html_table_table_property_table_property_component__WEBPACK_IMPORTED_MODULE_126__ = __webpack_require__(/*! ./gauges/controls/html-table/table-property/table-property.component */ 24191);
+/* harmony import */ var _gauges_controls_html_table_table_customizer_table_customizer_component__WEBPACK_IMPORTED_MODULE_127__ = __webpack_require__(/*! ./gauges/controls/html-table/table-customizer/table-customizer.component */ 24908);
+/* harmony import */ var _gauges_controls_html_table_data_table_data_table_component__WEBPACK_IMPORTED_MODULE_128__ = __webpack_require__(/*! ./gauges/controls/html-table/data-table/data-table.component */ 76588);
+/* harmony import */ var _reports_report_list_report_list_component__WEBPACK_IMPORTED_MODULE_129__ = __webpack_require__(/*! ./reports/report-list/report-list.component */ 49191);
+/* harmony import */ var _reports_report_editor_report_editor_component__WEBPACK_IMPORTED_MODULE_130__ = __webpack_require__(/*! ./reports/report-editor/report-editor.component */ 90489);
+/* harmony import */ var _services_data_converter_service__WEBPACK_IMPORTED_MODULE_131__ = __webpack_require__(/*! ./_services/data-converter.service */ 39231);
+/* harmony import */ var _reports_report_editor_report_item_text_report_item_text_component__WEBPACK_IMPORTED_MODULE_132__ = __webpack_require__(/*! ./reports/report-editor/report-item-text/report-item-text.component */ 43882);
+/* harmony import */ var _reports_report_editor_report_item_table_report_item_table_component__WEBPACK_IMPORTED_MODULE_133__ = __webpack_require__(/*! ./reports/report-editor/report-item-table/report-item-table.component */ 30421);
+/* harmony import */ var _services_command_service__WEBPACK_IMPORTED_MODULE_134__ = __webpack_require__(/*! ./_services/command.service */ 80470);
+/* harmony import */ var _reports_report_editor_report_item_alarms_report_item_alarms_component__WEBPACK_IMPORTED_MODULE_135__ = __webpack_require__(/*! ./reports/report-editor/report-item-alarms/report-item-alarms.component */ 23645);
+/* harmony import */ var _reports_report_editor_report_item_chart_report_item_chart_component__WEBPACK_IMPORTED_MODULE_136__ = __webpack_require__(/*! ./reports/report-editor/report-item-chart/report-item-chart.component */ 20470);
+/* harmony import */ var _scripts_script_mode_script_mode_component__WEBPACK_IMPORTED_MODULE_137__ = __webpack_require__(/*! ./scripts/script-mode/script-mode.component */ 20394);
+/* harmony import */ var _device_device_map_device_webapi_property_dialog_device_webapi_property_dialog_component__WEBPACK_IMPORTED_MODULE_138__ = __webpack_require__(/*! ./device/device-map/device-webapi-property-dialog/device-webapi-property-dialog.component */ 58553);
+/* harmony import */ var _editor_svg_selector_svg_selector_component__WEBPACK_IMPORTED_MODULE_139__ = __webpack_require__(/*! ./editor/svg-selector/svg-selector.component */ 14456);
+/* harmony import */ var _framework_framework_module__WEBPACK_IMPORTED_MODULE_140__ = __webpack_require__(/*! ./framework/framework.module */ 10060);
+/* harmony import */ var _directives_stop_input_propagation_directive__WEBPACK_IMPORTED_MODULE_141__ = __webpack_require__(/*! ./_directives/stop-input-propagation.directive */ 87045);
+/* harmony import */ var _services_heartbeat_service__WEBPACK_IMPORTED_MODULE_142__ = __webpack_require__(/*! ./_services/heartbeat.service */ 6159);
+/* harmony import */ var _services_rcgi_rcgi_service__WEBPACK_IMPORTED_MODULE_143__ = __webpack_require__(/*! ./_services/rcgi/rcgi.service */ 31865);
+/* harmony import */ var _services_toast_notifier_service__WEBPACK_IMPORTED_MODULE_144__ = __webpack_require__(/*! ./_services/toast-notifier.service */ 50243);
+/* harmony import */ var _services_my_file_service__WEBPACK_IMPORTED_MODULE_145__ = __webpack_require__(/*! ./_services/my-file.service */ 59944);
+/* harmony import */ var _editor_tags_ids_config_tags_ids_config_component__WEBPACK_IMPORTED_MODULE_146__ = __webpack_require__(/*! ./editor/tags-ids-config/tags-ids-config.component */ 90936);
+/* harmony import */ var _angular_material_legacy_tooltip__WEBPACK_IMPORTED_MODULE_228__ = __webpack_require__(/*! @angular/material/legacy-tooltip */ 60702);
+/* harmony import */ var _gauges_controls_html_image_html_image_component__WEBPACK_IMPORTED_MODULE_147__ = __webpack_require__(/*! ./gauges/controls/html-image/html-image.component */ 44841);
+/* harmony import */ var _gui_helpers_ngx_scheduler_ngx_scheduler_component__WEBPACK_IMPORTED_MODULE_148__ = __webpack_require__(/*! ./gui-helpers/ngx-scheduler/ngx-scheduler.component */ 18782);
+/* harmony import */ var _gauges_gauge_property_flex_device_tag_flex_device_tag_component__WEBPACK_IMPORTED_MODULE_149__ = __webpack_require__(/*! ./gauges/gauge-property/flex-device-tag/flex-device-tag.component */ 63866);
+/* harmony import */ var _gauges_controls_panel_panel_component__WEBPACK_IMPORTED_MODULE_150__ = __webpack_require__(/*! ./gauges/controls/panel/panel.component */ 73444);
+/* harmony import */ var _gauges_controls_panel_panel_property_panel_property_component__WEBPACK_IMPORTED_MODULE_151__ = __webpack_require__(/*! ./gauges/controls/panel/panel-property/panel-property.component */ 24309);
+/* harmony import */ var _users_user_edit_user_edit_component__WEBPACK_IMPORTED_MODULE_152__ = __webpack_require__(/*! ./users/user-edit/user-edit.component */ 42906);
+/* harmony import */ var _fuxa_view_fuxa_view_dialog_fuxa_view_dialog_component__WEBPACK_IMPORTED_MODULE_153__ = __webpack_require__(/*! ./fuxa-view/fuxa-view-dialog/fuxa-view-dialog.component */ 37006);
+/* harmony import */ var _fuxa_view_prediction_dialog_prediction_dialog_component__WEBPACK_IMPORTED_MODULE_154__ = __webpack_require__(/*! ./fuxa-view/prediction-dialog/prediction-dialog.component */ 90459);
+/* harmony import */ var _device_device_tag_selection_device_tag_selection_component__WEBPACK_IMPORTED_MODULE_155__ = __webpack_require__(/*! ./device/device-tag-selection/device-tag-selection.component */ 89697);
+/* harmony import */ var _gui_helpers_webcam_player_webcam_player_component__WEBPACK_IMPORTED_MODULE_156__ = __webpack_require__(/*! ./gui-helpers/webcam-player/webcam-player.component */ 55348);
+/* harmony import */ var _gui_helpers_webcam_player_webcam_player_dialog_webcam_player_dialog_component__WEBPACK_IMPORTED_MODULE_157__ = __webpack_require__(/*! ./gui-helpers/webcam-player/webcam-player-dialog/webcam-player-dialog.component */ 96941);
+/* harmony import */ var _scripts_script_editor_script_editor_param_script_editor_param_component__WEBPACK_IMPORTED_MODULE_158__ = __webpack_require__(/*! ./scripts/script-editor/script-editor-param/script-editor-param.component */ 85011);
+/* harmony import */ var _device_tag_property_tag_property_edit_s7_tag_property_edit_s7_component__WEBPACK_IMPORTED_MODULE_159__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-s7/tag-property-edit-s7.component */ 42771);
+/* harmony import */ var _device_tag_property_tag_property_edit_server_tag_property_edit_server_component__WEBPACK_IMPORTED_MODULE_160__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-server/tag-property-edit-server.component */ 35048);
+/* harmony import */ var _device_tag_property_tag_property_edit_modbus_tag_property_edit_modbus_component__WEBPACK_IMPORTED_MODULE_161__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-modbus/tag-property-edit-modbus.component */ 67344);
+/* harmony import */ var _device_tag_property_tag_property_edit_internal_tag_property_edit_internal_component__WEBPACK_IMPORTED_MODULE_162__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-internal/tag-property-edit-internal.component */ 84583);
+/* harmony import */ var _device_tag_property_tag_property_edit_opcua_tag_property_edit_opcua_component__WEBPACK_IMPORTED_MODULE_163__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-opcua/tag-property-edit-opcua.component */ 91235);
+/* harmony import */ var _device_tag_property_tag_property_edit_bacnet_tag_property_edit_bacnet_component__WEBPACK_IMPORTED_MODULE_164__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-bacnet/tag-property-edit-bacnet.component */ 37409);
+/* harmony import */ var _device_tag_property_tag_property_edit_webapi_tag_property_edit_webapi_component__WEBPACK_IMPORTED_MODULE_165__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-webapi/tag-property-edit-webapi.component */ 89064);
+/* harmony import */ var _device_tag_property_tag_property_edit_ethernetip_tag_property_edit_ethernetip_component__WEBPACK_IMPORTED_MODULE_166__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-ethernetip/tag-property-edit-ethernetip.component */ 89257);
+/* harmony import */ var _editor_view_property_view_property_component__WEBPACK_IMPORTED_MODULE_167__ = __webpack_require__(/*! ./editor/view-property/view-property.component */ 27373);
+/* harmony import */ var _directives_resize_directive__WEBPACK_IMPORTED_MODULE_168__ = __webpack_require__(/*! ./_directives/resize.directive */ 43594);
+/* harmony import */ var _editor_editor_views_list_editor_views_list_component__WEBPACK_IMPORTED_MODULE_169__ = __webpack_require__(/*! ./editor/editor-views-list/editor-views-list.component */ 98831);
+/* harmony import */ var _helpers_svg_utils__WEBPACK_IMPORTED_MODULE_170__ = __webpack_require__(/*! ./_helpers/svg-utils */ 39291);
+/* harmony import */ var _editor_editor_views_list_export_view_dialog_component__WEBPACK_IMPORTED_MODULE_171__ = __webpack_require__(/*! ./editor/editor-views-list/export-view-dialog.component */ 90197);
+/* harmony import */ var _editor_editor_views_list_import_view_dialog_component__WEBPACK_IMPORTED_MODULE_172__ = __webpack_require__(/*! ./editor/editor-views-list/import-view-dialog.component */ 56759);
+/* harmony import */ var _gauges_gauge_property_flex_widget_property_flex_widget_property_component__WEBPACK_IMPORTED_MODULE_173__ = __webpack_require__(/*! ./gauges/gauge-property/flex-widget-property/flex-widget-property.component */ 62793);
+/* harmony import */ var _editor_graph_config_graph_source_edit_graph_source_edit_component__WEBPACK_IMPORTED_MODULE_174__ = __webpack_require__(/*! ./editor/graph-config/graph-source-edit/graph-source-edit.component */ 56932);
+/* harmony import */ var _resources_lib_widgets_lib_widgets_component__WEBPACK_IMPORTED_MODULE_175__ = __webpack_require__(/*! ./resources/lib-widgets/lib-widgets.component */ 57379);
+/* harmony import */ var _gauges_controls_html_table_table_customizer_table_customizer_cell_edit_table_customizer_cell_edit_component__WEBPACK_IMPORTED_MODULE_176__ = __webpack_require__(/*! ./gauges/controls/html-table/table-customizer/table-customizer-cell-edit/table-customizer-cell-edit.component */ 75178);
+/* harmony import */ var _gauges_controls_html_table_table_alarms_table_alarms_component__WEBPACK_IMPORTED_MODULE_177__ = __webpack_require__(/*! ./gauges/controls/html-table/table-alarms/table-alarms.component */ 32179);
+/* harmony import */ var _gauges_controls_html_table_table_reports_table_reports_component__WEBPACK_IMPORTED_MODULE_178__ = __webpack_require__(/*! ./gauges/controls/html-table/table-reports/table-reports.component */ 74719);
+/* harmony import */ var _services_reports_service__WEBPACK_IMPORTED_MODULE_179__ = __webpack_require__(/*! ./_services/reports.service */ 7839);
+/* harmony import */ var _editor_chart_config_chart_line_property_chart_line_property_component__WEBPACK_IMPORTED_MODULE_180__ = __webpack_require__(/*! ./editor/chart-config/chart-line-property/chart-line-property.component */ 29017);
+/* harmony import */ var _editor_layout_property_layout_menu_item_property_layout_menu_item_property_component__WEBPACK_IMPORTED_MODULE_181__ = __webpack_require__(/*! ./editor/layout-property/layout-menu-item-property/layout-menu-item-property.component */ 42350);
+/* harmony import */ var _editor_layout_property_layout_header_item_property_layout_header_item_property_component__WEBPACK_IMPORTED_MODULE_182__ = __webpack_require__(/*! ./editor/layout-property/layout-header-item-property/layout-header-item-property.component */ 98555);
+/* harmony import */ var _gauges_gauge_property_permission_dialog_permission_dialog_component__WEBPACK_IMPORTED_MODULE_183__ = __webpack_require__(/*! ./gauges/gauge-property/permission-dialog/permission-dialog.component */ 87570);
+/* harmony import */ var _users_users_role_edit_users_role_edit_component__WEBPACK_IMPORTED_MODULE_184__ = __webpack_require__(/*! ./users/users-role-edit/users-role-edit.component */ 65734);
+/* harmony import */ var _users_users_roles_users_roles_component__WEBPACK_IMPORTED_MODULE_185__ = __webpack_require__(/*! ./users/users-roles/users-roles.component */ 89473);
+/* harmony import */ var _gauges_gauge_property_action_properties_dialog_action_properties_dialog_component__WEBPACK_IMPORTED_MODULE_186__ = __webpack_require__(/*! ./gauges/gauge-property/action-properties-dialog/action-properties-dialog.component */ 3853);
+/* harmony import */ var _gauges_gauge_property_action_properties_dialog_action_property_service__WEBPACK_IMPORTED_MODULE_187__ = __webpack_require__(/*! ./gauges/gauge-property/action-properties-dialog/action-property.service */ 8985);
+/* harmony import */ var _maps_maps_location_list_maps_location_list_component__WEBPACK_IMPORTED_MODULE_188__ = __webpack_require__(/*! ./maps/maps-location-list/maps-location-list.component */ 86909);
+/* harmony import */ var _services_maps_locations_service__WEBPACK_IMPORTED_MODULE_189__ = __webpack_require__(/*! ./_services/maps-locations.service */ 22908);
+/* harmony import */ var _maps_maps_location_property_maps_location_property_component__WEBPACK_IMPORTED_MODULE_190__ = __webpack_require__(/*! ./maps/maps-location-property/maps-location-property.component */ 64008);
+/* harmony import */ var _maps_maps_view_maps_view_component__WEBPACK_IMPORTED_MODULE_191__ = __webpack_require__(/*! ./maps/maps-view/maps-view.component */ 64241);
+/* harmony import */ var _maps_maps_location_import_maps_location_import_component__WEBPACK_IMPORTED_MODULE_192__ = __webpack_require__(/*! ./maps/maps-location-import/maps-location-import.component */ 81721);
+/* harmony import */ var _maps_maps_view_maps_fab_button_menu_maps_fab_button_menu_component__WEBPACK_IMPORTED_MODULE_193__ = __webpack_require__(/*! ./maps/maps-view/maps-fab-button-menu/maps-fab-button-menu.component */ 84722);
+/* harmony import */ var _device_tag_property_tag_property_edit_adsclient_tag_property_edit_adsclient_component__WEBPACK_IMPORTED_MODULE_194__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-adsclient/tag-property-edit-adsclient.component */ 74542);
+/* harmony import */ var _device_tag_property_tag_property_edit_gpio_tag_property_edit_gpio_component__WEBPACK_IMPORTED_MODULE_195__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-gpio/tag-property-edit-gpio.component */ 43002);
+/* harmony import */ var _language_language_type_property_language_type_property_component__WEBPACK_IMPORTED_MODULE_196__ = __webpack_require__(/*! ./language/language-type-property/language-type-property.component */ 7537);
+/* harmony import */ var _language_language_text_property_language_text_property_component__WEBPACK_IMPORTED_MODULE_197__ = __webpack_require__(/*! ./language/language-text-property/language-text-property.component */ 11234);
+/* harmony import */ var _services_language_service__WEBPACK_IMPORTED_MODULE_198__ = __webpack_require__(/*! ./_services/language.service */ 46368);
+/* harmony import */ var _resources_kiosk_widgets_kiosk_widgets_component__WEBPACK_IMPORTED_MODULE_199__ = __webpack_require__(/*! ./resources/kiosk-widgets/kiosk-widgets.component */ 16855);
+/* harmony import */ var _editor_client_script_access_client_script_access_component__WEBPACK_IMPORTED_MODULE_200__ = __webpack_require__(/*! ./editor/client-script-access/client-script-access.component */ 78776);
+/* harmony import */ var _device_tag_property_tag_property_edit_webcam_tag_property_edit_webcam_component__WEBPACK_IMPORTED_MODULE_201__ = __webpack_require__(/*! ./device/tag-property/tag-property-edit-webcam/tag-property-edit-webcam.component */ 4497);
+/* harmony import */ var _gui_helpers_edit_placeholder_edit_placeholder_component__WEBPACK_IMPORTED_MODULE_202__ = __webpack_require__(/*! ./gui-helpers/edit-placeholder/edit-placeholder.component */ 63167);
+/* harmony import */ var _device_adapter_device_adapter_service__WEBPACK_IMPORTED_MODULE_203__ = __webpack_require__(/*! ./device-adapter/device-adapter.service */ 24299);
+/* harmony import */ var _gauges_controls_html_video_video_property_video_property_component__WEBPACK_IMPORTED_MODULE_204__ = __webpack_require__(/*! ./gauges/controls/html-video/video-property/video-property.component */ 82385);
+/* harmony import */ var _editor_add_custom_attr_dialog_add_custom_attr_dialog_component__WEBPACK_IMPORTED_MODULE_205__ = __webpack_require__(/*! ./editor/add-custom-attr-dialog/add-custom-attr-dialog.component */ 16114);
+/* harmony import */ var _angular_material_dialog__WEBPACK_IMPORTED_MODULE_216__ = __webpack_require__(/*! @angular/material/dialog */ 17401);
+/* harmony import */ var _editor_bom_bom_selector_component__WEBPACK_IMPORTED_MODULE_206__ = __webpack_require__(/*! ./editor/bom/bom-selector.component */ 57429);
+/* harmony import */ var _editor_Reference_reference_component__WEBPACK_IMPORTED_MODULE_207__ = __webpack_require__(/*! ./editor/Reference/reference.component */ 74614);
+/* harmony import */ var _projects_new_project_new_project_component__WEBPACK_IMPORTED_MODULE_208__ = __webpack_require__(/*! ./projects/new-project/new-project.component */ 8555);
+/* harmony import */ var _projects_projects_list_projects_list_component__WEBPACK_IMPORTED_MODULE_209__ = __webpack_require__(/*! ./projects/projects-list/projects-list.component */ 3913);
+/* harmony import */ var _view_view_list_view_list_component__WEBPACK_IMPORTED_MODULE_210__ = __webpack_require__(/*! ./view/view-list/view-list.component */ 14000);
+/* harmony import */ var _module_module_component__WEBPACK_IMPORTED_MODULE_211__ = __webpack_require__(/*! ./module/module.component */ 76903);
+/* harmony import */ var _view_clone_views_dialog_clone_views_dialog_component__WEBPACK_IMPORTED_MODULE_212__ = __webpack_require__(/*! ./view/clone-views-dialog/clone-views-dialog.component */ 85245);
+/* harmony import */ var _analytics_analytics_component__WEBPACK_IMPORTED_MODULE_213__ = __webpack_require__(/*! ./analytics/analytics.component */ 69548);
 // the start/root module that tells Angular how to assemble the application.
 var __decorate = undefined && undefined.__decorate || function (decorators, target, key, desc) {
   var c = arguments.length,
@@ -14450,6 +14462,8 @@ var __decorate = undefined && undefined.__decorate || function (decorators, targ
 
 
 
+
+
 // import { MatTabsModule } from '@angular/material/tabs';
 
 
@@ -14460,7 +14474,7 @@ var __decorate = undefined && undefined.__decorate || function (decorators, targ
 
 // import { MatToolbarModule } from '@angular/material/toolbar';
 function createTranslateLoader(http) {
-  return new _ngx_translate_http_loader__WEBPACK_IMPORTED_MODULE_212__.TranslateHttpLoader(http, './assets/i18n/', '.json');
+  return new _ngx_translate_http_loader__WEBPACK_IMPORTED_MODULE_214__.TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
 const myCustomTooltipDefaults = {
   showDelay: 2000,
@@ -14468,29 +14482,29 @@ const myCustomTooltipDefaults = {
   touchendHideDelay: 500
 };
 let AppModule = class AppModule {};
-AppModule = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_213__.NgModule)({
+AppModule = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_215__.NgModule)({
   declarations: [_home_home_component__WEBPACK_IMPORTED_MODULE_5__.HomeComponent, _editor_editor_component__WEBPACK_IMPORTED_MODULE_14__.EditorComponent, _header_header_component__WEBPACK_IMPORTED_MODULE_6__.HeaderComponent, _sidenav_sidenav_component__WEBPACK_IMPORTED_MODULE_10__.SidenavComponent,
   // custom added,
-  _view_clone_views_dialog_clone_views_dialog_component__WEBPACK_IMPORTED_MODULE_210__.CloneViewComponent, _projects_new_project_new_project_component__WEBPACK_IMPORTED_MODULE_206__.NewProjectComponent, _projects_projects_list_projects_list_component__WEBPACK_IMPORTED_MODULE_207__.ProjectsListComponent, _editor_Reference_reference_component__WEBPACK_IMPORTED_MODULE_205__.ReferenceViewerComponent, _view_view_list_view_list_component__WEBPACK_IMPORTED_MODULE_208__.ViewListComponent, _module_module_component__WEBPACK_IMPORTED_MODULE_209__.ModuleComponent, _analytics_analytics_component__WEBPACK_IMPORTED_MODULE_211__.AnalyticsDashboardComponent, _editor_bom_bom_selector_component__WEBPACK_IMPORTED_MODULE_204__.BomModalComponent, _gauges_controls_Hidrec_Components_hidrec_components__WEBPACK_IMPORTED_MODULE_13__.HidrecComponent, _gauges_gauge_property_flex_io_flex_io_component__WEBPACK_IMPORTED_MODULE_12__.FlexIoComponent, _landingpage_landing_component__WEBPACK_IMPORTED_MODULE_11__.LandingComponent, _iframe_iframe_component__WEBPACK_IMPORTED_MODULE_7__.IframeComponent, _app_component__WEBPACK_IMPORTED_MODULE_2__.AppComponent, _lab_lab_component__WEBPACK_IMPORTED_MODULE_32__.LabComponent, _device_device_component__WEBPACK_IMPORTED_MODULE_33__.DeviceComponent, _device_device_tag_selection_device_tag_selection_component__WEBPACK_IMPORTED_MODULE_153__.DeviceTagSelectionComponent, _device_tag_property_tag_property_edit_s7_tag_property_edit_s7_component__WEBPACK_IMPORTED_MODULE_157__.TagPropertyEditS7Component, _device_tag_property_tag_property_edit_server_tag_property_edit_server_component__WEBPACK_IMPORTED_MODULE_158__.TagPropertyEditServerComponent, _device_tag_property_tag_property_edit_modbus_tag_property_edit_modbus_component__WEBPACK_IMPORTED_MODULE_159__.TagPropertyEditModbusComponent, _device_tag_property_tag_property_edit_internal_tag_property_edit_internal_component__WEBPACK_IMPORTED_MODULE_160__.TagPropertyEditInternalComponent, _device_tag_property_tag_property_edit_opcua_tag_property_edit_opcua_component__WEBPACK_IMPORTED_MODULE_161__.TagPropertyEditOpcuaComponent, _device_tag_property_tag_property_edit_bacnet_tag_property_edit_bacnet_component__WEBPACK_IMPORTED_MODULE_162__.TagPropertyEditBacnetComponent, _device_tag_property_tag_property_edit_webapi_tag_property_edit_webapi_component__WEBPACK_IMPORTED_MODULE_163__.TagPropertyEditWebapiComponent, _device_tag_property_tag_property_edit_ethernetip_tag_property_edit_ethernetip_component__WEBPACK_IMPORTED_MODULE_164__.TagPropertyEditEthernetipComponent, _device_tag_property_tag_property_edit_adsclient_tag_property_edit_adsclient_component__WEBPACK_IMPORTED_MODULE_192__.TagPropertyEditADSclientComponent, _device_tag_property_tag_property_edit_gpio_tag_property_edit_gpio_component__WEBPACK_IMPORTED_MODULE_193__.TagPropertyEditGpioComponent, _device_tag_options_tag_options_component__WEBPACK_IMPORTED_MODULE_36__.TagOptionsComponent, _device_topic_property_topic_property_component__WEBPACK_IMPORTED_MODULE_37__.TopicPropertyComponent, _device_device_property_device_property_component__WEBPACK_IMPORTED_MODULE_34__.DevicePropertyComponent, _device_device_map_device_webapi_property_dialog_device_webapi_property_dialog_component__WEBPACK_IMPORTED_MODULE_137__.DeviceWebapiPropertyDialogComponent, _editor_layout_property_layout_property_component__WEBPACK_IMPORTED_MODULE_15__.LayoutPropertyComponent, _editor_tags_ids_config_tags_ids_config_component__WEBPACK_IMPORTED_MODULE_145__.TagsIdsConfigComponent, _editor_plugins_plugins_component__WEBPACK_IMPORTED_MODULE_16__.PluginsComponent, _editor_app_settings_app_settings_component__WEBPACK_IMPORTED_MODULE_17__.AppSettingsComponent, _editor_setup_setup_component__WEBPACK_IMPORTED_MODULE_18__.SetupComponent, _editor_layout_property_layout_menu_item_property_layout_menu_item_property_component__WEBPACK_IMPORTED_MODULE_179__.LayoutMenuItemPropertyComponent, _editor_layout_property_layout_header_item_property_layout_header_item_property_component__WEBPACK_IMPORTED_MODULE_180__.LayoutHeaderItemPropertyComponent, _device_device_list_device_list_component__WEBPACK_IMPORTED_MODULE_38__.DeviceListComponent, _device_device_map_device_map_component__WEBPACK_IMPORTED_MODULE_39__.DeviceMapComponent, _fuxa_view_fuxa_view_component__WEBPACK_IMPORTED_MODULE_40__.FuxaViewComponent, _fuxa_view_fuxa_view_dialog_fuxa_view_dialog_component__WEBPACK_IMPORTED_MODULE_152__.FuxaViewDialogComponent, _editor_view_property_view_property_component__WEBPACK_IMPORTED_MODULE_165__.ViewPropertyComponent, _editor_editor_component__WEBPACK_IMPORTED_MODULE_14__.DialogLinkProperty, _gui_helpers_edit_name_edit_name_component__WEBPACK_IMPORTED_MODULE_69__.EditNameComponent, _gui_helpers_edit_placeholder_edit_placeholder_component__WEBPACK_IMPORTED_MODULE_200__.EditPlaceholderComponent, _gui_helpers_confirm_dialog_confirm_dialog_component__WEBPACK_IMPORTED_MODULE_66__.ConfirmDialogComponent, _header_header_component__WEBPACK_IMPORTED_MODULE_6__.DialogInfo, _gui_helpers_daterange_dialog_daterange_dialog_component__WEBPACK_IMPORTED_MODULE_70__.DaterangeDialogComponent, _gauges_gauge_base_gauge_base_component__WEBPACK_IMPORTED_MODULE_80__.GaugeBaseComponent, _gauges_controls_html_input_html_input_component__WEBPACK_IMPORTED_MODULE_93__.HtmlInputComponent, _gauges_controls_html_button_html_button_component__WEBPACK_IMPORTED_MODULE_94__.HtmlButtonComponent, _gauges_controls_html_select_html_select_component__WEBPACK_IMPORTED_MODULE_95__.HtmlSelectComponent, _gauges_controls_html_chart_html_chart_component__WEBPACK_IMPORTED_MODULE_96__.HtmlChartComponent, _gauges_controls_html_graph_html_graph_component__WEBPACK_IMPORTED_MODULE_97__.HtmlGraphComponent, _gauges_controls_html_iframe_html_iframe_component__WEBPACK_IMPORTED_MODULE_98__.HtmlIframeComponent, _gauges_controls_html_image_html_image_component__WEBPACK_IMPORTED_MODULE_146__.HtmlImageComponent, _gauges_controls_html_bag_html_bag_component__WEBPACK_IMPORTED_MODULE_99__.HtmlBagComponent, _gauges_controls_gauge_progress_gauge_progress_component__WEBPACK_IMPORTED_MODULE_102__.GaugeProgressComponent, _gauges_controls_gauge_semaphore_gauge_semaphore_component__WEBPACK_IMPORTED_MODULE_103__.GaugeSemaphoreComponent, _gauges_gauge_property_gauge_property_component__WEBPACK_IMPORTED_MODULE_84__.GaugePropertyComponent, _gauges_gauge_property_permission_dialog_permission_dialog_component__WEBPACK_IMPORTED_MODULE_181__.PermissionDialogComponent, _gauges_gauge_property_action_properties_dialog_action_properties_dialog_component__WEBPACK_IMPORTED_MODULE_184__.ActionPropertiesDialogComponent, _editor_svg_selector_svg_selector_component__WEBPACK_IMPORTED_MODULE_138__.SvgSelectorComponent, _gauges_controls_html_chart_chart_property_chart_property_component__WEBPACK_IMPORTED_MODULE_85__.ChartPropertyComponent, _gauges_controls_html_bag_bag_property_bag_property_component__WEBPACK_IMPORTED_MODULE_111__.BagPropertyComponent, _gauges_controls_pipe_pipe_property_pipe_property_component__WEBPACK_IMPORTED_MODULE_112__.PipePropertyComponent, _gauges_controls_slider_slider_property_slider_property_component__WEBPACK_IMPORTED_MODULE_115__.SliderPropertyComponent, _gauges_controls_html_switch_html_switch_property_html_switch_property_component__WEBPACK_IMPORTED_MODULE_116__.HtmlSwitchPropertyComponent, _gauges_shapes_shapes_component__WEBPACK_IMPORTED_MODULE_106__.ShapesComponent, _gauges_shapes_proc_eng_proc_eng_component__WEBPACK_IMPORTED_MODULE_107__.ProcEngComponent, _gauges_shapes_ape_shapes_ape_shapes_component__WEBPACK_IMPORTED_MODULE_108__.ApeShapesComponent, _tester_tester_component__WEBPACK_IMPORTED_MODULE_42__.TesterComponent, _help_tutorial_tutorial_component__WEBPACK_IMPORTED_MODULE_57__.TutorialComponent, _gauges_gauge_property_flex_input_flex_input_component__WEBPACK_IMPORTED_MODULE_86__.FlexInputComponent, _gauges_gauge_property_flex_device_tag_flex_device_tag_component__WEBPACK_IMPORTED_MODULE_148__.FlexDeviceTagComponent, _gauges_gauge_property_flex_auth_flex_auth_component__WEBPACK_IMPORTED_MODULE_87__.FlexAuthComponent, _gauges_gauge_property_flex_head_flex_head_component__WEBPACK_IMPORTED_MODULE_88__.FlexHeadComponent, _gauges_gauge_property_flex_event_flex_event_component__WEBPACK_IMPORTED_MODULE_89__.FlexEventComponent, _gauges_gauge_property_flex_action_flex_action_component__WEBPACK_IMPORTED_MODULE_90__.FlexActionComponent, _gauges_gauge_property_flex_variable_flex_variable_component__WEBPACK_IMPORTED_MODULE_91__.FlexVariableComponent, _gauges_gauge_property_flex_variables_mapping_flex_variables_mapping_component__WEBPACK_IMPORTED_MODULE_82__.FlexVariablesMappingComponent, _gauges_gauge_property_flex_variable_map_flex_variable_map_component__WEBPACK_IMPORTED_MODULE_83__.FlexVariableMapComponent, _gauges_gauge_property_flex_widget_property_flex_widget_property_component__WEBPACK_IMPORTED_MODULE_171__.FlexWidgetPropertyComponent, _gauges_controls_value_value_component__WEBPACK_IMPORTED_MODULE_81__.ValueComponent, _directives_dialog_draggable_directive__WEBPACK_IMPORTED_MODULE_74__.DialogDraggableDirective, _helpers_utils__WEBPACK_IMPORTED_MODULE_59__.EnumToArrayPipe, _helpers_utils__WEBPACK_IMPORTED_MODULE_59__.EscapeHtmlPipe, _directives_ngx_draggable_directive__WEBPACK_IMPORTED_MODULE_76__.DraggableDirective, _directives_number_directive__WEBPACK_IMPORTED_MODULE_77__.NumberOnlyDirective, _directives_stop_input_propagation_directive__WEBPACK_IMPORTED_MODULE_140__.StopInputPropagationDirective, _directives_number_directive__WEBPACK_IMPORTED_MODULE_77__.NumberOrNullOnlyDirective, _gui_helpers_fab_button_ngx_fab_button_component__WEBPACK_IMPORTED_MODULE_63__.NgxFabButtonComponent, _gui_helpers_fab_button_ngx_fab_item_button_component__WEBPACK_IMPORTED_MODULE_64__.NgxFabItemButtonComponent, _gui_helpers_treetable_treetable_component__WEBPACK_IMPORTED_MODULE_65__.TreetableComponent, _gui_helpers_bitmask_bitmask_component__WEBPACK_IMPORTED_MODULE_71__.BitmaskComponent, _gui_helpers_sel_options_sel_options_component__WEBPACK_IMPORTED_MODULE_67__.SelOptionsComponent, _directives_lazyFor_directive__WEBPACK_IMPORTED_MODULE_78__.LazyForDirective, _gui_helpers_ngx_switch_ngx_switch_component__WEBPACK_IMPORTED_MODULE_68__.NgxSwitchComponent, _editor_chart_config_chart_config_component__WEBPACK_IMPORTED_MODULE_19__.ChartConfigComponent, _editor_graph_config_graph_config_component__WEBPACK_IMPORTED_MODULE_20__.GraphConfigComponent, _editor_card_config_card_config_component__WEBPACK_IMPORTED_MODULE_21__.CardConfigComponent, _alarms_alarm_list_alarm_list_component__WEBPACK_IMPORTED_MODULE_23__.AlarmListComponent, _alarms_alarm_view_alarm_view_component__WEBPACK_IMPORTED_MODULE_22__.AlarmViewComponent, _alarms_alarm_property_alarm_property_component__WEBPACK_IMPORTED_MODULE_24__.AlarmPropertyComponent, _notifications_notification_list_notification_list_component__WEBPACK_IMPORTED_MODULE_25__.NotificationListComponent, _notifications_notification_property_notification_property_component__WEBPACK_IMPORTED_MODULE_26__.NotificationPropertyComponent, _scripts_script_list_script_list_component__WEBPACK_IMPORTED_MODULE_27__.ScriptListComponent, _scripts_script_editor_script_editor_component__WEBPACK_IMPORTED_MODULE_28__.ScriptEditorComponent, _scripts_script_scheduling_script_scheduling_component__WEBPACK_IMPORTED_MODULE_29__.ScriptSchedulingComponent, _scripts_script_permission_script_permission_component__WEBPACK_IMPORTED_MODULE_30__.ScriptPermissionComponent, _scripts_script_mode_script_mode_component__WEBPACK_IMPORTED_MODULE_136__.ScriptModeComponent, _reports_report_list_report_list_component__WEBPACK_IMPORTED_MODULE_128__.ReportListComponent, _reports_report_editor_report_editor_component__WEBPACK_IMPORTED_MODULE_129__.ReportEditorComponent, _scripts_script_editor_script_editor_param_script_editor_param_component__WEBPACK_IMPORTED_MODULE_156__.ScriptEditorParamComponent, _language_language_text_list_language_text_list_component__WEBPACK_IMPORTED_MODULE_31__.LanguageTextListComponent, _logs_view_logs_view_component__WEBPACK_IMPORTED_MODULE_9__.LogsViewComponent, _gui_helpers_ngx_gauge_ngx_gauge_component__WEBPACK_IMPORTED_MODULE_109__.NgxGaugeComponent, _gui_helpers_ngx_nouislider_ngx_nouislider_component__WEBPACK_IMPORTED_MODULE_110__.NgxNouisliderComponent, _gui_helpers_ngx_scheduler_ngx_scheduler_component__WEBPACK_IMPORTED_MODULE_147__.NgxSchedulerComponent, _editor_chart_config_chart_line_property_chart_line_property_component__WEBPACK_IMPORTED_MODULE_178__.ChartLinePropertyComponent, _editor_graph_config_graph_source_edit_graph_source_edit_component__WEBPACK_IMPORTED_MODULE_172__.GraphSourceEditComponent, _users_users_component__WEBPACK_IMPORTED_MODULE_104__.UsersComponent, _users_users_roles_users_roles_component__WEBPACK_IMPORTED_MODULE_183__.UsersRolesComponent, _users_user_edit_user_edit_component__WEBPACK_IMPORTED_MODULE_151__.UserEditComponent, _users_users_role_edit_users_role_edit_component__WEBPACK_IMPORTED_MODULE_182__.UsersRoleEditComponent, _login_login_component__WEBPACK_IMPORTED_MODULE_105__.LoginComponent, _home_home_component__WEBPACK_IMPORTED_MODULE_5__.DialogUserInfo, _view_view_component__WEBPACK_IMPORTED_MODULE_8__.ViewComponent, _gui_helpers_ngx_uplot_ngx_uplot_component__WEBPACK_IMPORTED_MODULE_117__.NgxUplotComponent, _gauges_controls_html_chart_chart_uplot_chart_uplot_component__WEBPACK_IMPORTED_MODULE_118__.ChartUplotComponent, _cards_view_cards_view_component__WEBPACK_IMPORTED_MODULE_41__.CardsViewComponent, _gauges_controls_html_graph_graph_bar_graph_bar_component__WEBPACK_IMPORTED_MODULE_120__.GraphBarComponent, _gauges_controls_html_graph_graph_pie_graph_pie_component__WEBPACK_IMPORTED_MODULE_121__.GraphPieComponent, _gauges_controls_html_graph_graph_property_graph_property_component__WEBPACK_IMPORTED_MODULE_122__.GraphPropertyComponent, _gauges_controls_html_graph_graph_base_graph_base_component__WEBPACK_IMPORTED_MODULE_123__.GraphBaseComponent, _gauges_controls_html_iframe_iframe_property_iframe_property_component__WEBPACK_IMPORTED_MODULE_124__.IframePropertyComponent, _gauges_controls_html_table_table_property_table_property_component__WEBPACK_IMPORTED_MODULE_125__.TablePropertyComponent, _gauges_controls_html_table_table_customizer_table_customizer_component__WEBPACK_IMPORTED_MODULE_126__.TableCustomizerComponent, _gauges_controls_html_table_table_customizer_table_customizer_cell_edit_table_customizer_cell_edit_component__WEBPACK_IMPORTED_MODULE_174__.TableCustomizerCellEditComponent, _gauges_controls_html_table_table_alarms_table_alarms_component__WEBPACK_IMPORTED_MODULE_175__.TableAlarmsComponent, _gauges_controls_html_table_table_reports_table_reports_component__WEBPACK_IMPORTED_MODULE_176__.TableReportsComponent, _gauges_controls_html_table_data_table_data_table_component__WEBPACK_IMPORTED_MODULE_127__.DataTableComponent, _gui_helpers_range_number_range_number_component__WEBPACK_IMPORTED_MODULE_72__.RangeNumberComponent, _resources_lib_images_lib_images_component__WEBPACK_IMPORTED_MODULE_73__.LibImagesComponent, _resources_lib_widgets_lib_widgets_component__WEBPACK_IMPORTED_MODULE_173__.LibWidgetsComponent, _resources_kiosk_widgets_kiosk_widgets_component__WEBPACK_IMPORTED_MODULE_197__.KioskWidgetsComponent, _reports_report_editor_report_item_text_report_item_text_component__WEBPACK_IMPORTED_MODULE_131__.ReportItemTextComponent, _reports_report_editor_report_item_table_report_item_table_component__WEBPACK_IMPORTED_MODULE_132__.ReportItemTableComponent, _reports_report_editor_report_item_alarms_report_item_alarms_component__WEBPACK_IMPORTED_MODULE_134__.ReportItemAlarmsComponent, _reports_report_editor_report_item_chart_report_item_chart_component__WEBPACK_IMPORTED_MODULE_135__.ReportItemChartComponent, _gauges_controls_panel_panel_component__WEBPACK_IMPORTED_MODULE_149__.PanelComponent, _gauges_controls_panel_panel_property_panel_property_component__WEBPACK_IMPORTED_MODULE_150__.PanelPropertyComponent, _gui_helpers_webcam_player_webcam_player_component__WEBPACK_IMPORTED_MODULE_154__.WebcamPlayerComponent, _gui_helpers_webcam_player_webcam_player_dialog_webcam_player_dialog_component__WEBPACK_IMPORTED_MODULE_155__.WebcamPlayerDialogComponent, _directives_resize_directive__WEBPACK_IMPORTED_MODULE_166__.ResizeDirective, _editor_editor_views_list_editor_views_list_component__WEBPACK_IMPORTED_MODULE_167__.EditorViewsListComponent, _maps_maps_location_list_maps_location_list_component__WEBPACK_IMPORTED_MODULE_186__.MapsLocationListComponent, _maps_maps_location_property_maps_location_property_component__WEBPACK_IMPORTED_MODULE_188__.MapsLocationPropertyComponent, _maps_maps_view_maps_view_component__WEBPACK_IMPORTED_MODULE_189__.MapsViewComponent, _maps_maps_location_import_maps_location_import_component__WEBPACK_IMPORTED_MODULE_190__.MapsLocationImportComponent, _maps_maps_view_maps_fab_button_menu_maps_fab_button_menu_component__WEBPACK_IMPORTED_MODULE_191__.MapsFabButtonMenuComponent, _language_language_type_property_language_type_property_component__WEBPACK_IMPORTED_MODULE_194__.LanguageTypePropertyComponent, _language_language_text_property_language_text_property_component__WEBPACK_IMPORTED_MODULE_195__.LanguageTextPropertyComponent, _language_language_text_list_language_text_list_component__WEBPACK_IMPORTED_MODULE_31__.LanguageTextListComponent, _editor_client_script_access_client_script_access_component__WEBPACK_IMPORTED_MODULE_198__.ClientScriptAccessComponent, _device_tag_property_tag_property_edit_webcam_tag_property_edit_webcam_component__WEBPACK_IMPORTED_MODULE_199__.TagPropertyEditWebcamComponent, _gauges_controls_html_video_video_property_video_property_component__WEBPACK_IMPORTED_MODULE_202__.VideoPropertyComponent, _editor_add_custom_attr_dialog_add_custom_attr_dialog_component__WEBPACK_IMPORTED_MODULE_203__.AddCustomAttrDialogComponent, _editor_editor_views_list_export_view_dialog_component__WEBPACK_IMPORTED_MODULE_169__.ExportViewDialogComponent, _editor_editor_views_list_import_view_dialog_component__WEBPACK_IMPORTED_MODULE_170__.ImportViewDialogComponent, _integrations_node_red_node_red_flows_node_red_flows_component__WEBPACK_IMPORTED_MODULE_35__.NodeRedFlowsComponent],
-  imports: [_angular_material_dialog__WEBPACK_IMPORTED_MODULE_214__.MatDialogModule,
+  _view_clone_views_dialog_clone_views_dialog_component__WEBPACK_IMPORTED_MODULE_212__.CloneViewComponent, _projects_new_project_new_project_component__WEBPACK_IMPORTED_MODULE_208__.NewProjectComponent, _projects_projects_list_projects_list_component__WEBPACK_IMPORTED_MODULE_209__.ProjectsListComponent, _editor_Reference_reference_component__WEBPACK_IMPORTED_MODULE_207__.ReferenceViewerComponent, _view_view_list_view_list_component__WEBPACK_IMPORTED_MODULE_210__.ViewListComponent, _module_module_component__WEBPACK_IMPORTED_MODULE_211__.ModuleComponent, _analytics_analytics_component__WEBPACK_IMPORTED_MODULE_213__.AnalyticsDashboardComponent, _editor_bom_bom_selector_component__WEBPACK_IMPORTED_MODULE_206__.BomModalComponent, _gauges_controls_Hidrec_Components_hidrec_components__WEBPACK_IMPORTED_MODULE_13__.HidrecComponent, _gauges_gauge_property_flex_io_flex_io_component__WEBPACK_IMPORTED_MODULE_12__.FlexIoComponent, _landingpage_landing_component__WEBPACK_IMPORTED_MODULE_11__.LandingComponent, _simulator_simulator_component__WEBPACK_IMPORTED_MODULE_40__.SimulatorComponent, _iframe_iframe_component__WEBPACK_IMPORTED_MODULE_7__.IframeComponent, _app_component__WEBPACK_IMPORTED_MODULE_2__.AppComponent, _lab_lab_component__WEBPACK_IMPORTED_MODULE_32__.LabComponent, _device_device_component__WEBPACK_IMPORTED_MODULE_33__.DeviceComponent, _device_device_tag_selection_device_tag_selection_component__WEBPACK_IMPORTED_MODULE_155__.DeviceTagSelectionComponent, _device_tag_property_tag_property_edit_s7_tag_property_edit_s7_component__WEBPACK_IMPORTED_MODULE_159__.TagPropertyEditS7Component, _device_tag_property_tag_property_edit_server_tag_property_edit_server_component__WEBPACK_IMPORTED_MODULE_160__.TagPropertyEditServerComponent, _device_tag_property_tag_property_edit_modbus_tag_property_edit_modbus_component__WEBPACK_IMPORTED_MODULE_161__.TagPropertyEditModbusComponent, _device_tag_property_tag_property_edit_internal_tag_property_edit_internal_component__WEBPACK_IMPORTED_MODULE_162__.TagPropertyEditInternalComponent, _device_tag_property_tag_property_edit_opcua_tag_property_edit_opcua_component__WEBPACK_IMPORTED_MODULE_163__.TagPropertyEditOpcuaComponent, _device_tag_property_tag_property_edit_bacnet_tag_property_edit_bacnet_component__WEBPACK_IMPORTED_MODULE_164__.TagPropertyEditBacnetComponent, _device_tag_property_tag_property_edit_webapi_tag_property_edit_webapi_component__WEBPACK_IMPORTED_MODULE_165__.TagPropertyEditWebapiComponent, _device_tag_property_tag_property_edit_ethernetip_tag_property_edit_ethernetip_component__WEBPACK_IMPORTED_MODULE_166__.TagPropertyEditEthernetipComponent, _device_tag_property_tag_property_edit_adsclient_tag_property_edit_adsclient_component__WEBPACK_IMPORTED_MODULE_194__.TagPropertyEditADSclientComponent, _device_tag_property_tag_property_edit_gpio_tag_property_edit_gpio_component__WEBPACK_IMPORTED_MODULE_195__.TagPropertyEditGpioComponent, _device_tag_options_tag_options_component__WEBPACK_IMPORTED_MODULE_36__.TagOptionsComponent, _device_topic_property_topic_property_component__WEBPACK_IMPORTED_MODULE_37__.TopicPropertyComponent, _device_device_property_device_property_component__WEBPACK_IMPORTED_MODULE_34__.DevicePropertyComponent, _device_device_map_device_webapi_property_dialog_device_webapi_property_dialog_component__WEBPACK_IMPORTED_MODULE_138__.DeviceWebapiPropertyDialogComponent, _editor_layout_property_layout_property_component__WEBPACK_IMPORTED_MODULE_15__.LayoutPropertyComponent, _editor_tags_ids_config_tags_ids_config_component__WEBPACK_IMPORTED_MODULE_146__.TagsIdsConfigComponent, _editor_plugins_plugins_component__WEBPACK_IMPORTED_MODULE_16__.PluginsComponent, _editor_app_settings_app_settings_component__WEBPACK_IMPORTED_MODULE_17__.AppSettingsComponent, _editor_setup_setup_component__WEBPACK_IMPORTED_MODULE_18__.SetupComponent, _editor_layout_property_layout_menu_item_property_layout_menu_item_property_component__WEBPACK_IMPORTED_MODULE_181__.LayoutMenuItemPropertyComponent, _editor_layout_property_layout_header_item_property_layout_header_item_property_component__WEBPACK_IMPORTED_MODULE_182__.LayoutHeaderItemPropertyComponent, _device_device_list_device_list_component__WEBPACK_IMPORTED_MODULE_38__.DeviceListComponent, _device_device_map_device_map_component__WEBPACK_IMPORTED_MODULE_39__.DeviceMapComponent, _fuxa_view_fuxa_view_component__WEBPACK_IMPORTED_MODULE_41__.FuxaViewComponent, _fuxa_view_fuxa_view_dialog_fuxa_view_dialog_component__WEBPACK_IMPORTED_MODULE_153__.FuxaViewDialogComponent, _fuxa_view_prediction_dialog_prediction_dialog_component__WEBPACK_IMPORTED_MODULE_154__.PredictionDialogComponent, _editor_view_property_view_property_component__WEBPACK_IMPORTED_MODULE_167__.ViewPropertyComponent, _editor_editor_component__WEBPACK_IMPORTED_MODULE_14__.DialogLinkProperty, _gui_helpers_edit_name_edit_name_component__WEBPACK_IMPORTED_MODULE_70__.EditNameComponent, _gui_helpers_edit_placeholder_edit_placeholder_component__WEBPACK_IMPORTED_MODULE_202__.EditPlaceholderComponent, _gui_helpers_confirm_dialog_confirm_dialog_component__WEBPACK_IMPORTED_MODULE_67__.ConfirmDialogComponent, _header_header_component__WEBPACK_IMPORTED_MODULE_6__.DialogInfo, _gui_helpers_daterange_dialog_daterange_dialog_component__WEBPACK_IMPORTED_MODULE_71__.DaterangeDialogComponent, _gauges_gauge_base_gauge_base_component__WEBPACK_IMPORTED_MODULE_81__.GaugeBaseComponent, _gauges_controls_html_input_html_input_component__WEBPACK_IMPORTED_MODULE_94__.HtmlInputComponent, _gauges_controls_html_button_html_button_component__WEBPACK_IMPORTED_MODULE_95__.HtmlButtonComponent, _gauges_controls_html_select_html_select_component__WEBPACK_IMPORTED_MODULE_96__.HtmlSelectComponent, _gauges_controls_html_chart_html_chart_component__WEBPACK_IMPORTED_MODULE_97__.HtmlChartComponent, _gauges_controls_html_graph_html_graph_component__WEBPACK_IMPORTED_MODULE_98__.HtmlGraphComponent, _gauges_controls_html_iframe_html_iframe_component__WEBPACK_IMPORTED_MODULE_99__.HtmlIframeComponent, _gauges_controls_html_image_html_image_component__WEBPACK_IMPORTED_MODULE_147__.HtmlImageComponent, _gauges_controls_html_bag_html_bag_component__WEBPACK_IMPORTED_MODULE_100__.HtmlBagComponent, _gauges_controls_gauge_progress_gauge_progress_component__WEBPACK_IMPORTED_MODULE_103__.GaugeProgressComponent, _gauges_controls_gauge_semaphore_gauge_semaphore_component__WEBPACK_IMPORTED_MODULE_104__.GaugeSemaphoreComponent, _gauges_gauge_property_gauge_property_component__WEBPACK_IMPORTED_MODULE_85__.GaugePropertyComponent, _gauges_gauge_property_permission_dialog_permission_dialog_component__WEBPACK_IMPORTED_MODULE_183__.PermissionDialogComponent, _gauges_gauge_property_action_properties_dialog_action_properties_dialog_component__WEBPACK_IMPORTED_MODULE_186__.ActionPropertiesDialogComponent, _editor_svg_selector_svg_selector_component__WEBPACK_IMPORTED_MODULE_139__.SvgSelectorComponent, _gauges_controls_html_chart_chart_property_chart_property_component__WEBPACK_IMPORTED_MODULE_86__.ChartPropertyComponent, _gauges_controls_html_bag_bag_property_bag_property_component__WEBPACK_IMPORTED_MODULE_112__.BagPropertyComponent, _gauges_controls_pipe_pipe_property_pipe_property_component__WEBPACK_IMPORTED_MODULE_113__.PipePropertyComponent, _gauges_controls_slider_slider_property_slider_property_component__WEBPACK_IMPORTED_MODULE_116__.SliderPropertyComponent, _gauges_controls_html_switch_html_switch_property_html_switch_property_component__WEBPACK_IMPORTED_MODULE_117__.HtmlSwitchPropertyComponent, _gauges_shapes_shapes_component__WEBPACK_IMPORTED_MODULE_107__.ShapesComponent, _gauges_shapes_proc_eng_proc_eng_component__WEBPACK_IMPORTED_MODULE_108__.ProcEngComponent, _gauges_shapes_ape_shapes_ape_shapes_component__WEBPACK_IMPORTED_MODULE_109__.ApeShapesComponent, _tester_tester_component__WEBPACK_IMPORTED_MODULE_43__.TesterComponent, _help_tutorial_tutorial_component__WEBPACK_IMPORTED_MODULE_58__.TutorialComponent, _gauges_gauge_property_flex_input_flex_input_component__WEBPACK_IMPORTED_MODULE_87__.FlexInputComponent, _gauges_gauge_property_flex_device_tag_flex_device_tag_component__WEBPACK_IMPORTED_MODULE_149__.FlexDeviceTagComponent, _gauges_gauge_property_flex_auth_flex_auth_component__WEBPACK_IMPORTED_MODULE_88__.FlexAuthComponent, _gauges_gauge_property_flex_head_flex_head_component__WEBPACK_IMPORTED_MODULE_89__.FlexHeadComponent, _gauges_gauge_property_flex_event_flex_event_component__WEBPACK_IMPORTED_MODULE_90__.FlexEventComponent, _gauges_gauge_property_flex_action_flex_action_component__WEBPACK_IMPORTED_MODULE_91__.FlexActionComponent, _gauges_gauge_property_flex_variable_flex_variable_component__WEBPACK_IMPORTED_MODULE_92__.FlexVariableComponent, _gauges_gauge_property_flex_variables_mapping_flex_variables_mapping_component__WEBPACK_IMPORTED_MODULE_83__.FlexVariablesMappingComponent, _gauges_gauge_property_flex_variable_map_flex_variable_map_component__WEBPACK_IMPORTED_MODULE_84__.FlexVariableMapComponent, _gauges_gauge_property_flex_widget_property_flex_widget_property_component__WEBPACK_IMPORTED_MODULE_173__.FlexWidgetPropertyComponent, _gauges_controls_value_value_component__WEBPACK_IMPORTED_MODULE_82__.ValueComponent, _directives_dialog_draggable_directive__WEBPACK_IMPORTED_MODULE_75__.DialogDraggableDirective, _helpers_utils__WEBPACK_IMPORTED_MODULE_60__.EnumToArrayPipe, _helpers_utils__WEBPACK_IMPORTED_MODULE_60__.EscapeHtmlPipe, _directives_ngx_draggable_directive__WEBPACK_IMPORTED_MODULE_77__.DraggableDirective, _directives_number_directive__WEBPACK_IMPORTED_MODULE_78__.NumberOnlyDirective, _directives_stop_input_propagation_directive__WEBPACK_IMPORTED_MODULE_141__.StopInputPropagationDirective, _directives_number_directive__WEBPACK_IMPORTED_MODULE_78__.NumberOrNullOnlyDirective, _gui_helpers_fab_button_ngx_fab_button_component__WEBPACK_IMPORTED_MODULE_64__.NgxFabButtonComponent, _gui_helpers_fab_button_ngx_fab_item_button_component__WEBPACK_IMPORTED_MODULE_65__.NgxFabItemButtonComponent, _gui_helpers_treetable_treetable_component__WEBPACK_IMPORTED_MODULE_66__.TreetableComponent, _gui_helpers_bitmask_bitmask_component__WEBPACK_IMPORTED_MODULE_72__.BitmaskComponent, _gui_helpers_sel_options_sel_options_component__WEBPACK_IMPORTED_MODULE_68__.SelOptionsComponent, _directives_lazyFor_directive__WEBPACK_IMPORTED_MODULE_79__.LazyForDirective, _gui_helpers_ngx_switch_ngx_switch_component__WEBPACK_IMPORTED_MODULE_69__.NgxSwitchComponent, _editor_chart_config_chart_config_component__WEBPACK_IMPORTED_MODULE_19__.ChartConfigComponent, _editor_graph_config_graph_config_component__WEBPACK_IMPORTED_MODULE_20__.GraphConfigComponent, _editor_card_config_card_config_component__WEBPACK_IMPORTED_MODULE_21__.CardConfigComponent, _alarms_alarm_list_alarm_list_component__WEBPACK_IMPORTED_MODULE_23__.AlarmListComponent, _alarms_alarm_view_alarm_view_component__WEBPACK_IMPORTED_MODULE_22__.AlarmViewComponent, _alarms_alarm_property_alarm_property_component__WEBPACK_IMPORTED_MODULE_24__.AlarmPropertyComponent, _notifications_notification_list_notification_list_component__WEBPACK_IMPORTED_MODULE_25__.NotificationListComponent, _notifications_notification_property_notification_property_component__WEBPACK_IMPORTED_MODULE_26__.NotificationPropertyComponent, _scripts_script_list_script_list_component__WEBPACK_IMPORTED_MODULE_27__.ScriptListComponent, _scripts_script_editor_script_editor_component__WEBPACK_IMPORTED_MODULE_28__.ScriptEditorComponent, _scripts_script_scheduling_script_scheduling_component__WEBPACK_IMPORTED_MODULE_29__.ScriptSchedulingComponent, _scripts_script_permission_script_permission_component__WEBPACK_IMPORTED_MODULE_30__.ScriptPermissionComponent, _scripts_script_mode_script_mode_component__WEBPACK_IMPORTED_MODULE_137__.ScriptModeComponent, _reports_report_list_report_list_component__WEBPACK_IMPORTED_MODULE_129__.ReportListComponent, _reports_report_editor_report_editor_component__WEBPACK_IMPORTED_MODULE_130__.ReportEditorComponent, _scripts_script_editor_script_editor_param_script_editor_param_component__WEBPACK_IMPORTED_MODULE_158__.ScriptEditorParamComponent, _language_language_text_list_language_text_list_component__WEBPACK_IMPORTED_MODULE_31__.LanguageTextListComponent, _logs_view_logs_view_component__WEBPACK_IMPORTED_MODULE_9__.LogsViewComponent, _gui_helpers_ngx_gauge_ngx_gauge_component__WEBPACK_IMPORTED_MODULE_110__.NgxGaugeComponent, _gui_helpers_ngx_nouislider_ngx_nouislider_component__WEBPACK_IMPORTED_MODULE_111__.NgxNouisliderComponent, _gui_helpers_ngx_scheduler_ngx_scheduler_component__WEBPACK_IMPORTED_MODULE_148__.NgxSchedulerComponent, _editor_chart_config_chart_line_property_chart_line_property_component__WEBPACK_IMPORTED_MODULE_180__.ChartLinePropertyComponent, _editor_graph_config_graph_source_edit_graph_source_edit_component__WEBPACK_IMPORTED_MODULE_174__.GraphSourceEditComponent, _users_users_component__WEBPACK_IMPORTED_MODULE_105__.UsersComponent, _users_users_roles_users_roles_component__WEBPACK_IMPORTED_MODULE_185__.UsersRolesComponent, _users_user_edit_user_edit_component__WEBPACK_IMPORTED_MODULE_152__.UserEditComponent, _users_users_role_edit_users_role_edit_component__WEBPACK_IMPORTED_MODULE_184__.UsersRoleEditComponent, _login_login_component__WEBPACK_IMPORTED_MODULE_106__.LoginComponent, _home_home_component__WEBPACK_IMPORTED_MODULE_5__.DialogUserInfo, _view_view_component__WEBPACK_IMPORTED_MODULE_8__.ViewComponent, _gui_helpers_ngx_uplot_ngx_uplot_component__WEBPACK_IMPORTED_MODULE_118__.NgxUplotComponent, _gauges_controls_html_chart_chart_uplot_chart_uplot_component__WEBPACK_IMPORTED_MODULE_119__.ChartUplotComponent, _cards_view_cards_view_component__WEBPACK_IMPORTED_MODULE_42__.CardsViewComponent, _gauges_controls_html_graph_graph_bar_graph_bar_component__WEBPACK_IMPORTED_MODULE_121__.GraphBarComponent, _gauges_controls_html_graph_graph_pie_graph_pie_component__WEBPACK_IMPORTED_MODULE_122__.GraphPieComponent, _gauges_controls_html_graph_graph_property_graph_property_component__WEBPACK_IMPORTED_MODULE_123__.GraphPropertyComponent, _gauges_controls_html_graph_graph_base_graph_base_component__WEBPACK_IMPORTED_MODULE_124__.GraphBaseComponent, _gauges_controls_html_iframe_iframe_property_iframe_property_component__WEBPACK_IMPORTED_MODULE_125__.IframePropertyComponent, _gauges_controls_html_table_table_property_table_property_component__WEBPACK_IMPORTED_MODULE_126__.TablePropertyComponent, _gauges_controls_html_table_table_customizer_table_customizer_component__WEBPACK_IMPORTED_MODULE_127__.TableCustomizerComponent, _gauges_controls_html_table_table_customizer_table_customizer_cell_edit_table_customizer_cell_edit_component__WEBPACK_IMPORTED_MODULE_176__.TableCustomizerCellEditComponent, _gauges_controls_html_table_table_alarms_table_alarms_component__WEBPACK_IMPORTED_MODULE_177__.TableAlarmsComponent, _gauges_controls_html_table_table_reports_table_reports_component__WEBPACK_IMPORTED_MODULE_178__.TableReportsComponent, _gauges_controls_html_table_data_table_data_table_component__WEBPACK_IMPORTED_MODULE_128__.DataTableComponent, _gui_helpers_range_number_range_number_component__WEBPACK_IMPORTED_MODULE_73__.RangeNumberComponent, _resources_lib_images_lib_images_component__WEBPACK_IMPORTED_MODULE_74__.LibImagesComponent, _resources_lib_widgets_lib_widgets_component__WEBPACK_IMPORTED_MODULE_175__.LibWidgetsComponent, _resources_kiosk_widgets_kiosk_widgets_component__WEBPACK_IMPORTED_MODULE_199__.KioskWidgetsComponent, _reports_report_editor_report_item_text_report_item_text_component__WEBPACK_IMPORTED_MODULE_132__.ReportItemTextComponent, _reports_report_editor_report_item_table_report_item_table_component__WEBPACK_IMPORTED_MODULE_133__.ReportItemTableComponent, _reports_report_editor_report_item_alarms_report_item_alarms_component__WEBPACK_IMPORTED_MODULE_135__.ReportItemAlarmsComponent, _reports_report_editor_report_item_chart_report_item_chart_component__WEBPACK_IMPORTED_MODULE_136__.ReportItemChartComponent, _gauges_controls_panel_panel_component__WEBPACK_IMPORTED_MODULE_150__.PanelComponent, _gauges_controls_panel_panel_property_panel_property_component__WEBPACK_IMPORTED_MODULE_151__.PanelPropertyComponent, _gui_helpers_webcam_player_webcam_player_component__WEBPACK_IMPORTED_MODULE_156__.WebcamPlayerComponent, _gui_helpers_webcam_player_webcam_player_dialog_webcam_player_dialog_component__WEBPACK_IMPORTED_MODULE_157__.WebcamPlayerDialogComponent, _directives_resize_directive__WEBPACK_IMPORTED_MODULE_168__.ResizeDirective, _editor_editor_views_list_editor_views_list_component__WEBPACK_IMPORTED_MODULE_169__.EditorViewsListComponent, _maps_maps_location_list_maps_location_list_component__WEBPACK_IMPORTED_MODULE_188__.MapsLocationListComponent, _maps_maps_location_property_maps_location_property_component__WEBPACK_IMPORTED_MODULE_190__.MapsLocationPropertyComponent, _maps_maps_view_maps_view_component__WEBPACK_IMPORTED_MODULE_191__.MapsViewComponent, _maps_maps_location_import_maps_location_import_component__WEBPACK_IMPORTED_MODULE_192__.MapsLocationImportComponent, _maps_maps_view_maps_fab_button_menu_maps_fab_button_menu_component__WEBPACK_IMPORTED_MODULE_193__.MapsFabButtonMenuComponent, _language_language_type_property_language_type_property_component__WEBPACK_IMPORTED_MODULE_196__.LanguageTypePropertyComponent, _language_language_text_property_language_text_property_component__WEBPACK_IMPORTED_MODULE_197__.LanguageTextPropertyComponent, _language_language_text_list_language_text_list_component__WEBPACK_IMPORTED_MODULE_31__.LanguageTextListComponent, _editor_client_script_access_client_script_access_component__WEBPACK_IMPORTED_MODULE_200__.ClientScriptAccessComponent, _device_tag_property_tag_property_edit_webcam_tag_property_edit_webcam_component__WEBPACK_IMPORTED_MODULE_201__.TagPropertyEditWebcamComponent, _gauges_controls_html_video_video_property_video_property_component__WEBPACK_IMPORTED_MODULE_204__.VideoPropertyComponent, _editor_add_custom_attr_dialog_add_custom_attr_dialog_component__WEBPACK_IMPORTED_MODULE_205__.AddCustomAttrDialogComponent, _editor_editor_views_list_export_view_dialog_component__WEBPACK_IMPORTED_MODULE_171__.ExportViewDialogComponent, _editor_editor_views_list_import_view_dialog_component__WEBPACK_IMPORTED_MODULE_172__.ImportViewDialogComponent, _integrations_node_red_node_red_flows_node_red_flows_component__WEBPACK_IMPORTED_MODULE_35__.NodeRedFlowsComponent],
+  imports: [_angular_material_dialog__WEBPACK_IMPORTED_MODULE_216__.MatDialogModule,
   // MatTableModule,
   // MatTabsModule,
   // MatToolbarModule ,
-  _angular_platform_browser__WEBPACK_IMPORTED_MODULE_215__.BrowserModule, _angular_forms__WEBPACK_IMPORTED_MODULE_216__.FormsModule, _angular_forms__WEBPACK_IMPORTED_MODULE_216__.ReactiveFormsModule, _angular_common_http__WEBPACK_IMPORTED_MODULE_217__.HttpClientModule, _app_routing__WEBPACK_IMPORTED_MODULE_3__.routing, _material_module__WEBPACK_IMPORTED_MODULE_0__.MaterialModule, _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_218__.BrowserAnimationsModule, ngx_color_picker__WEBPACK_IMPORTED_MODULE_219__.ColorPickerModule, angular2_draggable__WEBPACK_IMPORTED_MODULE_220__.AngularDraggableModule, _gui_helpers_mat_select_search_mat_select_search_module__WEBPACK_IMPORTED_MODULE_92__.MatSelectSearchModule, ngx_toastr__WEBPACK_IMPORTED_MODULE_221__.ToastrModule.forRoot({
+  _angular_platform_browser__WEBPACK_IMPORTED_MODULE_217__.BrowserModule, _angular_forms__WEBPACK_IMPORTED_MODULE_218__.FormsModule, _angular_forms__WEBPACK_IMPORTED_MODULE_218__.ReactiveFormsModule, _angular_common_http__WEBPACK_IMPORTED_MODULE_219__.HttpClientModule, _app_routing__WEBPACK_IMPORTED_MODULE_3__.routing, _material_module__WEBPACK_IMPORTED_MODULE_0__.MaterialModule, _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_220__.BrowserAnimationsModule, ngx_color_picker__WEBPACK_IMPORTED_MODULE_221__.ColorPickerModule, angular2_draggable__WEBPACK_IMPORTED_MODULE_222__.AngularDraggableModule, _gui_helpers_mat_select_search_mat_select_search_module__WEBPACK_IMPORTED_MODULE_93__.MatSelectSearchModule, ngx_toastr__WEBPACK_IMPORTED_MODULE_223__.ToastrModule.forRoot({
     timeOut: 3000,
     positionClass: 'toast-bottom-right',
     preventDuplicates: false
-  }), _ngx_translate_core__WEBPACK_IMPORTED_MODULE_222__.TranslateModule.forRoot({
+  }), _ngx_translate_core__WEBPACK_IMPORTED_MODULE_224__.TranslateModule.forRoot({
     loader: {
-      provide: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_222__.TranslateLoader,
+      provide: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_224__.TranslateLoader,
       useFactory: createTranslateLoader,
-      deps: [_angular_common_http__WEBPACK_IMPORTED_MODULE_217__.HttpClient]
+      deps: [_angular_common_http__WEBPACK_IMPORTED_MODULE_219__.HttpClient]
     }
-  }), angular_gridster2__WEBPACK_IMPORTED_MODULE_223__.GridsterModule, ng2_charts__WEBPACK_IMPORTED_MODULE_224__.NgChartsModule, _ctrl_ngx_codemirror__WEBPACK_IMPORTED_MODULE_225__.CodemirrorModule, _gui_helpers_daterangepicker__WEBPACK_IMPORTED_MODULE_1__.NgxDaterangepickerMd.forRoot(), _framework_framework_module__WEBPACK_IMPORTED_MODULE_139__.FrameworkModule],
+  }), angular_gridster2__WEBPACK_IMPORTED_MODULE_225__.GridsterModule, ng2_charts__WEBPACK_IMPORTED_MODULE_226__.NgChartsModule, _ctrl_ngx_codemirror__WEBPACK_IMPORTED_MODULE_227__.CodemirrorModule, _gui_helpers_daterangepicker__WEBPACK_IMPORTED_MODULE_1__.NgxDaterangepickerMd.forRoot(), _framework_framework_module__WEBPACK_IMPORTED_MODULE_140__.FrameworkModule],
   providers: [
   // providersResourceService,
-  _services_rcgi_resclient_service__WEBPACK_IMPORTED_MODULE_53__.ResClientService, _services_rcgi_reswebapi_service__WEBPACK_IMPORTED_MODULE_51__.ResWebApiService, _services_rcgi_resdemo_service__WEBPACK_IMPORTED_MODULE_52__.ResDemoService, _services_hmi_service__WEBPACK_IMPORTED_MODULE_55__.HmiService, _services_rcgi_rcgi_service__WEBPACK_IMPORTED_MODULE_142__.RcgiService, _services_app_service__WEBPACK_IMPORTED_MODULE_56__.AppService, _services_project_service__WEBPACK_IMPORTED_MODULE_54__.ProjectService, _services_user_service__WEBPACK_IMPORTED_MODULE_44__.UserService, _services_diagnose_service__WEBPACK_IMPORTED_MODULE_48__.DiagnoseService, _services_command_service__WEBPACK_IMPORTED_MODULE_133__.CommandService, _services_heartbeat_service__WEBPACK_IMPORTED_MODULE_141__.HeartbeatService, _services_data_converter_service__WEBPACK_IMPORTED_MODULE_130__.DataConverterService, _services_script_service__WEBPACK_IMPORTED_MODULE_49__.ScriptService, _services_resources_service__WEBPACK_IMPORTED_MODULE_50__.ResourcesService, _services_plugin_service__WEBPACK_IMPORTED_MODULE_46__.PluginService, _services_settings_service__WEBPACK_IMPORTED_MODULE_45__.SettingsService, _tester_tester_service__WEBPACK_IMPORTED_MODULE_43__.TesterService, _helpers_auth_interceptor__WEBPACK_IMPORTED_MODULE_119__.httpInterceptorProviders, _services_auth_service__WEBPACK_IMPORTED_MODULE_47__.AuthService, _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_79__.GaugesManager, _helpers_windowref__WEBPACK_IMPORTED_MODULE_58__.WindowRef, _helpers_utils__WEBPACK_IMPORTED_MODULE_59__.Utils, _helpers_svg_utils__WEBPACK_IMPORTED_MODULE_168__.SvgUtils, _helpers_calc__WEBPACK_IMPORTED_MODULE_60__.Calc, _gauges_controls_html_switch_html_switch_component__WEBPACK_IMPORTED_MODULE_101__.HtmlSwitchComponent, _gauges_controls_pipe_pipe_component__WEBPACK_IMPORTED_MODULE_113__.PipeComponent, _gauges_controls_slider_slider_component__WEBPACK_IMPORTED_MODULE_114__.SliderComponent, _gauges_controls_html_table_html_table_component__WEBPACK_IMPORTED_MODULE_100__.HtmlTableComponent, _helpers_dictionary__WEBPACK_IMPORTED_MODULE_62__.Dictionary, _directives_modal_position_cache__WEBPACK_IMPORTED_MODULE_75__.ModalPositionCache, _helpers_define__WEBPACK_IMPORTED_MODULE_61__.Define, _auth_guard__WEBPACK_IMPORTED_MODULE_4__.AuthGuard, _services_toast_notifier_service__WEBPACK_IMPORTED_MODULE_143__.ToastNotifierService, _services_my_file_service__WEBPACK_IMPORTED_MODULE_144__.MyFileService, _services_reports_service__WEBPACK_IMPORTED_MODULE_177__.ReportsService, _gauges_gauge_property_action_properties_dialog_action_property_service__WEBPACK_IMPORTED_MODULE_185__.ActionPropertyService, _services_maps_locations_service__WEBPACK_IMPORTED_MODULE_187__.MapsLocationsService, _services_language_service__WEBPACK_IMPORTED_MODULE_196__.LanguageService, _device_adapter_device_adapter_service__WEBPACK_IMPORTED_MODULE_201__.DeviceAdapterService, {
-    provide: _angular_material_legacy_tooltip__WEBPACK_IMPORTED_MODULE_226__.MAT_TOOLTIP_DEFAULT_OPTIONS,
+  _services_rcgi_resclient_service__WEBPACK_IMPORTED_MODULE_54__.ResClientService, _services_rcgi_reswebapi_service__WEBPACK_IMPORTED_MODULE_52__.ResWebApiService, _services_rcgi_resdemo_service__WEBPACK_IMPORTED_MODULE_53__.ResDemoService, _services_hmi_service__WEBPACK_IMPORTED_MODULE_56__.HmiService, _services_rcgi_rcgi_service__WEBPACK_IMPORTED_MODULE_143__.RcgiService, _services_app_service__WEBPACK_IMPORTED_MODULE_57__.AppService, _services_project_service__WEBPACK_IMPORTED_MODULE_55__.ProjectService, _services_user_service__WEBPACK_IMPORTED_MODULE_45__.UserService, _services_diagnose_service__WEBPACK_IMPORTED_MODULE_49__.DiagnoseService, _services_command_service__WEBPACK_IMPORTED_MODULE_134__.CommandService, _services_heartbeat_service__WEBPACK_IMPORTED_MODULE_142__.HeartbeatService, _services_data_converter_service__WEBPACK_IMPORTED_MODULE_131__.DataConverterService, _services_script_service__WEBPACK_IMPORTED_MODULE_50__.ScriptService, _services_resources_service__WEBPACK_IMPORTED_MODULE_51__.ResourcesService, _services_plugin_service__WEBPACK_IMPORTED_MODULE_47__.PluginService, _services_settings_service__WEBPACK_IMPORTED_MODULE_46__.SettingsService, _tester_tester_service__WEBPACK_IMPORTED_MODULE_44__.TesterService, _helpers_auth_interceptor__WEBPACK_IMPORTED_MODULE_120__.httpInterceptorProviders, _services_auth_service__WEBPACK_IMPORTED_MODULE_48__.AuthService, _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_80__.GaugesManager, _helpers_windowref__WEBPACK_IMPORTED_MODULE_59__.WindowRef, _helpers_utils__WEBPACK_IMPORTED_MODULE_60__.Utils, _helpers_svg_utils__WEBPACK_IMPORTED_MODULE_170__.SvgUtils, _helpers_calc__WEBPACK_IMPORTED_MODULE_61__.Calc, _gauges_controls_html_switch_html_switch_component__WEBPACK_IMPORTED_MODULE_102__.HtmlSwitchComponent, _gauges_controls_pipe_pipe_component__WEBPACK_IMPORTED_MODULE_114__.PipeComponent, _gauges_controls_slider_slider_component__WEBPACK_IMPORTED_MODULE_115__.SliderComponent, _gauges_controls_html_table_html_table_component__WEBPACK_IMPORTED_MODULE_101__.HtmlTableComponent, _helpers_dictionary__WEBPACK_IMPORTED_MODULE_63__.Dictionary, _directives_modal_position_cache__WEBPACK_IMPORTED_MODULE_76__.ModalPositionCache, _helpers_define__WEBPACK_IMPORTED_MODULE_62__.Define, _auth_guard__WEBPACK_IMPORTED_MODULE_4__.AuthGuard, _services_toast_notifier_service__WEBPACK_IMPORTED_MODULE_144__.ToastNotifierService, _services_my_file_service__WEBPACK_IMPORTED_MODULE_145__.MyFileService, _services_reports_service__WEBPACK_IMPORTED_MODULE_179__.ReportsService, _gauges_gauge_property_action_properties_dialog_action_property_service__WEBPACK_IMPORTED_MODULE_187__.ActionPropertyService, _services_maps_locations_service__WEBPACK_IMPORTED_MODULE_189__.MapsLocationsService, _services_language_service__WEBPACK_IMPORTED_MODULE_198__.LanguageService, _device_adapter_device_adapter_service__WEBPACK_IMPORTED_MODULE_203__.DeviceAdapterService, {
+    provide: _angular_material_legacy_tooltip__WEBPACK_IMPORTED_MODULE_228__.MAT_TOOLTIP_DEFAULT_OPTIONS,
     useValue: myCustomTooltipDefaults
   }],
   bootstrap: [_app_component__WEBPACK_IMPORTED_MODULE_2__.AppComponent]
@@ -23209,6 +23223,9 @@ let EditorComponent = class EditorComponent {
    * Save the View to Server
    */
   saveView(view, notify = false) {
+    if (view && this.currentView && view.id === this.currentView.id) {
+      view.svgcontent = this.getContent();
+    }
     this.projectService.setView(view, notify);
   }
   /**
@@ -27970,27 +27987,28 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _fuxa_view_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./fuxa-view.component.html?ngResource */ 27224);
 /* harmony import */ var _fuxa_view_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./fuxa-view.component.css?ngResource */ 33251);
 /* harmony import */ var _fuxa_view_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_fuxa_view_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/core */ 61699);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! rxjs */ 72513);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! rxjs */ 81527);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! rxjs */ 72513);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! rxjs */ 81527);
 /* harmony import */ var _models_hmi__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../_models/hmi */ 84126);
 /* harmony import */ var _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../gauges/gauges.component */ 80655);
 /* harmony import */ var _helpers_utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../_helpers/utils */ 91019);
 /* harmony import */ var _models_script__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../_models/script */ 10846);
 /* harmony import */ var _services_script_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../_services/script.service */ 67758);
 /* harmony import */ var _gauges_controls_html_input_html_input_component__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../gauges/controls/html-input/html-input.component */ 64428);
-/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @ngx-translate/core */ 21916);
+/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @ngx-translate/core */ 21916);
 /* harmony import */ var _services_project_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../_services/project.service */ 57610);
 /* harmony import */ var _framework_ngx_touch_keyboard_ngx_touch_keyboard_directive__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../framework/ngx-touch-keyboard/ngx-touch-keyboard.directive */ 7658);
 /* harmony import */ var _services_hmi_service__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../_services/hmi.service */ 69578);
 /* harmony import */ var _helpers_endpointapi__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../_helpers/endpointapi */ 25266);
 /* harmony import */ var _gauges_controls_html_select_html_select_component__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../gauges/controls/html-select/html-select.component */ 87719);
 /* harmony import */ var _fuxa_view_dialog_fuxa_view_dialog_component__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./fuxa-view-dialog/fuxa-view-dialog.component */ 37006);
-/* harmony import */ var _angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/material/legacy-dialog */ 51035);
-/* harmony import */ var _gui_helpers_webcam_player_webcam_player_dialog_webcam_player_dialog_component__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../gui-helpers/webcam-player/webcam-player-dialog/webcam-player-dialog.component */ 96941);
-/* harmony import */ var _models_device__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../_models/device */ 15625);
-/* harmony import */ var _services_language_service__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../_services/language.service */ 46368);
-/* harmony import */ var _helpers_event_utils__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../_helpers/event-utils */ 7061);
+/* harmony import */ var _prediction_dialog_prediction_dialog_component__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./prediction-dialog/prediction-dialog.component */ 90459);
+/* harmony import */ var _angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @angular/material/legacy-dialog */ 51035);
+/* harmony import */ var _gui_helpers_webcam_player_webcam_player_dialog_webcam_player_dialog_component__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../gui-helpers/webcam-player/webcam-player-dialog/webcam-player-dialog.component */ 96941);
+/* harmony import */ var _models_device__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../_models/device */ 15625);
+/* harmony import */ var _services_language_service__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../_services/language.service */ 46368);
+/* harmony import */ var _helpers_event_utils__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../_helpers/event-utils */ 7061);
 var __decorate = undefined && undefined.__decorate || function (decorators, target, key, desc) {
   var c = arguments.length,
     r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc,
@@ -28002,6 +28020,7 @@ var __metadata = undefined && undefined.__metadata || function (k, v) {
   if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 var FuxaViewComponent_1;
+
 
 
 
@@ -28043,8 +28062,8 @@ let FuxaViewComponent = FuxaViewComponent_1 = class FuxaViewComponent {
   gaugesManager;
   parentcards;
   sourceDeviceId;
-  onclose = new _angular_core__WEBPACK_IMPORTED_MODULE_18__.EventEmitter();
-  ongoto = new _angular_core__WEBPACK_IMPORTED_MODULE_18__.EventEmitter();
+  onclose = new _angular_core__WEBPACK_IMPORTED_MODULE_19__.EventEmitter();
+  ongoto = new _angular_core__WEBPACK_IMPORTED_MODULE_19__.EventEmitter();
   dataContainer;
   inputDialogRef;
   inputValueRef;
@@ -28074,7 +28093,7 @@ let FuxaViewComponent = FuxaViewComponent_1 = class FuxaViewComponent {
   subscriptionOnChange;
   staticValues = {};
   plainVariableMapping = {};
-  destroy$ = new rxjs__WEBPACK_IMPORTED_MODULE_19__.Subject();
+  destroy$ = new rxjs__WEBPACK_IMPORTED_MODULE_20__.Subject();
   loadOk = false;
   constructor(translateService, changeDetector, viewContainerRef, scriptService, projectService, hmiService, languageService, resolver, fuxaDialog) {
     this.translateService = translateService;
@@ -28246,8 +28265,8 @@ let FuxaViewComponent = FuxaViewComponent_1 = class FuxaViewComponent {
         if (mappingEntry?.variableId) {
           const tagFound = this.projectService.getTagFromId(mappingEntry.variableId);
           if (tagFound) {
-            const tag = new _models_device__WEBPACK_IMPORTED_MODULE_15__.Tag(tagFound.id);
-            const placeholder = _models_device__WEBPACK_IMPORTED_MODULE_15__.DevicesUtils.getPlaceholderContent(key);
+            const tag = new _models_device__WEBPACK_IMPORTED_MODULE_16__.Tag(tagFound.id);
+            const placeholder = _models_device__WEBPACK_IMPORTED_MODULE_16__.DevicesUtils.getPlaceholderContent(key);
             tag.name = placeholder.firstContent;
             tagsToAddForPlaceholderMapping.push(tag);
           }
@@ -28427,7 +28446,7 @@ let FuxaViewComponent = FuxaViewComponent_1 = class FuxaViewComponent {
       return;
     }
     if (tags) {
-      const tag = _models_device__WEBPACK_IMPORTED_MODULE_15__.DevicesUtils.placeholderToTag(target.variableId, tags);
+      const tag = _models_device__WEBPACK_IMPORTED_MODULE_16__.DevicesUtils.placeholderToTag(target.variableId, tags);
       if (tag) {
         target.variableId = tag.id;
         target.variableValue = tag.value;
@@ -28548,6 +28567,8 @@ let FuxaViewComponent = FuxaViewComponent_1 = class FuxaViewComponent {
         self.onOpenTab(events[i], events[i].actoptions);
       } else if (events[i].action === this.eventViewToPanel) {
         self.onSetViewToPanel(events[i]);
+      } else if (eventTypes.indexOf(_models_hmi__WEBPACK_IMPORTED_MODULE_2__.GaugeEventActionType.onPrediction) === actindex) {
+        self.openPredictionDialog(ev, ga);
       }
     }
   }
@@ -28625,12 +28646,12 @@ let FuxaViewComponent = FuxaViewComponent_1 = class FuxaViewComponent {
         if (this.hmi.layout?.inputdialog.startsWith('keyboard') && htmlevent.ga?.type === _gauges_controls_html_input_html_input_component__WEBPACK_IMPORTED_MODULE_7__.HtmlInputComponent.TypeTag) {
           htmlevent.dom.onfocus = function (ev) {
             self.touchKeyboard.closePanel();
-            let eleRef = new _angular_core__WEBPACK_IMPORTED_MODULE_18__.ElementRef(htmlevent.dom);
+            let eleRef = new _angular_core__WEBPACK_IMPORTED_MODULE_19__.ElementRef(htmlevent.dom);
             if (htmlevent.ga?.property?.options?.numeric || htmlevent.ga?.property?.options?.type === _models_hmi__WEBPACK_IMPORTED_MODULE_2__.InputOptionType.number) {
               eleRef.nativeElement.inputMode = 'decimal';
             }
             if (htmlevent.ga?.property?.options?.type !== _models_hmi__WEBPACK_IMPORTED_MODULE_2__.InputOptionType.datetime && htmlevent.ga?.property?.options?.type !== _models_hmi__WEBPACK_IMPORTED_MODULE_2__.InputOptionType.date && htmlevent.ga?.property?.options?.type !== _models_hmi__WEBPACK_IMPORTED_MODULE_2__.InputOptionType.time) {
-              self.touchKeyboard.openPanel(eleRef).pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_20__.take)(1)).subscribe(() => {
+              self.touchKeyboard.openPanel(eleRef).pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_21__.take)(1)).subscribe(() => {
                 htmlevent.dom.blur();
               });
             }
@@ -28782,6 +28803,20 @@ let FuxaViewComponent = FuxaViewComponent_1 = class FuxaViewComponent {
     });
     dialogRef.afterClosed().subscribe();
   }
+  openPredictionDialog(event, ga) {
+    let dialogRef = this.fuxaDialog.open(_prediction_dialog_prediction_dialog_component__WEBPACK_IMPORTED_MODULE_14__.PredictionDialogComponent, {
+      panelClass: 'fuxa-dialog-property',
+      disableClose: true,
+      data: {
+        settings: ga
+      },
+      autoFocus: false,
+      position: {
+        top: '60px'
+      }
+    });
+    dialogRef.afterClosed().subscribe();
+  }
   onOpenCard(id, event, viewref, options = {}) {
     if (options?.singleCard) {
       this.cards = [];
@@ -28805,7 +28840,7 @@ let FuxaViewComponent = FuxaViewComponent_1 = class FuxaViewComponent {
     card.x = _helpers_utils__WEBPACK_IMPORTED_MODULE_4__.Utils.isNumeric(options.left) ? parseInt(options.left) : 0;
     card.y = _helpers_utils__WEBPACK_IMPORTED_MODULE_4__.Utils.isNumeric(options.top) ? parseInt(options.top) : 0;
     if (event && options.relativeFrom !== _models_hmi__WEBPACK_IMPORTED_MODULE_2__.GaugeEventRelativeFromType.window) {
-      const eventPos = _helpers_event_utils__WEBPACK_IMPORTED_MODULE_17__.EventUtils.getEventClientPosition(event);
+      const eventPos = _helpers_event_utils__WEBPACK_IMPORTED_MODULE_18__.EventUtils.getEventClientPosition(event);
       if (eventPos) {
         card.x += eventPos.x ?? 0;
         card.y += eventPos.y ?? 0;
@@ -28913,7 +28948,7 @@ let FuxaViewComponent = FuxaViewComponent_1 = class FuxaViewComponent {
     if (event.actparam) {
       let torun = _helpers_utils__WEBPACK_IMPORTED_MODULE_4__.Utils.clone(this.projectService.getScripts().find(dataScript => dataScript.id == event.actparam));
       torun.parameters = _helpers_utils__WEBPACK_IMPORTED_MODULE_4__.Utils.clone(event.actoptions[_models_script__WEBPACK_IMPORTED_MODULE_5__.SCRIPT_PARAMS_MAP]);
-      const placeholders = torun.parameters.filter(param => param.value?.startsWith(_models_device__WEBPACK_IMPORTED_MODULE_15__.PlaceholderDevice.id)).map(param => param.value);
+      const placeholders = torun.parameters.filter(param => param.value?.startsWith(_models_device__WEBPACK_IMPORTED_MODULE_16__.PlaceholderDevice.id)).map(param => param.value);
       if (placeholders?.length) {
         const placeholdersMap = this.getViewPlaceholderValue(placeholders);
         torun.parameters.forEach(param => {
@@ -28938,7 +28973,7 @@ let FuxaViewComponent = FuxaViewComponent_1 = class FuxaViewComponent {
       top: event.layerY + 30 + 'px',
       left: event.layerX + 10 + 'px'
     };
-    let dialogRef = this.fuxaDialog.open(_gui_helpers_webcam_player_webcam_player_dialog_webcam_player_dialog_component__WEBPACK_IMPORTED_MODULE_14__.WebcamPlayerDialogComponent, {
+    let dialogRef = this.fuxaDialog.open(_gui_helpers_webcam_player_webcam_player_dialog_webcam_player_dialog_component__WEBPACK_IMPORTED_MODULE_15__.WebcamPlayerDialogComponent, {
       panelClass: 'fuxa-dialog-property',
       disableClose: false,
       data: dialogData,
@@ -29059,11 +29094,11 @@ let FuxaViewComponent = FuxaViewComponent_1 = class FuxaViewComponent {
     }
   }
   static ctorParameters = () => [{
-    type: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_21__.TranslateService
+    type: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_22__.TranslateService
   }, {
-    type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.ChangeDetectorRef
+    type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.ChangeDetectorRef
   }, {
-    type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.ViewContainerRef
+    type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.ViewContainerRef
   }, {
     type: _services_script_service__WEBPACK_IMPORTED_MODULE_6__.ScriptService
   }, {
@@ -29071,78 +29106,78 @@ let FuxaViewComponent = FuxaViewComponent_1 = class FuxaViewComponent {
   }, {
     type: _services_hmi_service__WEBPACK_IMPORTED_MODULE_10__.HmiService
   }, {
-    type: _services_language_service__WEBPACK_IMPORTED_MODULE_16__.LanguageService
+    type: _services_language_service__WEBPACK_IMPORTED_MODULE_17__.LanguageService
   }, {
-    type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.ComponentFactoryResolver
+    type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.ComponentFactoryResolver
   }, {
-    type: _angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_22__.MatLegacyDialog
+    type: _angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_23__.MatLegacyDialog
   }];
   static propDecorators = {
     id: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.Input
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.Input
     }],
     variablesMapping: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.Input
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.Input
     }],
     view: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.Input
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.Input
     }],
     hmi: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.Input
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.Input
     }],
     child: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.Input
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.Input
     }],
     gaugesManager: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.Input
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.Input
     }],
     parentcards: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.Input
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.Input
     }],
     sourceDeviceId: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.Input
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.Input
     }],
     onclose: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.Output
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.Output
     }],
     ongoto: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.Output
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.Output
     }],
     dataContainer: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.ViewChild,
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.ViewChild,
       args: ['dataContainer', {
         static: false
       }]
     }],
     inputDialogRef: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.ViewChild,
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.ViewChild,
       args: ['inputDialogRef', {
         static: false
       }]
     }],
     inputValueRef: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.ViewChild,
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.ViewChild,
       args: ['inputValueRef', {
         static: false
       }]
     }],
     touchKeyboard: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.ViewChild,
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.ViewChild,
       args: ['touchKeyboard', {
         static: false
       }]
     }],
     onResize: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_18__.HostListener,
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_19__.HostListener,
       args: ['window:resize', ['$event']]
     }]
   };
 };
-FuxaViewComponent = FuxaViewComponent_1 = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_18__.Component)({
+FuxaViewComponent = FuxaViewComponent_1 = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_19__.Component)({
   selector: 'app-fuxa-view',
   template: _fuxa_view_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
   styles: [(_fuxa_view_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default())]
-}), __metadata("design:paramtypes", [_ngx_translate_core__WEBPACK_IMPORTED_MODULE_21__.TranslateService, _angular_core__WEBPACK_IMPORTED_MODULE_18__.ChangeDetectorRef, _angular_core__WEBPACK_IMPORTED_MODULE_18__.ViewContainerRef, _services_script_service__WEBPACK_IMPORTED_MODULE_6__.ScriptService, _services_project_service__WEBPACK_IMPORTED_MODULE_8__.ProjectService, _services_hmi_service__WEBPACK_IMPORTED_MODULE_10__.HmiService, _services_language_service__WEBPACK_IMPORTED_MODULE_16__.LanguageService, _angular_core__WEBPACK_IMPORTED_MODULE_18__.ComponentFactoryResolver, _angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_22__.MatLegacyDialog])], FuxaViewComponent);
+}), __metadata("design:paramtypes", [_ngx_translate_core__WEBPACK_IMPORTED_MODULE_22__.TranslateService, _angular_core__WEBPACK_IMPORTED_MODULE_19__.ChangeDetectorRef, _angular_core__WEBPACK_IMPORTED_MODULE_19__.ViewContainerRef, _services_script_service__WEBPACK_IMPORTED_MODULE_6__.ScriptService, _services_project_service__WEBPACK_IMPORTED_MODULE_8__.ProjectService, _services_hmi_service__WEBPACK_IMPORTED_MODULE_10__.HmiService, _services_language_service__WEBPACK_IMPORTED_MODULE_17__.LanguageService, _angular_core__WEBPACK_IMPORTED_MODULE_19__.ComponentFactoryResolver, _angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_23__.MatLegacyDialog])], FuxaViewComponent);
 
 class CardModel {
   id;
@@ -29176,6 +29211,184 @@ class DialogModalModel {
     this.id = id;
   }
 }
+
+/***/ }),
+
+/***/ 90459:
+/*!****************************************************************************!*\
+  !*** ./src/app/fuxa-view/prediction-dialog/prediction-dialog.component.ts ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PredictionDialogComponent: () => (/* binding */ PredictionDialogComponent)
+/* harmony export */ });
+/* harmony import */ var _prediction_dialog_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./prediction-dialog.component.html?ngResource */ 6836);
+/* harmony import */ var _prediction_dialog_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./prediction-dialog.component.css?ngResource */ 85556);
+/* harmony import */ var _prediction_dialog_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_prediction_dialog_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var _angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/material/legacy-dialog */ 51035);
+/* harmony import */ var _services_project_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../_services/project.service */ 57610);
+/* harmony import */ var _services_hmi_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../_services/hmi.service */ 69578);
+var __decorate = undefined && undefined.__decorate || function (decorators, target, key, desc) {
+  var c = arguments.length,
+    r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc,
+    d;
+  if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+  return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = undefined && undefined.__metadata || function (k, v) {
+  if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+
+
+
+
+
+
+let PredictionDialogComponent = class PredictionDialogComponent {
+  dialogRef;
+  projectService;
+  hmiService;
+  data;
+  domain = '';
+  // Domain specific inputs
+  electrical = {
+    voltage: null,
+    current: null,
+    resistance: null
+  };
+  mechanical = {
+    mass: null,
+    velocity: null,
+    friction: null
+  };
+  fluids = {
+    pressure: null,
+    volume: null,
+    temperature: null
+  };
+  predictionResult = '';
+  isCustomScript = false;
+  make = '';
+  model = '';
+  graph = '';
+  logicScript = '';
+  customTags = [];
+  tagInputs = {};
+  constructor(dialogRef, projectService, hmiService, data) {
+    this.dialogRef = dialogRef;
+    this.projectService = projectService;
+    this.hmiService = hmiService;
+    this.data = data;
+  }
+  ngOnInit() {
+    const settings = this.data.settings;
+    if (settings && settings.property && settings.property.logicScript) {
+      this.isCustomScript = true;
+      this.make = settings.property.make || '';
+      this.model = settings.property.model || '';
+      this.graph = settings.property.graph || '';
+      this.logicScript = settings.property.logicScript;
+      // Extract tag names
+      const regex = /getTag\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
+      const tagsSet = new Set();
+      let match;
+      while ((match = regex.exec(this.logicScript)) !== null) {
+        tagsSet.add(match[1]);
+      }
+      this.customTags = Array.from(tagsSet);
+      // Populate inputs with active values
+      this.customTags.forEach(tag => {
+        this.tagInputs[tag] = this.getTagValue(tag);
+      });
+    }
+  }
+  getTagValue(tagName) {
+    const devices = Object.values(this.projectService.getDevices());
+    for (const device of devices) {
+      if (device.tags) {
+        for (const tag of Object.values(device.tags)) {
+          if (tag.name === tagName || tag.id === tagName) {
+            const valObj = this.hmiService.variables[tag.id];
+            const val = valObj ? valObj.value : tag.value || 0;
+            return isNaN(Number(val)) ? val : Number(val);
+          }
+        }
+      }
+    }
+    return 0;
+  }
+  onNoClick() {
+    this.dialogRef.close();
+  }
+  predict() {
+    if (this.domain === 'Electrical') {
+      if (this.electrical.voltage && this.electrical.current) {
+        const power = this.electrical.voltage * this.electrical.current;
+        this.predictionResult = `Predicted Power: ${power} Watts`;
+      } else if (this.electrical.current && this.electrical.resistance) {
+        const voltage = this.electrical.current * this.electrical.resistance;
+        this.predictionResult = `Predicted Voltage Drop: ${voltage} Volts`;
+      } else {
+        this.predictionResult = 'Please enter at least Voltage and Current.';
+      }
+    } else if (this.domain === 'Mechanical') {
+      if (this.mechanical.mass && this.mechanical.velocity) {
+        const kineticEnergy = 0.5 * this.mechanical.mass * Math.pow(this.mechanical.velocity, 2);
+        this.predictionResult = `Kinetic Energy: ${kineticEnergy} Joules`;
+      } else {
+        this.predictionResult = 'Please enter Mass and Velocity.';
+      }
+    } else if (this.domain === 'Fluids') {
+      if (this.fluids.pressure && this.fluids.volume && this.fluids.temperature) {
+        const nR = this.fluids.pressure * this.fluids.volume / this.fluids.temperature;
+        this.predictionResult = `n*R value (Ideal Gas): ${nR.toFixed(2)}`;
+      } else {
+        this.predictionResult = 'Please enter Pressure, Volume, and Temperature.';
+      }
+    } else {
+      this.predictionResult = 'Please select a domain first.';
+    }
+  }
+  runCustomScript() {
+    try {
+      const context = {
+        getTag: name => {
+          return this.tagInputs[name] !== undefined ? this.tagInputs[name] : 0;
+        },
+        setResult: val => {
+          this.predictionResult = val;
+        }
+      };
+      const runScript = new Function('getTag', 'setResult', this.logicScript);
+      runScript(context.getTag, context.setResult);
+    } catch (err) {
+      this.predictionResult = 'Error executing script: ' + err.message;
+    }
+  }
+  static ctorParameters = () => [{
+    type: _angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_4__.MatLegacyDialogRef
+  }, {
+    type: _services_project_service__WEBPACK_IMPORTED_MODULE_2__.ProjectService
+  }, {
+    type: _services_hmi_service__WEBPACK_IMPORTED_MODULE_3__.HmiService
+  }, {
+    type: undefined,
+    decorators: [{
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_5__.Inject,
+      args: [_angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_4__.MAT_LEGACY_DIALOG_DATA]
+    }]
+  }];
+};
+PredictionDialogComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_5__.Component)({
+  selector: 'app-prediction-dialog',
+  template: _prediction_dialog_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
+  styles: [(_prediction_dialog_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default())]
+}), __metadata("design:paramtypes", [_angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_4__.MatLegacyDialogRef, _services_project_service__WEBPACK_IMPORTED_MODULE_2__.ProjectService, _services_hmi_service__WEBPACK_IMPORTED_MODULE_3__.HmiService, Object])], PredictionDialogComponent);
+
 
 /***/ }),
 
@@ -38582,10 +38795,12 @@ let FlexEventComponent = class FlexEventComponent {
       this.events.forEach(element => {
         if (element.type) {
           // clean unconfig
-          if (element.action === this.eventRunScript) {
-            delete element.actoptions['variablesMapping'];
-          } else {
-            delete element.actoptions[_models_script__WEBPACK_IMPORTED_MODULE_3__.SCRIPT_PARAMS_MAP];
+          if (element.actoptions) {
+            if (element.action === this.eventRunScript) {
+              delete element.actoptions['variablesMapping'];
+            } else {
+              delete element.actoptions[_models_script__WEBPACK_IMPORTED_MODULE_3__.SCRIPT_PARAMS_MAP];
+            }
           }
           result.push(element);
         }
@@ -39124,7 +39339,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _flex_io_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./flex-io.component.html?ngResource */ 30589);
 /* harmony import */ var _flex_io_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./flex-io.component.scss?ngResource */ 92767);
 /* harmony import */ var _flex_io_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_flex_io_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var _services_project_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../_services/project.service */ 57610);
+/* harmony import */ var _models_hmi__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../_models/hmi */ 84126);
 var __decorate = undefined && undefined.__decorate || function (decorators, target, key, desc) {
   var c = arguments.length,
     r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc,
@@ -39132,39 +39349,302 @@ var __decorate = undefined && undefined.__decorate || function (decorators, targ
   if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
   return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
+var __metadata = undefined && undefined.__metadata || function (k, v) {
+  if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+
+
 
 
 
 let FlexIoComponent = class FlexIoComponent {
+  projectService;
+  cdr;
   property;
   data;
+  items = [];
+  scripts = [];
+  showScriptModal = false;
+  showConfigModal = false;
+  editingItem = null;
+  scriptBuffer = '';
+  codeMirrorOptions = {
+    lineNumbers: true,
+    theme: 'material',
+    mode: 'javascript',
+    lineWrapping: true
+  };
+  operationSampleScript = `// ===== Sample Operation Script =====
+// Calculates differential head and hydraulic efficiency.
+var flow = getTag('Flow_m3_h');      // Flow rate in m3/h
+var inletP = getTag('InletPress_bar'); // Suction Pressure in bar
+var outletP = getTag('OutletPress_bar'); // Discharge Pressure in bar
+var power = getTag('MotorPower_kW');  // Electric Power input in kW
+
+var head = (outletP - inletP) * 10.197; // conversion from bar to meters of head
+var waterPower = (flow * head * 9.81 * 1000) / (3600 * 1000); // kW
+var efficiency = power > 0 ? (waterPower / power) * 100 : 0;
+
+setResult('Flow: ' + flow.toFixed(1) + ' m³/h, Head: ' + head.toFixed(1) + ' m, Efficiency: ' + efficiency.toFixed(1) + '%');
+`;
+  degradationSampleScript = `// ===== Sample Degradation Script =====
+// Calculates wear index based on runtime and cycle count.
+var runtime = getTag('RunHours');
+var starts = getTag('StartCycles');
+
+var wearPercent = (runtime / 20000) * 80 + (starts / 5000) * 20;
+wearPercent = Math.min(100, Math.max(0, wearPercent));
+
+if (wearPercent < 30) {
+    setResult('DEGRADATION: Low (' + wearPercent.toFixed(1) + '%) — Optimal condition');
+} else if (wearPercent < 70) {
+    setResult('DEGRADATION: Moderate (' + wearPercent.toFixed(1) + '%) — Wear detected, monitor status');
+} else {
+    setResult('DEGRADATION: Severe (' + wearPercent.toFixed(1) + '%) — Maintenance needed soon');
+}
+`;
+  predictionSampleScript = `// ===== Sample Prediction Script =====
+// Predicts bearing lifetime using vibration and oil temperature.
+var vibration = getTag('Vibration_mm_s'); // mm/s RMS
+var oilTemp = getTag('OilTemp_C');        // °C
+
+var score = 100;
+if (vibration > 7.1) {
+    score -= 45;
+} else if (vibration > 4.5) {
+    score -= 25;
+} else if (vibration > 2.8) {
+    score -= 10;
+}
+
+if (oilTemp > 85) {
+    score -= 35;
+} else if (oilTemp > 70) {
+    score -= 15;
+}
+
+score = Math.max(0, score);
+if (score >= 80) {
+    setResult('HEALTH SCORE: ' + score + '/100 (HEALTHY) — No action');
+} else if (score >= 50) {
+    setResult('HEALTH SCORE: ' + score + '/100 (WARNING) — Inspect bearings');
+} else {
+    setResult('HEALTH SCORE: ' + score + '/100 (ALERT) — Schedule bearing replacement');
+}
+`;
+  categories = ['Pump', 'Blower', 'Valve', 'Custom'];
+  templates = {
+    'Pump': {
+      coeffA: -0.002,
+      coeffB: 0.5,
+      coeffC: 60,
+      maxFlow: 150
+    },
+    'Blower': {
+      maxRPM: 3600,
+      designPressureBar: 1.2,
+      tempLimitC: 85,
+      inletDiameterMm: 200
+    },
+    'Valve': {
+      openingTimeSec: 5.0,
+      closingTimeSec: 4.5,
+      leakageRatePercentage: 0.05,
+      pressureDropCoeff: 1.8
+    },
+    'Custom': {
+      maxFlow: 100,
+      powerKW: 15,
+      warningTemp: 80
+    }
+  };
+  constructor(projectService, cdr) {
+    this.projectService = projectService;
+    this.cdr = cdr;
+  }
+  ngOnInit() {
+    this.scripts = this.projectService.getScripts() || [];
+    if (this.data && this.data.settings) {
+      let item = this.data.settings;
+      if (!item.property) {
+        item.property = new _models_hmi__WEBPACK_IMPORTED_MODULE_3__.GaugeProperty();
+      }
+      if (!item.property.selectedSimulationType) {
+        item.property.selectedSimulationType = 'operation';
+      }
+      if (item.property.linkedScriptId === undefined) {
+        item.property.linkedScriptId = null;
+      }
+      if (!item.property.category) {
+        item.property.category = 'Custom';
+      }
+      this.items = [item];
+    }
+  }
+  /**
+   * Called by GaugePropertyComponent.onOkClick() to get the custom properties.
+   * Returns an object with make, model, graph, logicScript, and the specific simulation properties.
+   */
   getIo() {
-    return this.property.io || [];
+    const settingsId = this.data?.settings?.id;
+    if (settingsId) {
+      const currentItem = this.items.find(item => item.id === settingsId);
+      if (currentItem && currentItem.property) {
+        return {
+          make: currentItem.property.make || '',
+          model: currentItem.property.model || '',
+          category: currentItem.property.category || 'Custom',
+          dataSheet: currentItem.property.dataSheet || '',
+          graph: currentItem.property.graph || '',
+          logicScript: currentItem.property.logicScript || '',
+          selectedSimulationType: currentItem.property.selectedSimulationType || 'operation',
+          linkedScriptId: currentItem.property.linkedScriptId || null,
+          operationScript: currentItem.property.operationScript || '',
+          degradationScript: currentItem.property.degradationScript || '',
+          predictionScript: currentItem.property.predictionScript || ''
+        };
+      }
+    }
+    return {};
   }
   onAddIo() {
-    if (!this.property.io) {
-      this.property.io = [];
-    }
-    this.property.io.push({
-      name: '',
-      type: 'input',
-      default: ''
-    });
+    // No-op since we are removing parameters
   }
+  onCategoryChange(item) {
+    if (item && item.property && item.property.category) {
+      const template = this.templates[item.property.category];
+      if (template) {
+        item.property.dataSheet = JSON.stringify(template, null, 2);
+      }
+    }
+  }
+  onDataSheetFocus(item) {
+    if (!item.property.dataSheet || item.property.dataSheet.trim() === '') {
+      const cat = item.property.category || 'Custom';
+      const template = this.templates[cat] || this.templates['Custom'];
+      item.property.dataSheet = JSON.stringify(template, null, 2);
+    }
+  }
+  onSimTypeChange(item) {
+    this.cdr.detectChanges();
+  }
+  openScriptEditor(item) {
+    this.editingItem = item;
+    let type = item.property.selectedSimulationType || 'operation';
+    let script = '';
+    if (type === 'operation') {
+      script = item.property.operationScript || (item.property.logicScript && !item.property.degradationScript && !item.property.predictionScript ? item.property.logicScript : '');
+    } else if (type === 'degradation') {
+      script = item.property.degradationScript || '';
+    } else if (type === 'prediction') {
+      script = item.property.predictionScript || '';
+    }
+    this.scriptBuffer = script;
+    this.showScriptModal = true;
+  }
+  closeScriptEditor() {
+    this.showScriptModal = false;
+    this.editingItem = null;
+    this.scriptBuffer = '';
+  }
+  saveScript() {
+    if (this.editingItem) {
+      let type = this.editingItem.property.selectedSimulationType || 'operation';
+      if (type === 'operation') {
+        this.editingItem.property.operationScript = this.scriptBuffer;
+      } else if (type === 'degradation') {
+        this.editingItem.property.degradationScript = this.scriptBuffer;
+      } else if (type === 'prediction') {
+        this.editingItem.property.predictionScript = this.scriptBuffer;
+      }
+      // Always set logicScript to the currently active simulation type's script for legacy/direct fallback use
+      this.editingItem.property.logicScript = this.scriptBuffer;
+    }
+    this.closeScriptEditor();
+    this.cdr.detectChanges();
+  }
+  loadSampleScript() {
+    if (this.editingItem) {
+      let type = this.editingItem.property.selectedSimulationType || 'operation';
+      if (type === 'operation') {
+        this.scriptBuffer = this.operationSampleScript;
+      } else if (type === 'degradation') {
+        this.scriptBuffer = this.degradationSampleScript;
+      } else if (type === 'prediction') {
+        this.scriptBuffer = this.predictionSampleScript;
+      }
+    }
+  }
+  onUploadGraph(event, item) {
+    if (event.target.files && event.target.files[0]) {
+      const file = event.target.files[0];
+      const filename = file.name;
+      const fileToUpload = {
+        type: filename.split('.').pop().toLowerCase(),
+        name: filename.split('/').pop(),
+        data: null
+      };
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          fileToUpload.data = reader.result;
+          this.projectService.uploadFile(fileToUpload).subscribe(result => {
+            if (result && result.location) {
+              item.property.graph = result.location;
+              this.cdr.detectChanges();
+            }
+          }, err => {
+            console.error('Error uploading graph image:', err);
+          });
+        } catch (e) {
+          console.error('Error reading file:', e);
+        }
+      };
+      if (fileToUpload.type === 'svg') {
+        reader.readAsText(file);
+      } else {
+        reader.readAsDataURL(file);
+      }
+    }
+  }
+  getScriptName(scriptId) {
+    const found = this.scripts.find(s => s.id === scriptId);
+    return found ? found.name : 'Unknown';
+  }
+  hasLocalScript(item) {
+    if (!item || !item.property) return false;
+    return !!(item.property.operationScript || item.property.degradationScript || item.property.predictionScript || item.property.logicScript);
+  }
+  getAttachedScripts(item) {
+    if (!item || !item.property) return '';
+    const attached = [];
+    if (item.property.operationScript) attached.push('Operation');
+    if (item.property.degradationScript) attached.push('Degradation');
+    if (item.property.predictionScript) attached.push('Prediction');
+    if (attached.length === 0 && item.property.logicScript) {
+      attached.push('Legacy');
+    }
+    return attached.join(', ');
+  }
+  static ctorParameters = () => [{
+    type: _services_project_service__WEBPACK_IMPORTED_MODULE_2__.ProjectService
+  }, {
+    type: _angular_core__WEBPACK_IMPORTED_MODULE_4__.ChangeDetectorRef
+  }];
   static propDecorators = {
     property: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_2__.Input
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_4__.Input
     }],
     data: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_2__.Input
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_4__.Input
     }]
   };
 };
-FlexIoComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_2__.Component)({
+FlexIoComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_4__.Component)({
   selector: 'flex-io',
   template: _flex_io_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
   styles: [(_flex_io_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_1___default())]
-})], FlexIoComponent);
+}), __metadata("design:paramtypes", [_services_project_service__WEBPACK_IMPORTED_MODULE_2__.ProjectService, _angular_core__WEBPACK_IMPORTED_MODULE_4__.ChangeDetectorRef])], FlexIoComponent);
 
 
 /***/ }),
@@ -39883,6 +40363,10 @@ let GaugePropertyComponent = class GaugePropertyComponent {
     this.dialogRef.close();
   }
   onOkClick() {
+    let ioData = null;
+    if (this.flexIo) {
+      ioData = this.flexIo.getIo();
+    }
     if (this.isWidget()) {
       this.data.settings.property = this.property;
     } else {
@@ -39895,14 +40379,25 @@ let GaugePropertyComponent = class GaugePropertyComponent {
     if (this.flexAction) {
       this.data.settings.property.actions = this.flexAction.getActions();
     }
-    if (this.flexIo) {
-      this.data.settings.property.io = this.flexIo.getIo();
+    if (ioData) {
+      this.data.settings.property.make = ioData.make || '';
+      this.data.settings.property.model = ioData.model || '';
+      this.data.settings.property.category = ioData.category || 'Custom';
+      this.data.settings.property.dataSheet = ioData.dataSheet || '';
+      this.data.settings.property.graph = ioData.graph || '';
+      this.data.settings.property.logicScript = ioData.logicScript || '';
+      this.data.settings.property.selectedSimulationType = ioData.selectedSimulationType || 'operation';
+      this.data.settings.property.linkedScriptId = ioData.linkedScriptId || null;
+      this.data.settings.property.operationScript = ioData.operationScript || '';
+      this.data.settings.property.degradationScript = ioData.degradationScript || '';
+      this.data.settings.property.predictionScript = ioData.predictionScript || '';
     }
     if (this.property.readonly) {
       this.property.readonly = true;
     } else {
       delete this.property.readonly;
     }
+    this.dialogRef.close(this.data);
   }
   onAddInput() {
     this.flexHead.onAddInput();
@@ -48231,13 +48726,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _lab_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./lab.component.html?ngResource */ 2103);
 /* harmony import */ var _lab_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./lab.component.css?ngResource */ 51778);
 /* harmony import */ var _lab_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_lab_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 61699);
 /* harmony import */ var _services_project_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../_services/project.service */ 57610);
 /* harmony import */ var _services_app_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../_services/app.service */ 49982);
 /* harmony import */ var _models_hmi__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../_models/hmi */ 84126);
 /* harmony import */ var _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../gauges/gauges.component */ 80655);
 /* harmony import */ var _tester_tester_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../tester/tester.service */ 34605);
 /* harmony import */ var _tester_tester_component__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../tester/tester.component */ 54442);
+/* harmony import */ var _simulator_simulator_component__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../simulator/simulator.component */ 62702);
 var __decorate = undefined && undefined.__decorate || function (decorators, target, key, desc) {
   var c = arguments.length,
     r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc,
@@ -48257,6 +48753,7 @@ var __metadata = undefined && undefined.__metadata || function (k, v) {
 
 
 
+
 let LabComponent = class LabComponent {
   projectService;
   appService;
@@ -48265,6 +48762,7 @@ let LabComponent = class LabComponent {
   testerService;
   entry;
   tester;
+  simulator;
   currentView = new _models_hmi__WEBPACK_IMPORTED_MODULE_4__.View();
   hmi = new _models_hmi__WEBPACK_IMPORTED_MODULE_4__.Hmi();
   svgMain;
@@ -48312,6 +48810,26 @@ let LabComponent = class LabComponent {
     this.tester.setSignals(this.gaugesManager.getMappedGaugesSignals(true));
     this.testerService.toggle(true);
   }
+  onSimulate() {
+    this.simulator.setViewItems(this.currentView?.items || {});
+    this.simulator.setSignals(this.gaugesManager.getMappedGaugesSignals(true));
+    this.testerService.toggle(true);
+  }
+  onLabClick(event) {
+    let target = event.target;
+    while (target && target !== event.currentTarget) {
+      const id = target.getAttribute('id');
+      if (id && this.currentView?.items[id]) {
+        const item = this.currentView.items[id];
+        if (item.property && item.property.graph) {
+          this.simulator.showGraphForId(id);
+          event.stopPropagation();
+          break;
+        }
+      }
+      target = target.parentElement;
+    }
+  }
   loadHmi() {
     this.hmi = this.projectService.getHmi();
     if (this.hmi && this.hmi.views && this.hmi.views.length > 0) {
@@ -48341,30 +48859,36 @@ let LabComponent = class LabComponent {
   }, {
     type: _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_5__.GaugesManager
   }, {
-    type: _angular_core__WEBPACK_IMPORTED_MODULE_8__.ChangeDetectorRef
+    type: _angular_core__WEBPACK_IMPORTED_MODULE_9__.ChangeDetectorRef
   }, {
     type: _tester_tester_service__WEBPACK_IMPORTED_MODULE_6__.TesterService
   }];
   static propDecorators = {
     entry: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_8__.ViewChild,
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_9__.ViewChild,
       args: ['messagecontainer', {
-        read: _angular_core__WEBPACK_IMPORTED_MODULE_8__.ViewContainerRef,
+        read: _angular_core__WEBPACK_IMPORTED_MODULE_9__.ViewContainerRef,
         static: false
       }]
     }],
     tester: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_8__.ViewChild,
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_9__.ViewChild,
       args: ['tester', {
+        static: false
+      }]
+    }],
+    simulator: [{
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_9__.ViewChild,
+      args: ['simulator', {
         static: false
       }]
     }]
   };
 };
-LabComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_8__.Component)({
+LabComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_9__.Component)({
   template: _lab_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
   styles: [(_lab_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default())]
-}), __metadata("design:paramtypes", [_services_project_service__WEBPACK_IMPORTED_MODULE_2__.ProjectService, _services_app_service__WEBPACK_IMPORTED_MODULE_3__.AppService, _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_5__.GaugesManager, _angular_core__WEBPACK_IMPORTED_MODULE_8__.ChangeDetectorRef, _tester_tester_service__WEBPACK_IMPORTED_MODULE_6__.TesterService])], LabComponent);
+}), __metadata("design:paramtypes", [_services_project_service__WEBPACK_IMPORTED_MODULE_2__.ProjectService, _services_app_service__WEBPACK_IMPORTED_MODULE_3__.AppService, _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_5__.GaugesManager, _angular_core__WEBPACK_IMPORTED_MODULE_9__.ChangeDetectorRef, _tester_tester_service__WEBPACK_IMPORTED_MODULE_6__.TesterService])], LabComponent);
 
 
 /***/ }),
@@ -53781,6 +54305,411 @@ SidenavComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_6__.Com
 
 /***/ }),
 
+/***/ 62702:
+/*!**************************************************!*\
+  !*** ./src/app/simulator/simulator.component.ts ***!
+  \**************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   SimulatorComponent: () => (/* binding */ SimulatorComponent)
+/* harmony export */ });
+/* harmony import */ var _simulator_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./simulator.component.html?ngResource */ 74861);
+/* harmony import */ var _simulator_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./simulator.component.css?ngResource */ 16633);
+/* harmony import */ var _simulator_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_simulator_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../gauges/gauges.component */ 80655);
+/* harmony import */ var _services_hmi_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../_services/hmi.service */ 69578);
+/* harmony import */ var _tester_tester_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../tester/tester.service */ 34605);
+/* harmony import */ var _services_project_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../_services/project.service */ 57610);
+var __decorate = undefined && undefined.__decorate || function (decorators, target, key, desc) {
+  var c = arguments.length,
+    r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc,
+    d;
+  if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+  return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = undefined && undefined.__metadata || function (k, v) {
+  if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+
+
+
+
+
+
+
+let SimulatorComponent = class SimulatorComponent {
+  hmiService;
+  gaugesManager;
+  testerService;
+  projectService;
+  show = false;
+  items = [];
+  output = [];
+  subscription;
+  // Simulation fields
+  viewItems = {};
+  tagInputs = {};
+  uniqueTags = [];
+  componentOutputs = {};
+  // Graph modal fields
+  showGraphModal = false;
+  activeGraphUrl = '';
+  activeGraphName = '';
+  // Playback trend graph fields
+  showTrendGraph = false;
+  isPlaying = false;
+  tickCount = 0;
+  simulationHistory = [];
+  svgPath = '';
+  svgAreaPath = '';
+  playbackInterval;
+  constructor(hmiService, gaugesManager, testerService, projectService) {
+    this.hmiService = hmiService;
+    this.gaugesManager = gaugesManager;
+    this.testerService = testerService;
+    this.projectService = projectService;
+  }
+  ngOnInit() {
+    this.testerService.change.subscribe(isOpen => {
+      this.show = isOpen;
+      if (isOpen) {
+        this.calculateSimulations();
+        this.applyPointersToDom();
+      } else {
+        this.stopPlayback();
+      }
+    });
+    this.gaugesManager.onevent.subscribe(event => {
+      if (event.dbg) {
+        this.addOutput(event.dbg);
+      }
+    });
+  }
+  ngOnDestroy() {
+    this.stopPlayback();
+  }
+  setSignal(sig) {
+    this.hmiService.setSignalValue(sig);
+    this.addOutput(' > ' + sig.source + ' - ' + sig.name + ' = ' + sig.value);
+  }
+  setSignals(items) {
+    this.items = items;
+  }
+  setViewItems(items) {
+    this.stopPlayback();
+    this.showTrendGraph = false;
+    this.tickCount = 0;
+    this.simulationHistory = [];
+    this.svgPath = '';
+    this.svgAreaPath = '';
+    this.viewItems = items;
+    this.uniqueTags = [];
+    this.tagInputs = {};
+    this.componentOutputs = {};
+    const tagsSet = new Set();
+    // Parse all items in the view
+    Object.values(this.viewItems).forEach(item => {
+      if (item.property) {
+        const activeScript = this.resolveActiveScript(item);
+        if (activeScript) {
+          const regex = /getTag\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
+          let match;
+          while ((match = regex.exec(activeScript)) !== null) {
+            tagsSet.add(match[1]);
+          }
+        }
+      }
+    });
+    this.uniqueTags = Array.from(tagsSet);
+    // Fetch current values of each tag
+    this.uniqueTags.forEach(tag => {
+      this.tagInputs[tag] = this.getTagValue(tag);
+    });
+    this.calculateSimulations();
+    this.applyPointersToDom();
+  }
+  applyPointersToDom() {
+    setTimeout(() => {
+      Object.values(this.viewItems).forEach(item => {
+        if (item.property && item.property.graph) {
+          const element = document.getElementById(item.id);
+          if (element) {
+            element.style.cursor = 'pointer';
+          }
+        }
+      });
+    }, 300);
+  }
+  getTagValue(tagName) {
+    const devices = Object.values(this.projectService.getDevices());
+    for (const device of devices) {
+      if (device.tags) {
+        for (const tag of Object.values(device.tags)) {
+          if (tag.name === tagName || tag.id === tagName) {
+            const valObj = this.hmiService.variables[tag.id];
+            const val = valObj ? valObj.value : tag.value || 0;
+            return isNaN(Number(val)) ? 0 : Number(val);
+          }
+        }
+      }
+    }
+    return 0;
+  }
+  onTagValueChange(tagName, value) {
+    this.tagInputs[tagName] = isNaN(Number(value)) ? 0 : Number(value);
+    this.calculateSimulations();
+    if (this.showTrendGraph) {
+      // Plot manual changes onto the trend graph too
+      this.addTrendPoint();
+    }
+  }
+  resolveActiveScript(item) {
+    if (!item || !item.property) return '';
+    // If there's a linked global script, fetch it
+    if (item.property.linkedScriptId) {
+      const scripts = this.projectService.getScripts();
+      const linked = scripts.find(s => s.id === item.property.linkedScriptId);
+      if (linked && linked.code) {
+        return linked.code;
+      }
+    }
+    // Otherwise fallback to local script blocks
+    const simType = item.property.selectedSimulationType || 'operation';
+    if (simType === 'operation') {
+      return item.property.operationScript || item.property.logicScript || '';
+    } else if (simType === 'degradation') {
+      return item.property.degradationScript || '';
+    } else if (simType === 'prediction') {
+      return item.property.predictionScript || '';
+    }
+    return '';
+  }
+  calculateSimulations() {
+    this.componentOutputs = {};
+    Object.values(this.viewItems).forEach(item => {
+      if (item.property) {
+        const activeScript = this.resolveActiveScript(item);
+        if (activeScript) {
+          try {
+            let resultValue = '';
+            const context = {
+              getTag: name => {
+                return this.tagInputs[name] !== undefined ? this.tagInputs[name] : 0;
+              },
+              setResult: val => {
+                resultValue = String(val);
+              }
+            };
+            const runScript = new Function('getTag', 'setResult', 'make', 'model', 'dataSheet', activeScript);
+            runScript(context.getTag, context.setResult, item.property.make, item.property.model, item.property.dataSheet);
+            this.componentOutputs[item.id] = {
+              name: item.name || item.id,
+              type: item.type,
+              result: resultValue || 'No output set'
+            };
+            this.updateDomTooltip(item.id, resultValue || 'No output set');
+          } catch (err) {
+            this.componentOutputs[item.id] = {
+              name: item.name || item.id,
+              type: item.type,
+              result: 'Error: ' + err.message
+            };
+            this.updateDomTooltip(item.id, 'Error executing simulation');
+          }
+        }
+      }
+    });
+  }
+  updateDomTooltip(itemId, tooltipText) {
+    const element = document.getElementById(itemId);
+    if (element) {
+      element.setAttribute('title', tooltipText);
+      let titleEl = element.querySelector('title');
+      if (!titleEl) {
+        titleEl = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+        element.appendChild(titleEl);
+      }
+      titleEl.textContent = tooltipText;
+    }
+  }
+  hasGraph(itemId) {
+    const item = this.viewItems[itemId];
+    return !!(item && item.property && item.property.graph);
+  }
+  showGraphForId(itemId) {
+    const item = this.viewItems[itemId];
+    if (item && item.property && item.property.graph) {
+      this.activeGraphUrl = item.property.graph;
+      this.activeGraphName = item.name || item.id;
+      this.showGraphModal = true;
+    }
+  }
+  closeGraphModal() {
+    this.showGraphModal = false;
+    this.activeGraphUrl = '';
+    this.activeGraphName = '';
+  }
+  // Playback trend line logic
+  onToggleTrendGraph() {
+    if (!this.showTrendGraph) {
+      this.stopPlayback();
+    } else {
+      this.resetSimulation();
+    }
+  }
+  togglePlayback() {
+    if (this.isPlaying) {
+      this.stopPlayback();
+    } else {
+      this.isPlaying = true;
+      this.playbackInterval = setInterval(() => {
+        this.runSimulationTick();
+      }, 1000);
+    }
+  }
+  stopPlayback() {
+    this.isPlaying = false;
+    if (this.playbackInterval) {
+      clearInterval(this.playbackInterval);
+      this.playbackInterval = null;
+    }
+  }
+  resetSimulation() {
+    this.stopPlayback();
+    this.tickCount = 0;
+    this.simulationHistory = [];
+    this.svgPath = '';
+    this.svgAreaPath = '';
+    // Restore start variables
+    this.uniqueTags.forEach(tag => {
+      this.tagInputs[tag] = this.getTagValue(tag);
+    });
+    this.calculateSimulations();
+  }
+  runSimulationTick() {
+    this.tickCount++;
+    // Advance simulation variables dynamically
+    Object.keys(this.tagInputs).forEach(tag => {
+      let base = this.tagInputs[tag] || 0;
+      // Special continuously increasing variables
+      if (tag === 'RunHours' || tag.toLowerCase().includes('time')) {
+        this.tagInputs[tag] = base + 100;
+      } else if (tag === 'StartCycles') {
+        this.tagInputs[tag] = base + 25;
+      }
+      // General fluctuating variables (Current, Flow, Level, Temp, etc)
+      else {
+        // If base is 0, give it a small starting kick so it can fluctuate
+        if (base === 0) {
+          if (tag.toLowerCase().includes('level') || tag.toLowerCase().includes('percent')) base = 50;else if (tag.toLowerCase().includes('flow')) base = 100;else if (tag.toLowerCase().includes('current')) base = 10;else base = 20;
+        }
+        // Add +/- 5% noise
+        const noise = (Math.random() - 0.5) * (base * 0.1 + 1);
+        this.tagInputs[tag] = Math.max(0, parseFloat((base + noise).toFixed(2)));
+      }
+    });
+    this.calculateSimulations();
+    this.addTrendPoint();
+  }
+  addTrendPoint() {
+    const outputs = Object.values(this.componentOutputs);
+    if (outputs.length > 0) {
+      const val = this.extractNumericValue(outputs[0].result);
+      this.simulationHistory.push({
+        value: val,
+        label: `Tick ${this.tickCount}`
+      });
+      // Keep the last 15 ticks for readability
+      if (this.simulationHistory.length > 15) {
+        this.simulationHistory.shift();
+      }
+      this.generateSvgPath();
+    }
+  }
+  extractNumericValue(resultStr) {
+    if (!resultStr) return 0;
+    // 1. Check percentage value
+    const matchPercent = resultStr.match(/(\d+(?:\.\d+)?)\s*%/);
+    if (matchPercent) {
+      return parseFloat(matchPercent[1]);
+    }
+    // 2. Check fractional health score out of 100
+    const matchSlash = resultStr.match(/(\d+(?:\.\d+)?)\s*\/\s*100/);
+    if (matchSlash) {
+      return parseFloat(matchSlash[1]);
+    }
+    // 3. Check specific efficiency term
+    const matchEff = resultStr.match(/Efficiency:\s*(\d+(?:\.\d+)?)/i);
+    if (matchEff) {
+      return parseFloat(matchEff[1]);
+    }
+    // 4. Default to first decimal or integer match in string
+    const matchNum = resultStr.match(/(\d+(?:\.\d+)?)/);
+    if (matchNum) {
+      return parseFloat(matchNum[1]);
+    }
+    return 0;
+  }
+  generateSvgPath() {
+    if (this.simulationHistory.length < 2) {
+      this.svgPath = '';
+      this.svgAreaPath = '';
+      return;
+    }
+    const width = 260; // Chart width (padding from x=30 to x=290)
+    const height = 110; // Chart height (padding from y=20 to y=130)
+    const xOffset = 30;
+    const yOffset = 130; // 0 baseline is at y=130
+    const maxX = this.simulationHistory.length - 1;
+    let minY = 0;
+    let maxY = 100; // default clamp top
+    // Dynamically scale if values exceed 100
+    this.simulationHistory.forEach(pt => {
+      if (pt.value > maxY) {
+        maxY = pt.value;
+      }
+    });
+    const pointsStr = this.simulationHistory.map((pt, index) => {
+      const x = xOffset + index / maxX * width;
+      const ratio = (pt.value - minY) / (maxY - minY || 1);
+      const y = yOffset - ratio * height;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    this.svgPath = `M ${pointsStr.join(' L ')}`;
+    // Close area path along baseline
+    const firstX = xOffset;
+    const lastX = xOffset + maxX / maxX * width;
+    this.svgAreaPath = `${this.svgPath} L ${lastX.toFixed(1)},${yOffset} L ${firstX.toFixed(1)},${yOffset} Z`;
+  }
+  addOutput(item) {
+    this.output.unshift(item);
+  }
+  close() {
+    this.testerService.toggle(false);
+  }
+  static ctorParameters = () => [{
+    type: _services_hmi_service__WEBPACK_IMPORTED_MODULE_3__.HmiService
+  }, {
+    type: _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_2__.GaugesManager
+  }, {
+    type: _tester_tester_service__WEBPACK_IMPORTED_MODULE_4__.TesterService
+  }, {
+    type: _services_project_service__WEBPACK_IMPORTED_MODULE_5__.ProjectService
+  }];
+};
+SimulatorComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_6__.Component)({
+  selector: 'app-simulator',
+  template: _simulator_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
+  styles: [(_simulator_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default())]
+}), __metadata("design:paramtypes", [_services_hmi_service__WEBPACK_IMPORTED_MODULE_3__.HmiService, _gauges_gauges_component__WEBPACK_IMPORTED_MODULE_2__.GaugesManager, _tester_tester_service__WEBPACK_IMPORTED_MODULE_4__.TesterService, _services_project_service__WEBPACK_IMPORTED_MODULE_5__.ProjectService])], SimulatorComponent);
+
+
+/***/ }),
+
 /***/ 54442:
 /*!********************************************!*\
   !*** ./src/app/tester/tester.component.ts ***!
@@ -58622,6 +59551,253 @@ module.exports = ___CSS_LOADER_EXPORT___.toString();
 
 /***/ }),
 
+/***/ 85556:
+/*!****************************************************************************************!*\
+  !*** ./src/app/fuxa-view/prediction-dialog/prediction-dialog.component.css?ngResource ***!
+  \****************************************************************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+// Imports
+var ___CSS_LOADER_API_SOURCEMAP_IMPORT___ = __webpack_require__(/*! ../../../../node_modules/css-loader/dist/runtime/sourceMaps.js */ 92487);
+var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(/*! ../../../../node_modules/css-loader/dist/runtime/api.js */ 31386);
+var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_SOURCEMAP_IMPORT___);
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, `.prediction-dialog-container {
+    width: 100%;
+    position: relative;
+    color: #e0e0e0;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    h1 {
+        margin: 0;
+        font-size: 1.15em;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .close-icon {
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.5);
+        transition: color 0.15s;
+
+        &:hover {
+            color: #fff;
+        }
+    }
+}
+
+.dialog-body {
+    padding: 20px 24px;
+    max-height: 420px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Asset Info Card */
+.asset-info-card {
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    margin-bottom: 20px;
+    border-left: 3px solid #448aff;
+
+    &.empty {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.4);
+        font-style: italic;
+        font-size: 0.9em;
+        border-left-color: rgba(255, 255, 255, 0.15);
+
+        .info-icon {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+        }
+    }
+}
+
+.asset-info-row {
+    display: flex;
+    gap: 32px;
+}
+
+.asset-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .asset-label {
+        font-size: 0.72em;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .asset-value {
+        font-size: 1.05em;
+        font-weight: 600;
+        color: #448aff;
+    }
+}
+
+/* Graph Card */
+.graph-card {
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    text-align: center;
+
+    .graph-label {
+        font-size: 0.8em;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 10px;
+        text-align: left;
+    }
+
+    .graph-image {
+        max-width: 100%;
+        max-height: 200px;
+        display: block;
+        margin: 0 auto;
+        object-fit: contain;
+        border-radius: 4px;
+    }
+}
+
+/* Parameters Section */
+.params-section {
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.no-tags-msg {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.85em;
+    padding: 10px 0;
+
+    code {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 1px 4px;
+        border-radius: 3px;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 0.9em;
+        color: #5bb5f5;
+    }
+}
+
+.param-field {
+    margin-bottom: 16px;
+}
+
+.param-label {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+}
+
+.param-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #e0e0e0;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    box-sizing: border-box;
+
+    &:focus {
+        border-color: #448aff;
+        background: rgba(68, 138, 255, 0.06);
+    }
+
+    &:hover:not(:focus) {
+        border-color: rgba(255, 255, 255, 0.25);
+    }
+}
+
+.domain-select {
+    width: 100%;
+}
+
+/* Result Card */
+.result-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(68, 138, 255, 0.25);
+    background: rgba(68, 138, 255, 0.06);
+
+    .result-icon {
+        color: #448aff;
+        margin-top: 2px;
+    }
+
+    .result-label {
+        font-size: 0.72em;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 4px;
+    }
+
+    .result-value {
+        font-size: 1.05em;
+        font-weight: 500;
+        color: #e0e0e0;
+        line-height: 1.4;
+    }
+}
+
+/* Dialog Actions */
+.dialog-action {
+    padding: 12px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInByZWRpY3Rpb24tZGlhbG9nLmNvbXBvbmVudC5jc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7SUFDSSxXQUFXO0lBQ1gsa0JBQWtCO0lBQ2xCLGNBQWM7QUFDbEI7O0FBRUE7SUFDSSxhQUFhO0lBQ2IsbUJBQW1CO0lBQ25CLDhCQUE4QjtJQUM5Qix1QkFBdUI7SUFDdkIsa0RBQWtEOztJQUVsRDtRQUNJLFNBQVM7UUFDVCxpQkFBaUI7UUFDakIsZ0JBQWdCO1FBQ2hCLFdBQVc7SUFDZjs7SUFFQTtRQUNJLGVBQWU7UUFDZiwrQkFBK0I7UUFDL0IsdUJBQXVCOztRQUV2QjtZQUNJLFdBQVc7UUFDZjtJQUNKO0FBQ0o7O0FBRUE7SUFDSSxrQkFBa0I7SUFDbEIsaUJBQWlCO0lBQ2pCLGdCQUFnQjtJQUNoQixrQkFBa0I7QUFDdEI7O0FBRUEsb0JBQW9CO0FBQ3BCO0lBQ0ksa0JBQWtCO0lBQ2xCLGtCQUFrQjtJQUNsQiwyQ0FBMkM7SUFDM0MscUNBQXFDO0lBQ3JDLG1CQUFtQjtJQUNuQiw4QkFBOEI7O0lBRTlCO1FBQ0ksYUFBYTtRQUNiLG1CQUFtQjtRQUNuQixRQUFRO1FBQ1IsK0JBQStCO1FBQy9CLGtCQUFrQjtRQUNsQixnQkFBZ0I7UUFDaEIsNENBQTRDOztRQUU1QztZQUNJLGVBQWU7WUFDZixXQUFXO1lBQ1gsWUFBWTtRQUNoQjtJQUNKO0FBQ0o7O0FBRUE7SUFDSSxhQUFhO0lBQ2IsU0FBUztBQUNiOztBQUVBO0lBQ0ksYUFBYTtJQUNiLHNCQUFzQjtJQUN0QixRQUFROztJQUVSO1FBQ0ksaUJBQWlCO1FBQ2pCLHlCQUF5QjtRQUN6QixxQkFBcUI7UUFDckIsK0JBQStCO0lBQ25DOztJQUVBO1FBQ0ksaUJBQWlCO1FBQ2pCLGdCQUFnQjtRQUNoQixjQUFjO0lBQ2xCO0FBQ0o7O0FBRUEsZUFBZTtBQUNmO0lBQ0ksbUJBQW1CO0lBQ25CLDJDQUEyQztJQUMzQyxrQkFBa0I7SUFDbEIsYUFBYTtJQUNiLHFDQUFxQztJQUNyQyxrQkFBa0I7O0lBRWxCO1FBQ0ksZ0JBQWdCO1FBQ2hCLGdCQUFnQjtRQUNoQiwrQkFBK0I7UUFDL0IsbUJBQW1CO1FBQ25CLGdCQUFnQjtJQUNwQjs7SUFFQTtRQUNJLGVBQWU7UUFDZixpQkFBaUI7UUFDakIsY0FBYztRQUNkLGNBQWM7UUFDZCxtQkFBbUI7UUFDbkIsa0JBQWtCO0lBQ3RCO0FBQ0o7O0FBRUEsdUJBQXVCO0FBQ3ZCO0lBQ0ksbUJBQW1CO0FBQ3ZCOztBQUVBO0lBQ0ksaUJBQWlCO0lBQ2pCLGdCQUFnQjtJQUNoQiwrQkFBK0I7SUFDL0IsbUJBQW1CO0lBQ25CLG1CQUFtQjtJQUNuQixrREFBa0Q7QUFDdEQ7O0FBRUE7SUFDSSxhQUFhO0lBQ2IsbUJBQW1CO0lBQ25CLFFBQVE7SUFDUixrQkFBa0I7SUFDbEIsZ0NBQWdDO0lBQ2hDLGlCQUFpQjtJQUNqQixlQUFlOztJQUVmO1FBQ0kscUNBQXFDO1FBQ3JDLGdCQUFnQjtRQUNoQixrQkFBa0I7UUFDbEIscUNBQXFDO1FBQ3JDLGdCQUFnQjtRQUNoQixjQUFjO0lBQ2xCO0FBQ0o7O0FBRUE7SUFDSSxtQkFBbUI7QUFDdkI7O0FBRUE7SUFDSSxjQUFjO0lBQ2QsaUJBQWlCO0lBQ2pCLGdCQUFnQjtJQUNoQixnQ0FBZ0M7SUFDaEMsa0JBQWtCO0lBQ2xCLHFCQUFxQjtBQUN6Qjs7QUFFQTtJQUNJLFdBQVc7SUFDWCxrQkFBa0I7SUFDbEIsMkNBQTJDO0lBQzNDLGtCQUFrQjtJQUNsQixxQ0FBcUM7SUFDckMsY0FBYztJQUNkLGVBQWU7SUFDZixvQkFBb0I7SUFDcEIsYUFBYTtJQUNiLDhDQUE4QztJQUM5QyxzQkFBc0I7O0lBRXRCO1FBQ0kscUJBQXFCO1FBQ3JCLG9DQUFvQztJQUN4Qzs7SUFFQTtRQUNJLHVDQUF1QztJQUMzQztBQUNKOztBQUVBO0lBQ0ksV0FBVztBQUNmOztBQUVBLGdCQUFnQjtBQUNoQjtJQUNJLGFBQWE7SUFDYix1QkFBdUI7SUFDdkIsU0FBUztJQUNULGdCQUFnQjtJQUNoQixrQkFBa0I7SUFDbEIsa0JBQWtCO0lBQ2xCLDBDQUEwQztJQUMxQyxvQ0FBb0M7O0lBRXBDO1FBQ0ksY0FBYztRQUNkLGVBQWU7SUFDbkI7O0lBRUE7UUFDSSxpQkFBaUI7UUFDakIseUJBQXlCO1FBQ3pCLHFCQUFxQjtRQUNyQiwrQkFBK0I7UUFDL0Isa0JBQWtCO0lBQ3RCOztJQUVBO1FBQ0ksaUJBQWlCO1FBQ2pCLGdCQUFnQjtRQUNoQixjQUFjO1FBQ2QsZ0JBQWdCO0lBQ3BCO0FBQ0o7O0FBRUEsbUJBQW1CO0FBQ25CO0lBQ0ksa0JBQWtCO0lBQ2xCLCtDQUErQztJQUMvQyxhQUFhO0lBQ2IseUJBQXlCO0lBQ3pCLFNBQVM7QUFDYiIsImZpbGUiOiJwcmVkaWN0aW9uLWRpYWxvZy5jb21wb25lbnQuY3NzIiwic291cmNlc0NvbnRlbnQiOlsiLnByZWRpY3Rpb24tZGlhbG9nLWNvbnRhaW5lciB7XG4gICAgd2lkdGg6IDEwMCU7XG4gICAgcG9zaXRpb246IHJlbGF0aXZlO1xuICAgIGNvbG9yOiAjZTBlMGUwO1xufVxuXG4uZGlhbG9nLWhlYWRlciB7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcbiAgICBwYWRkaW5nOiAxNnB4IDIwcHggMTJweDtcbiAgICBib3JkZXItYm90dG9tOiAxcHggc29saWQgcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA4KTtcblxuICAgIGgxIHtcbiAgICAgICAgbWFyZ2luOiAwO1xuICAgICAgICBmb250LXNpemU6IDEuMTVlbTtcbiAgICAgICAgZm9udC13ZWlnaHQ6IDYwMDtcbiAgICAgICAgY29sb3I6ICNmZmY7XG4gICAgfVxuXG4gICAgLmNsb3NlLWljb24ge1xuICAgICAgICBjdXJzb3I6IHBvaW50ZXI7XG4gICAgICAgIGNvbG9yOiByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuNSk7XG4gICAgICAgIHRyYW5zaXRpb246IGNvbG9yIDAuMTVzO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgICAgY29sb3I6ICNmZmY7XG4gICAgICAgIH1cbiAgICB9XG59XG5cbi5kaWFsb2ctYm9keSB7XG4gICAgcGFkZGluZzogMjBweCAyNHB4O1xuICAgIG1heC1oZWlnaHQ6IDQyMHB4O1xuICAgIG92ZXJmbG93LXk6IGF1dG87XG4gICAgb3ZlcmZsb3cteDogaGlkZGVuO1xufVxuXG4vKiBBc3NldCBJbmZvIENhcmQgKi9cbi5hc3NldC1pbmZvLWNhcmQge1xuICAgIHBhZGRpbmc6IDE0cHggMTZweDtcbiAgICBib3JkZXItcmFkaXVzOiA4cHg7XG4gICAgYm9yZGVyOiAxcHggc29saWQgcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA4KTtcbiAgICBiYWNrZ3JvdW5kOiByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMDQpO1xuICAgIG1hcmdpbi1ib3R0b206IDIwcHg7XG4gICAgYm9yZGVyLWxlZnQ6IDNweCBzb2xpZCAjNDQ4YWZmO1xuXG4gICAgJi5lbXB0eSB7XG4gICAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgICAgIGdhcDogOHB4O1xuICAgICAgICBjb2xvcjogcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjQpO1xuICAgICAgICBmb250LXN0eWxlOiBpdGFsaWM7XG4gICAgICAgIGZvbnQtc2l6ZTogMC45ZW07XG4gICAgICAgIGJvcmRlci1sZWZ0LWNvbG9yOiByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMTUpO1xuXG4gICAgICAgIC5pbmZvLWljb24ge1xuICAgICAgICAgICAgZm9udC1zaXplOiAxOHB4O1xuICAgICAgICAgICAgd2lkdGg6IDE4cHg7XG4gICAgICAgICAgICBoZWlnaHQ6IDE4cHg7XG4gICAgICAgIH1cbiAgICB9XG59XG5cbi5hc3NldC1pbmZvLXJvdyB7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBnYXA6IDMycHg7XG59XG5cbi5hc3NldC1maWVsZCB7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICAgIGdhcDogMnB4O1xuXG4gICAgLmFzc2V0LWxhYmVsIHtcbiAgICAgICAgZm9udC1zaXplOiAwLjcyZW07XG4gICAgICAgIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7XG4gICAgICAgIGxldHRlci1zcGFjaW5nOiAwLjVweDtcbiAgICAgICAgY29sb3I6IHJnYmEoMjU1LCAyNTUsIDI1NSwgMC40KTtcbiAgICB9XG5cbiAgICAuYXNzZXQtdmFsdWUge1xuICAgICAgICBmb250LXNpemU6IDEuMDVlbTtcbiAgICAgICAgZm9udC13ZWlnaHQ6IDYwMDtcbiAgICAgICAgY29sb3I6ICM0NDhhZmY7XG4gICAgfVxufVxuXG4vKiBHcmFwaCBDYXJkICovXG4uZ3JhcGgtY2FyZCB7XG4gICAgbWFyZ2luLWJvdHRvbTogMjBweDtcbiAgICBib3JkZXI6IDFweCBzb2xpZCByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMDgpO1xuICAgIGJvcmRlci1yYWRpdXM6IDhweDtcbiAgICBwYWRkaW5nOiAxMnB4O1xuICAgIGJhY2tncm91bmQ6IHJnYmEoMjU1LCAyNTUsIDI1NSwgMC4wMik7XG4gICAgdGV4dC1hbGlnbjogY2VudGVyO1xuXG4gICAgLmdyYXBoLWxhYmVsIHtcbiAgICAgICAgZm9udC1zaXplOiAwLjhlbTtcbiAgICAgICAgZm9udC13ZWlnaHQ6IDUwMDtcbiAgICAgICAgY29sb3I6IHJnYmEoMjU1LCAyNTUsIDI1NSwgMC41KTtcbiAgICAgICAgbWFyZ2luLWJvdHRvbTogMTBweDtcbiAgICAgICAgdGV4dC1hbGlnbjogbGVmdDtcbiAgICB9XG5cbiAgICAuZ3JhcGgtaW1hZ2Uge1xuICAgICAgICBtYXgtd2lkdGg6IDEwMCU7XG4gICAgICAgIG1heC1oZWlnaHQ6IDIwMHB4O1xuICAgICAgICBkaXNwbGF5OiBibG9jaztcbiAgICAgICAgbWFyZ2luOiAwIGF1dG87XG4gICAgICAgIG9iamVjdC1maXQ6IGNvbnRhaW47XG4gICAgICAgIGJvcmRlci1yYWRpdXM6IDRweDtcbiAgICB9XG59XG5cbi8qIFBhcmFtZXRlcnMgU2VjdGlvbiAqL1xuLnBhcmFtcy1zZWN0aW9uIHtcbiAgICBtYXJnaW4tYm90dG9tOiAxNnB4O1xufVxuXG4uc2VjdGlvbi10aXRsZSB7XG4gICAgZm9udC1zaXplOiAwLjg1ZW07XG4gICAgZm9udC13ZWlnaHQ6IDYwMDtcbiAgICBjb2xvcjogcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjcpO1xuICAgIG1hcmdpbi1ib3R0b206IDE0cHg7XG4gICAgcGFkZGluZy1ib3R0b206IDZweDtcbiAgICBib3JkZXItYm90dG9tOiAxcHggc29saWQgcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA2KTtcbn1cblxuLm5vLXRhZ3MtbXNnIHtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgZ2FwOiA4cHg7XG4gICAgZm9udC1zdHlsZTogaXRhbGljO1xuICAgIGNvbG9yOiByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMzUpO1xuICAgIGZvbnQtc2l6ZTogMC44NWVtO1xuICAgIHBhZGRpbmc6IDEwcHggMDtcblxuICAgIGNvZGUge1xuICAgICAgICBiYWNrZ3JvdW5kOiByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMDgpO1xuICAgICAgICBwYWRkaW5nOiAxcHggNHB4O1xuICAgICAgICBib3JkZXItcmFkaXVzOiAzcHg7XG4gICAgICAgIGZvbnQtZmFtaWx5OiAnUm9ib3RvIE1vbm8nLCBtb25vc3BhY2U7XG4gICAgICAgIGZvbnQtc2l6ZTogMC45ZW07XG4gICAgICAgIGNvbG9yOiAjNWJiNWY1O1xuICAgIH1cbn1cblxuLnBhcmFtLWZpZWxkIHtcbiAgICBtYXJnaW4tYm90dG9tOiAxNnB4O1xufVxuXG4ucGFyYW0tbGFiZWwge1xuICAgIGRpc3BsYXk6IGJsb2NrO1xuICAgIGZvbnQtc2l6ZTogMC43OGVtO1xuICAgIGZvbnQtd2VpZ2h0OiA1MDA7XG4gICAgY29sb3I6IHJnYmEoMjU1LCAyNTUsIDI1NSwgMC41NSk7XG4gICAgbWFyZ2luLWJvdHRvbTogNnB4O1xuICAgIGxldHRlci1zcGFjaW5nOiAwLjJweDtcbn1cblxuLnBhcmFtLWlucHV0IHtcbiAgICB3aWR0aDogMTAwJTtcbiAgICBwYWRkaW5nOiAxMHB4IDEycHg7XG4gICAgYm9yZGVyOiAxcHggc29saWQgcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjE1KTtcbiAgICBib3JkZXItcmFkaXVzOiA2cHg7XG4gICAgYmFja2dyb3VuZDogcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA2KTtcbiAgICBjb2xvcjogI2UwZTBlMDtcbiAgICBmb250LXNpemU6IDE0cHg7XG4gICAgZm9udC1mYW1pbHk6IGluaGVyaXQ7XG4gICAgb3V0bGluZTogbm9uZTtcbiAgICB0cmFuc2l0aW9uOiBib3JkZXItY29sb3IgMC4ycywgYmFja2dyb3VuZCAwLjJzO1xuICAgIGJveC1zaXppbmc6IGJvcmRlci1ib3g7XG5cbiAgICAmOmZvY3VzIHtcbiAgICAgICAgYm9yZGVyLWNvbG9yOiAjNDQ4YWZmO1xuICAgICAgICBiYWNrZ3JvdW5kOiByZ2JhKDY4LCAxMzgsIDI1NSwgMC4wNik7XG4gICAgfVxuXG4gICAgJjpob3Zlcjpub3QoOmZvY3VzKSB7XG4gICAgICAgIGJvcmRlci1jb2xvcjogcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjI1KTtcbiAgICB9XG59XG5cbi5kb21haW4tc2VsZWN0IHtcbiAgICB3aWR0aDogMTAwJTtcbn1cblxuLyogUmVzdWx0IENhcmQgKi9cbi5yZXN1bHQtY2FyZCB7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBhbGlnbi1pdGVtczogZmxleC1zdGFydDtcbiAgICBnYXA6IDEycHg7XG4gICAgbWFyZ2luLXRvcDogMjBweDtcbiAgICBwYWRkaW5nOiAxNHB4IDE2cHg7XG4gICAgYm9yZGVyLXJhZGl1czogOHB4O1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHJnYmEoNjgsIDEzOCwgMjU1LCAwLjI1KTtcbiAgICBiYWNrZ3JvdW5kOiByZ2JhKDY4LCAxMzgsIDI1NSwgMC4wNik7XG5cbiAgICAucmVzdWx0LWljb24ge1xuICAgICAgICBjb2xvcjogIzQ0OGFmZjtcbiAgICAgICAgbWFyZ2luLXRvcDogMnB4O1xuICAgIH1cblxuICAgIC5yZXN1bHQtbGFiZWwge1xuICAgICAgICBmb250LXNpemU6IDAuNzJlbTtcbiAgICAgICAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTtcbiAgICAgICAgbGV0dGVyLXNwYWNpbmc6IDAuNXB4O1xuICAgICAgICBjb2xvcjogcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjQpO1xuICAgICAgICBtYXJnaW4tYm90dG9tOiA0cHg7XG4gICAgfVxuXG4gICAgLnJlc3VsdC12YWx1ZSB7XG4gICAgICAgIGZvbnQtc2l6ZTogMS4wNWVtO1xuICAgICAgICBmb250LXdlaWdodDogNTAwO1xuICAgICAgICBjb2xvcjogI2UwZTBlMDtcbiAgICAgICAgbGluZS1oZWlnaHQ6IDEuNDtcbiAgICB9XG59XG5cbi8qIERpYWxvZyBBY3Rpb25zICovXG4uZGlhbG9nLWFjdGlvbiB7XG4gICAgcGFkZGluZzogMTJweCAyMHB4O1xuICAgIGJvcmRlci10b3A6IDFweCBzb2xpZCByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMDgpO1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAganVzdGlmeS1jb250ZW50OiBmbGV4LWVuZDtcbiAgICBnYXA6IDEwcHg7XG59XG4iXX0= */`, "",{"version":3,"sources":["webpack://./src/app/fuxa-view/prediction-dialog/prediction-dialog.component.css"],"names":[],"mappings":"AAAA;IACI,WAAW;IACX,kBAAkB;IAClB,cAAc;AAClB;;AAEA;IACI,aAAa;IACb,mBAAmB;IACnB,8BAA8B;IAC9B,uBAAuB;IACvB,kDAAkD;;IAElD;QACI,SAAS;QACT,iBAAiB;QACjB,gBAAgB;QAChB,WAAW;IACf;;IAEA;QACI,eAAe;QACf,+BAA+B;QAC/B,uBAAuB;;QAEvB;YACI,WAAW;QACf;IACJ;AACJ;;AAEA;IACI,kBAAkB;IAClB,iBAAiB;IACjB,gBAAgB;IAChB,kBAAkB;AACtB;;AAEA,oBAAoB;AACpB;IACI,kBAAkB;IAClB,kBAAkB;IAClB,2CAA2C;IAC3C,qCAAqC;IACrC,mBAAmB;IACnB,8BAA8B;;IAE9B;QACI,aAAa;QACb,mBAAmB;QACnB,QAAQ;QACR,+BAA+B;QAC/B,kBAAkB;QAClB,gBAAgB;QAChB,4CAA4C;;QAE5C;YACI,eAAe;YACf,WAAW;YACX,YAAY;QAChB;IACJ;AACJ;;AAEA;IACI,aAAa;IACb,SAAS;AACb;;AAEA;IACI,aAAa;IACb,sBAAsB;IACtB,QAAQ;;IAER;QACI,iBAAiB;QACjB,yBAAyB;QACzB,qBAAqB;QACrB,+BAA+B;IACnC;;IAEA;QACI,iBAAiB;QACjB,gBAAgB;QAChB,cAAc;IAClB;AACJ;;AAEA,eAAe;AACf;IACI,mBAAmB;IACnB,2CAA2C;IAC3C,kBAAkB;IAClB,aAAa;IACb,qCAAqC;IACrC,kBAAkB;;IAElB;QACI,gBAAgB;QAChB,gBAAgB;QAChB,+BAA+B;QAC/B,mBAAmB;QACnB,gBAAgB;IACpB;;IAEA;QACI,eAAe;QACf,iBAAiB;QACjB,cAAc;QACd,cAAc;QACd,mBAAmB;QACnB,kBAAkB;IACtB;AACJ;;AAEA,uBAAuB;AACvB;IACI,mBAAmB;AACvB;;AAEA;IACI,iBAAiB;IACjB,gBAAgB;IAChB,+BAA+B;IAC/B,mBAAmB;IACnB,mBAAmB;IACnB,kDAAkD;AACtD;;AAEA;IACI,aAAa;IACb,mBAAmB;IACnB,QAAQ;IACR,kBAAkB;IAClB,gCAAgC;IAChC,iBAAiB;IACjB,eAAe;;IAEf;QACI,qCAAqC;QACrC,gBAAgB;QAChB,kBAAkB;QAClB,qCAAqC;QACrC,gBAAgB;QAChB,cAAc;IAClB;AACJ;;AAEA;IACI,mBAAmB;AACvB;;AAEA;IACI,cAAc;IACd,iBAAiB;IACjB,gBAAgB;IAChB,gCAAgC;IAChC,kBAAkB;IAClB,qBAAqB;AACzB;;AAEA;IACI,WAAW;IACX,kBAAkB;IAClB,2CAA2C;IAC3C,kBAAkB;IAClB,qCAAqC;IACrC,cAAc;IACd,eAAe;IACf,oBAAoB;IACpB,aAAa;IACb,8CAA8C;IAC9C,sBAAsB;;IAEtB;QACI,qBAAqB;QACrB,oCAAoC;IACxC;;IAEA;QACI,uCAAuC;IAC3C;AACJ;;AAEA;IACI,WAAW;AACf;;AAEA,gBAAgB;AAChB;IACI,aAAa;IACb,uBAAuB;IACvB,SAAS;IACT,gBAAgB;IAChB,kBAAkB;IAClB,kBAAkB;IAClB,0CAA0C;IAC1C,oCAAoC;;IAEpC;QACI,cAAc;QACd,eAAe;IACnB;;IAEA;QACI,iBAAiB;QACjB,yBAAyB;QACzB,qBAAqB;QACrB,+BAA+B;QAC/B,kBAAkB;IACtB;;IAEA;QACI,iBAAiB;QACjB,gBAAgB;QAChB,cAAc;QACd,gBAAgB;IACpB;AACJ;;AAEA,mBAAmB;AACnB;IACI,kBAAkB;IAClB,+CAA+C;IAC/C,aAAa;IACb,yBAAyB;IACzB,SAAS;AACb;;AAEA,wiSAAwiS","sourcesContent":[".prediction-dialog-container {\n    width: 100%;\n    position: relative;\n    color: #e0e0e0;\n}\n\n.dialog-header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    padding: 16px 20px 12px;\n    border-bottom: 1px solid rgba(255, 255, 255, 0.08);\n\n    h1 {\n        margin: 0;\n        font-size: 1.15em;\n        font-weight: 600;\n        color: #fff;\n    }\n\n    .close-icon {\n        cursor: pointer;\n        color: rgba(255, 255, 255, 0.5);\n        transition: color 0.15s;\n\n        &:hover {\n            color: #fff;\n        }\n    }\n}\n\n.dialog-body {\n    padding: 20px 24px;\n    max-height: 420px;\n    overflow-y: auto;\n    overflow-x: hidden;\n}\n\n/* Asset Info Card */\n.asset-info-card {\n    padding: 14px 16px;\n    border-radius: 8px;\n    border: 1px solid rgba(255, 255, 255, 0.08);\n    background: rgba(255, 255, 255, 0.04);\n    margin-bottom: 20px;\n    border-left: 3px solid #448aff;\n\n    &.empty {\n        display: flex;\n        align-items: center;\n        gap: 8px;\n        color: rgba(255, 255, 255, 0.4);\n        font-style: italic;\n        font-size: 0.9em;\n        border-left-color: rgba(255, 255, 255, 0.15);\n\n        .info-icon {\n            font-size: 18px;\n            width: 18px;\n            height: 18px;\n        }\n    }\n}\n\n.asset-info-row {\n    display: flex;\n    gap: 32px;\n}\n\n.asset-field {\n    display: flex;\n    flex-direction: column;\n    gap: 2px;\n\n    .asset-label {\n        font-size: 0.72em;\n        text-transform: uppercase;\n        letter-spacing: 0.5px;\n        color: rgba(255, 255, 255, 0.4);\n    }\n\n    .asset-value {\n        font-size: 1.05em;\n        font-weight: 600;\n        color: #448aff;\n    }\n}\n\n/* Graph Card */\n.graph-card {\n    margin-bottom: 20px;\n    border: 1px solid rgba(255, 255, 255, 0.08);\n    border-radius: 8px;\n    padding: 12px;\n    background: rgba(255, 255, 255, 0.02);\n    text-align: center;\n\n    .graph-label {\n        font-size: 0.8em;\n        font-weight: 500;\n        color: rgba(255, 255, 255, 0.5);\n        margin-bottom: 10px;\n        text-align: left;\n    }\n\n    .graph-image {\n        max-width: 100%;\n        max-height: 200px;\n        display: block;\n        margin: 0 auto;\n        object-fit: contain;\n        border-radius: 4px;\n    }\n}\n\n/* Parameters Section */\n.params-section {\n    margin-bottom: 16px;\n}\n\n.section-title {\n    font-size: 0.85em;\n    font-weight: 600;\n    color: rgba(255, 255, 255, 0.7);\n    margin-bottom: 14px;\n    padding-bottom: 6px;\n    border-bottom: 1px solid rgba(255, 255, 255, 0.06);\n}\n\n.no-tags-msg {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    font-style: italic;\n    color: rgba(255, 255, 255, 0.35);\n    font-size: 0.85em;\n    padding: 10px 0;\n\n    code {\n        background: rgba(255, 255, 255, 0.08);\n        padding: 1px 4px;\n        border-radius: 3px;\n        font-family: 'Roboto Mono', monospace;\n        font-size: 0.9em;\n        color: #5bb5f5;\n    }\n}\n\n.param-field {\n    margin-bottom: 16px;\n}\n\n.param-label {\n    display: block;\n    font-size: 0.78em;\n    font-weight: 500;\n    color: rgba(255, 255, 255, 0.55);\n    margin-bottom: 6px;\n    letter-spacing: 0.2px;\n}\n\n.param-input {\n    width: 100%;\n    padding: 10px 12px;\n    border: 1px solid rgba(255, 255, 255, 0.15);\n    border-radius: 6px;\n    background: rgba(255, 255, 255, 0.06);\n    color: #e0e0e0;\n    font-size: 14px;\n    font-family: inherit;\n    outline: none;\n    transition: border-color 0.2s, background 0.2s;\n    box-sizing: border-box;\n\n    &:focus {\n        border-color: #448aff;\n        background: rgba(68, 138, 255, 0.06);\n    }\n\n    &:hover:not(:focus) {\n        border-color: rgba(255, 255, 255, 0.25);\n    }\n}\n\n.domain-select {\n    width: 100%;\n}\n\n/* Result Card */\n.result-card {\n    display: flex;\n    align-items: flex-start;\n    gap: 12px;\n    margin-top: 20px;\n    padding: 14px 16px;\n    border-radius: 8px;\n    border: 1px solid rgba(68, 138, 255, 0.25);\n    background: rgba(68, 138, 255, 0.06);\n\n    .result-icon {\n        color: #448aff;\n        margin-top: 2px;\n    }\n\n    .result-label {\n        font-size: 0.72em;\n        text-transform: uppercase;\n        letter-spacing: 0.5px;\n        color: rgba(255, 255, 255, 0.4);\n        margin-bottom: 4px;\n    }\n\n    .result-value {\n        font-size: 1.05em;\n        font-weight: 500;\n        color: #e0e0e0;\n        line-height: 1.4;\n    }\n}\n\n/* Dialog Actions */\n.dialog-action {\n    padding: 12px 20px;\n    border-top: 1px solid rgba(255, 255, 255, 0.08);\n    display: flex;\n    justify-content: flex-end;\n    gap: 10px;\n}\n"],"sourceRoot":""}]);
+// Exports
+module.exports = ___CSS_LOADER_EXPORT___.toString();
+
+
+/***/ }),
+
 /***/ 36392:
 /*!****************************************************************************************!*\
   !*** ./src/app/gauges/controls/gauge-progress/gauge-progress.component.css?ngResource ***!
@@ -60143,10 +61319,18 @@ ___CSS_LOADER_EXPORT___.push([module.id, `
 
 .fab-btn {
     position: absolute;
-    right: 10px;
-    bottom: 10px;
+    right: 20px;
+    bottom: 20px;
+    border-radius: 20px !important;
+    padding: 0 24px !important;
+    height: 40px !important;
+    line-height: 40px !important;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
 }
-/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImxhYi5jb21wb25lbnQuY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiI7QUFDQTtJQUNJLGNBQWM7SUFDZCxjQUFjO0FBQ2xCO0FBQ0E7SUFHSSxvQ0FBb0M7SUFHOUI7NkNBQ21DO0FBQzdDOztBQUVBO0lBQ0ksa0JBQWtCO0lBQ2xCLFdBQVc7SUFDWCxZQUFZO0FBQ2hCIiwiZmlsZSI6ImxhYi5jb21wb25lbnQuY3NzIiwic291cmNlc0NvbnRlbnQiOlsiXHJcbi5sYWItYm9keSB7XHJcbiAgICBkaXNwbGF5OiB0YWJsZTtcclxuICAgIG1hcmdpbjogMCBhdXRvO1xyXG59XHJcbi5ib3hfc2hhZG93IHtcclxuICAgIC13ZWJraXQtYm94LXNoYWRvdzogMHB4IDJweCA2cHggLTFweCAjODg4ODg4O1xyXG4gICAgLW1vei1ib3gtc2hhZG93OiAwcHggMnB4IDZweCAtMXB4ICM4ODg4ODg7XHJcbiAgICBib3gtc2hhZG93OiAwcHggMnB4IDZweCAtMXB4ICM4ODg4ODg7XHJcbiAgICAtd2Via2l0LWZpbHRlcjogXHJcbiAgICBkcm9wLXNoYWRvdyggM3B4IDNweCAycHggcmdiYSgwLDAsMCwuNykgKTtcclxuICAgICAgICAgIGZpbHRlcjogXHJcbiAgICBkcm9wLXNoYWRvdyggM3B4IDNweCAycHggcmdiYSgwLDAsMCwuNykgKTtcclxufVxyXG5cclxuLmZhYi1idG4ge1xyXG4gICAgcG9zaXRpb246IGFic29sdXRlO1xyXG4gICAgcmlnaHQ6IDEwcHg7XHJcbiAgICBib3R0b206IDEwcHg7XHJcbn0iXX0= */`, "",{"version":3,"sources":["webpack://./src/app/lab/lab.component.css"],"names":[],"mappings":";AACA;IACI,cAAc;IACd,cAAc;AAClB;AACA;IAGI,oCAAoC;IAG9B;6CACmC;AAC7C;;AAEA;IACI,kBAAkB;IAClB,WAAW;IACX,YAAY;AAChB;AAHA,g+BAAg+B","sourcesContent":["\r\n.lab-body {\r\n    display: table;\r\n    margin: 0 auto;\r\n}\r\n.box_shadow {\r\n    -webkit-box-shadow: 0px 2px 6px -1px #888888;\r\n    -moz-box-shadow: 0px 2px 6px -1px #888888;\r\n    box-shadow: 0px 2px 6px -1px #888888;\r\n    -webkit-filter: \r\n    drop-shadow( 3px 3px 2px rgba(0,0,0,.7) );\r\n          filter: \r\n    drop-shadow( 3px 3px 2px rgba(0,0,0,.7) );\r\n}\r\n\r\n.fab-btn {\r\n    position: absolute;\r\n    right: 10px;\r\n    bottom: 10px;\r\n}"],"sourceRoot":""}]);
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImxhYi5jb21wb25lbnQuY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiI7QUFDQTtJQUNJLGNBQWM7SUFDZCxjQUFjO0FBQ2xCO0FBQ0E7SUFHSSxvQ0FBb0M7SUFHOUI7NkNBQ21DO0FBQzdDOztBQUVBO0lBQ0ksa0JBQWtCO0lBQ2xCLFdBQVc7SUFDWCxZQUFZO0lBQ1osOEJBQThCO0lBQzlCLDBCQUEwQjtJQUMxQix1QkFBdUI7SUFDdkIsNEJBQTRCO0lBQzVCLGVBQWU7SUFDZixnQkFBZ0I7SUFDaEIseUJBQXlCO0lBQ3pCLG9EQUFvRDtBQUN4RCIsImZpbGUiOiJsYWIuY29tcG9uZW50LmNzcyIsInNvdXJjZXNDb250ZW50IjpbIlxuLmxhYi1ib2R5IHtcbiAgICBkaXNwbGF5OiB0YWJsZTtcbiAgICBtYXJnaW46IDAgYXV0bztcbn1cbi5ib3hfc2hhZG93IHtcbiAgICAtd2Via2l0LWJveC1zaGFkb3c6IDBweCAycHggNnB4IC0xcHggIzg4ODg4ODtcbiAgICAtbW96LWJveC1zaGFkb3c6IDBweCAycHggNnB4IC0xcHggIzg4ODg4ODtcbiAgICBib3gtc2hhZG93OiAwcHggMnB4IDZweCAtMXB4ICM4ODg4ODg7XG4gICAgLXdlYmtpdC1maWx0ZXI6IFxuICAgIGRyb3Atc2hhZG93KCAzcHggM3B4IDJweCByZ2JhKDAsMCwwLC43KSApO1xuICAgICAgICAgIGZpbHRlcjogXG4gICAgZHJvcC1zaGFkb3coIDNweCAzcHggMnB4IHJnYmEoMCwwLDAsLjcpICk7XG59XG5cbi5mYWItYnRuIHtcbiAgICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gICAgcmlnaHQ6IDIwcHg7XG4gICAgYm90dG9tOiAyMHB4O1xuICAgIGJvcmRlci1yYWRpdXM6IDIwcHggIWltcG9ydGFudDtcbiAgICBwYWRkaW5nOiAwIDI0cHggIWltcG9ydGFudDtcbiAgICBoZWlnaHQ6IDQwcHggIWltcG9ydGFudDtcbiAgICBsaW5lLWhlaWdodDogNDBweCAhaW1wb3J0YW50O1xuICAgIGZvbnQtc2l6ZTogMTRweDtcbiAgICBmb250LXdlaWdodDogNTAwO1xuICAgIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7XG4gICAgYm94LXNoYWRvdzogMCA0cHggMTBweCByZ2JhKDAsIDAsIDAsIDAuMykgIWltcG9ydGFudDtcbn0iXX0= */`, "",{"version":3,"sources":["webpack://./src/app/lab/lab.component.css"],"names":[],"mappings":";AACA;IACI,cAAc;IACd,cAAc;AAClB;AACA;IAGI,oCAAoC;IAG9B;6CACmC;AAC7C;;AAEA;IACI,kBAAkB;IAClB,WAAW;IACX,YAAY;IACZ,8BAA8B;IAC9B,0BAA0B;IAC1B,uBAAuB;IACvB,4BAA4B;IAC5B,eAAe;IACf,gBAAgB;IAChB,yBAAyB;IACzB,oDAAoD;AACxD;AAHA,45CAA45C","sourcesContent":["\n.lab-body {\n    display: table;\n    margin: 0 auto;\n}\n.box_shadow {\n    -webkit-box-shadow: 0px 2px 6px -1px #888888;\n    -moz-box-shadow: 0px 2px 6px -1px #888888;\n    box-shadow: 0px 2px 6px -1px #888888;\n    -webkit-filter: \n    drop-shadow( 3px 3px 2px rgba(0,0,0,.7) );\n          filter: \n    drop-shadow( 3px 3px 2px rgba(0,0,0,.7) );\n}\n\n.fab-btn {\n    position: absolute;\n    right: 20px;\n    bottom: 20px;\n    border-radius: 20px !important;\n    padding: 0 24px !important;\n    height: 40px !important;\n    line-height: 40px !important;\n    font-size: 14px;\n    font-weight: 500;\n    text-transform: uppercase;\n    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;\n}"],"sourceRoot":""}]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___.toString();
 
@@ -60989,6 +62173,383 @@ var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_SOUR
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, `
 /*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IiIsImZpbGUiOiJzY3JpcHQtcGVybWlzc2lvbi5jb21wb25lbnQuY3NzIn0= */`, "",{"version":3,"sources":["webpack://./src/app/scripts/script-permission/script-permission.component.css"],"names":[],"mappings":";AACA,gLAAgL","sourceRoot":""}]);
+// Exports
+module.exports = ___CSS_LOADER_EXPORT___.toString();
+
+
+/***/ }),
+
+/***/ 16633:
+/*!**************************************************************!*\
+  !*** ./src/app/simulator/simulator.component.css?ngResource ***!
+  \**************************************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+// Imports
+var ___CSS_LOADER_API_SOURCEMAP_IMPORT___ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/sourceMaps.js */ 92487);
+var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ 31386);
+var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_SOURCEMAP_IMPORT___);
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, `.tester-panel {
+    width: 325px;
+    height: auto;
+    max-height: calc(100vh - 100px);
+    z-index: 99999 !important;
+    position: absolute;
+    right: 20px;
+    top: 60px;
+    color: #e0e0e0;
+    background-color: #1e1e1e;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.tester-header {
+    height: 40px;
+    color: #ffffff;
+    padding: 0 16px;
+    cursor: move;
+    line-height: 40px;
+    background-color: #121212;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tester-title {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.tester-close {
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.tester-close:hover {
+    opacity: 1;
+}
+
+.tester-body {
+    overflow-y: auto;
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sim-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.section-header {
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+}
+
+.empty-message {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.35);
+    font-style: italic;
+    padding: 8px 0;
+}
+
+.tag-input-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.tag-label {
+    font-size: 12px;
+    color: #cccccc;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 160px;
+}
+
+.sim-input {
+    width: 90px;
+    background-color: #2b2b2b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 4px 8px;
+    font-size: 13px;
+    border-radius: 4px;
+    text-align: right;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.sim-input:focus {
+    border-color: #1177bb;
+}
+
+.output-card {
+    background: #252526;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.output-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.comp-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #5bb5f5;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.comp-type {
+    font-size: 9px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+.graph-action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #5bb5f5;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.graph-action-btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #8acbf9;
+}
+
+.graph-btn-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.output-card-result {
+    font-size: 12px;
+    color: #e0e0e0;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+/* Toggle Option Row */
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #252526;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.toggle-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #e0e0e0;
+}
+
+/* Trend Graph container */
+.chart-container {
+    background-color: #121212;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chart-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ctrl-btn {
+    background-color: #2b2b2b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.ctrl-btn:hover {
+    background-color: #3d3d3d;
+    border-color: #1177bb;
+}
+
+.ctrl-btn.play {
+    background-color: rgba(17, 119, 187, 0.2);
+    border-color: rgba(17, 119, 187, 0.4);
+    color: #5bb5f5;
+}
+
+.ctrl-btn.play:hover {
+    background-color: rgba(17, 119, 187, 0.35);
+}
+
+.tick-counter {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-left: auto;
+    font-family: monospace;
+}
+
+.sim-chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Graph Viewer Modal overlay */
+.graph-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.65);
+    z-index: 999999 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.18s ease-out;
+}
+
+.graph-modal-container {
+    background-color: #2e2e30;
+    border-radius: 8px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    width: 640px;
+    max-width: 90vw;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    animation: scaleUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.graph-modal-header {
+    background-color: #1a1a1c;
+    height: 44px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.graph-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.graph-title-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #5bb5f5;
+}
+
+.graph-modal-close-btn {
+    background: none;
+    border: none;
+    color: #888888;
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 44px;
+    transition: color 0.2s;
+}
+
+.graph-modal-close-btn:hover {
+    color: #ffffff;
+}
+
+.graph-modal-body {
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #121212;
+}
+
+.full-graph-image {
+    max-width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNpbXVsYXRvci5jb21wb25lbnQuY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0lBQ0ksWUFBWTtJQUNaLFlBQVk7SUFDWiwrQkFBK0I7SUFDL0IseUJBQXlCO0lBQ3pCLGtCQUFrQjtJQUNsQixXQUFXO0lBQ1gsU0FBUztJQUNULGNBQWM7SUFDZCx5QkFBeUI7SUFDekIseUNBQXlDO0lBQ3pDLGtCQUFrQjtJQUNsQiwyQ0FBMkM7SUFDM0MsYUFBYTtJQUNiLHNCQUFzQjtJQUN0QixnQkFBZ0I7SUFDaEIsdUdBQXVHO0FBQzNHOztBQUVBO0lBQ0ksWUFBWTtJQUNaLGNBQWM7SUFDZCxlQUFlO0lBQ2YsWUFBWTtJQUNaLGlCQUFpQjtJQUNqQix5QkFBeUI7SUFDekIsYUFBYTtJQUNiLDhCQUE4QjtJQUM5QixtQkFBbUI7SUFDbkIsa0RBQWtEO0FBQ3REOztBQUVBO0lBQ0ksZUFBZTtJQUNmLGdCQUFnQjtJQUNoQixxQkFBcUI7SUFDckIseUJBQXlCO0FBQzdCOztBQUVBO0lBQ0ksZUFBZTtJQUNmLGVBQWU7SUFDZixZQUFZO0lBQ1osNkJBQTZCO0FBQ2pDOztBQUVBO0lBQ0ksVUFBVTtBQUNkOztBQUVBO0lBQ0ksZ0JBQWdCO0lBQ2hCLE9BQU87SUFDUCxhQUFhO0lBQ2IsYUFBYTtJQUNiLHNCQUFzQjtJQUN0QixTQUFTO0FBQ2I7O0FBRUE7SUFDSSxhQUFhO0lBQ2Isc0JBQXNCO0lBQ3RCLFFBQVE7QUFDWjs7QUFFQTtJQUNJLGVBQWU7SUFDZixnQkFBZ0I7SUFDaEIsK0JBQStCO0lBQy9CLHlCQUF5QjtJQUN6QixtQkFBbUI7SUFDbkIsa0RBQWtEO0lBQ2xELG1CQUFtQjtJQUNuQixrQkFBa0I7QUFDdEI7O0FBRUE7SUFDSSxlQUFlO0lBQ2YsZ0NBQWdDO0lBQ2hDLGtCQUFrQjtJQUNsQixjQUFjO0FBQ2xCOztBQUVBO0lBQ0ksYUFBYTtJQUNiLG1CQUFtQjtJQUNuQiw4QkFBOEI7SUFDOUIsU0FBUztBQUNiOztBQUVBO0lBQ0ksZUFBZTtJQUNmLGNBQWM7SUFDZCxnQkFBZ0I7SUFDaEIsdUJBQXVCO0lBQ3ZCLG1CQUFtQjtJQUNuQixnQkFBZ0I7QUFDcEI7O0FBRUE7SUFDSSxXQUFXO0lBQ1gseUJBQXlCO0lBQ3pCLDBDQUEwQztJQUMxQyxjQUFjO0lBQ2QsZ0JBQWdCO0lBQ2hCLGVBQWU7SUFDZixrQkFBa0I7SUFDbEIsaUJBQWlCO0lBQ2pCLGFBQWE7SUFDYiw2QkFBNkI7QUFDakM7O0FBRUE7SUFDSSxxQkFBcUI7QUFDekI7O0FBRUE7SUFDSSxtQkFBbUI7SUFDbkIsMkNBQTJDO0lBQzNDLGtCQUFrQjtJQUNsQixrQkFBa0I7SUFDbEIsa0JBQWtCO0lBQ2xCLGFBQWE7SUFDYixzQkFBc0I7SUFDdEIsUUFBUTtBQUNaOztBQUVBO0lBQ0ksYUFBYTtJQUNiLDhCQUE4QjtJQUM5QixtQkFBbUI7SUFDbkIsUUFBUTtBQUNaOztBQUVBO0lBQ0ksZUFBZTtJQUNmLGdCQUFnQjtJQUNoQixjQUFjO0lBQ2QsT0FBTztJQUNQLGdCQUFnQjtJQUNoQix1QkFBdUI7SUFDdkIsbUJBQW1CO0FBQ3ZCOztBQUVBO0lBQ0ksY0FBYztJQUNkLHlCQUF5QjtJQUN6QixnQ0FBZ0M7SUFDaEMscUNBQXFDO0lBQ3JDLGdCQUFnQjtJQUNoQixrQkFBa0I7QUFDdEI7O0FBRUE7SUFDSSxnQkFBZ0I7SUFDaEIsWUFBWTtJQUNaLGVBQWU7SUFDZixjQUFjO0lBQ2QsWUFBWTtJQUNaLGFBQWE7SUFDYixtQkFBbUI7SUFDbkIsdUJBQXVCO0lBQ3ZCLGtCQUFrQjtJQUNsQiw2Q0FBNkM7QUFDakQ7O0FBRUE7SUFDSSwyQ0FBMkM7SUFDM0MsY0FBYztBQUNsQjs7QUFFQTtJQUNJLGVBQWU7SUFDZixXQUFXO0lBQ1gsWUFBWTtBQUNoQjs7QUFFQTtJQUNJLGVBQWU7SUFDZixjQUFjO0lBQ2QsZ0JBQWdCO0lBQ2hCLHNCQUFzQjtBQUMxQjs7QUFFQSxzQkFBc0I7QUFDdEI7SUFDSSxhQUFhO0lBQ2IsOEJBQThCO0lBQzlCLG1CQUFtQjtJQUNuQix5QkFBeUI7SUFDekIsaUJBQWlCO0lBQ2pCLGtCQUFrQjtJQUNsQiwyQ0FBMkM7QUFDL0M7O0FBRUE7SUFDSSxlQUFlO0lBQ2YsZ0JBQWdCO0lBQ2hCLGNBQWM7QUFDbEI7O0FBRUEsMEJBQTBCO0FBQzFCO0lBQ0kseUJBQXlCO0lBQ3pCLDJDQUEyQztJQUMzQyxrQkFBa0I7SUFDbEIsYUFBYTtJQUNiLGVBQWU7SUFDZixhQUFhO0lBQ2Isc0JBQXNCO0lBQ3RCLFFBQVE7QUFDWjs7QUFFQTtJQUNJLGFBQWE7SUFDYixtQkFBbUI7SUFDbkIsUUFBUTtBQUNaOztBQUVBO0lBQ0kseUJBQXlCO0lBQ3pCLDBDQUEwQztJQUMxQyxjQUFjO0lBQ2QsaUJBQWlCO0lBQ2pCLGVBQWU7SUFDZixnQkFBZ0I7SUFDaEIsa0JBQWtCO0lBQ2xCLGVBQWU7SUFDZixvQkFBb0I7SUFDcEIsbUJBQW1CO0lBQ25CLG9EQUFvRDtBQUN4RDs7QUFFQTtJQUNJLHlCQUF5QjtJQUN6QixxQkFBcUI7QUFDekI7O0FBRUE7SUFDSSx5Q0FBeUM7SUFDekMscUNBQXFDO0lBQ3JDLGNBQWM7QUFDbEI7O0FBRUE7SUFDSSwwQ0FBMEM7QUFDOUM7O0FBRUE7SUFDSSxlQUFlO0lBQ2YsK0JBQStCO0lBQy9CLGlCQUFpQjtJQUNqQixzQkFBc0I7QUFDMUI7O0FBRUE7SUFDSSxXQUFXO0lBQ1gsWUFBWTtJQUNaLGNBQWM7QUFDbEI7O0FBRUEsK0JBQStCO0FBQy9CO0lBQ0ksZUFBZTtJQUNmLE1BQU07SUFDTixPQUFPO0lBQ1AsWUFBWTtJQUNaLGFBQWE7SUFDYixxQ0FBcUM7SUFDckMsMEJBQTBCO0lBQzFCLGFBQWE7SUFDYixtQkFBbUI7SUFDbkIsdUJBQXVCO0lBQ3ZCLGdDQUFnQztBQUNwQzs7QUFFQTtJQUNJLHlCQUF5QjtJQUN6QixrQkFBa0I7SUFDbEIsMENBQTBDO0lBQzFDLFlBQVk7SUFDWixlQUFlO0lBQ2YsZ0JBQWdCO0lBQ2hCLGFBQWE7SUFDYixzQkFBc0I7SUFDdEIsMkNBQTJDO0lBQzNDLGdCQUFnQjtJQUNoQixzREFBc0Q7QUFDMUQ7O0FBRUE7SUFDSSx5QkFBeUI7SUFDekIsWUFBWTtJQUNaLGVBQWU7SUFDZixhQUFhO0lBQ2IsbUJBQW1CO0lBQ25CLDhCQUE4QjtJQUM5QixrREFBa0Q7QUFDdEQ7O0FBRUE7SUFDSSxhQUFhO0lBQ2IsbUJBQW1CO0lBQ25CLFFBQVE7SUFDUixlQUFlO0lBQ2YsZ0JBQWdCO0lBQ2hCLGNBQWM7SUFDZCx5QkFBeUI7SUFDekIscUJBQXFCO0FBQ3pCOztBQUVBO0lBQ0ksZUFBZTtJQUNmLFdBQVc7SUFDWCxZQUFZO0lBQ1osY0FBYztBQUNsQjs7QUFFQTtJQUNJLGdCQUFnQjtJQUNoQixZQUFZO0lBQ1osY0FBYztJQUNkLGVBQWU7SUFDZixlQUFlO0lBQ2YsaUJBQWlCO0lBQ2pCLHNCQUFzQjtBQUMxQjs7QUFFQTtJQUNJLGNBQWM7QUFDbEI7O0FBRUE7SUFDSSxhQUFhO0lBQ2IsZ0JBQWdCO0lBQ2hCLGFBQWE7SUFDYixtQkFBbUI7SUFDbkIsdUJBQXVCO0lBQ3ZCLHlCQUF5QjtBQUM3Qjs7QUFFQTtJQUNJLGVBQWU7SUFDZixnQkFBZ0I7SUFDaEIsbUJBQW1CO0lBQ25CLGtCQUFrQjtJQUNsQiwyQ0FBMkM7QUFDL0M7O0FBRUE7SUFDSSxPQUFPLFVBQVUsRUFBRTtJQUNuQixLQUFLLFVBQVUsRUFBRTtBQUNyQjs7QUFFQTtJQUNJLE9BQU8sc0JBQXNCLEVBQUUsVUFBVSxFQUFFO0lBQzNDLEtBQUssbUJBQW1CLEVBQUUsVUFBVSxFQUFFO0FBQzFDIiwiZmlsZSI6InNpbXVsYXRvci5jb21wb25lbnQuY3NzIiwic291cmNlc0NvbnRlbnQiOlsiLnRlc3Rlci1wYW5lbCB7XG4gICAgd2lkdGg6IDMyNXB4O1xuICAgIGhlaWdodDogYXV0bztcbiAgICBtYXgtaGVpZ2h0OiBjYWxjKDEwMHZoIC0gMTAwcHgpO1xuICAgIHotaW5kZXg6IDk5OTk5ICFpbXBvcnRhbnQ7XG4gICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgIHJpZ2h0OiAyMHB4O1xuICAgIHRvcDogNjBweDtcbiAgICBjb2xvcjogI2UwZTBlMDtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjMWUxZTFlO1xuICAgIGJveC1zaGFkb3c6IDAgOHB4IDI0cHggcmdiYSgwLCAwLCAwLCAwLjQpO1xuICAgIGJvcmRlci1yYWRpdXM6IDhweDtcbiAgICBib3JkZXI6IDFweCBzb2xpZCByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMDgpO1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgZmxleC1kaXJlY3Rpb246IGNvbHVtbjtcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuICAgIGZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsIFwiU2Vnb2UgVUlcIiwgUm9ib3RvLCBcIkhlbHZldGljYSBOZXVlXCIsIEFyaWFsLCBzYW5zLXNlcmlmO1xufVxuXG4udGVzdGVyLWhlYWRlciB7XG4gICAgaGVpZ2h0OiA0MHB4O1xuICAgIGNvbG9yOiAjZmZmZmZmO1xuICAgIHBhZGRpbmc6IDAgMTZweDtcbiAgICBjdXJzb3I6IG1vdmU7XG4gICAgbGluZS1oZWlnaHQ6IDQwcHg7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogIzEyMTIxMjtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgIGJvcmRlci1ib3R0b206IDFweCBzb2xpZCByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMDgpO1xufVxuXG4udGVzdGVyLXRpdGxlIHtcbiAgICBmb250LXNpemU6IDE0cHg7XG4gICAgZm9udC13ZWlnaHQ6IDYwMDtcbiAgICBsZXR0ZXItc3BhY2luZzogMC41cHg7XG4gICAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTtcbn1cblxuLnRlc3Rlci1jbG9zZSB7XG4gICAgZm9udC1zaXplOiAyNHB4O1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBvcGFjaXR5OiAwLjc7XG4gICAgdHJhbnNpdGlvbjogb3BhY2l0eSAwLjJzIGVhc2U7XG59XG5cbi50ZXN0ZXItY2xvc2U6aG92ZXIge1xuICAgIG9wYWNpdHk6IDE7XG59XG5cbi50ZXN0ZXItYm9keSB7XG4gICAgb3ZlcmZsb3cteTogYXV0bztcbiAgICBmbGV4OiAxO1xuICAgIHBhZGRpbmc6IDE2cHg7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICAgIGdhcDogMjBweDtcbn1cblxuLnNpbS1zZWN0aW9uIHtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gICAgZ2FwOiA4cHg7XG59XG5cbi5zZWN0aW9uLWhlYWRlciB7XG4gICAgZm9udC1zaXplOiAxMXB4O1xuICAgIGZvbnQtd2VpZ2h0OiA3MDA7XG4gICAgY29sb3I6IHJnYmEoMjU1LCAyNTUsIDI1NSwgMC40KTtcbiAgICB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlO1xuICAgIGxldHRlci1zcGFjaW5nOiAxcHg7XG4gICAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkIHJnYmEoMjU1LCAyNTUsIDI1NSwgMC4wNik7XG4gICAgcGFkZGluZy1ib3R0b206IDRweDtcbiAgICBtYXJnaW4tYm90dG9tOiA0cHg7XG59XG5cbi5lbXB0eS1tZXNzYWdlIHtcbiAgICBmb250LXNpemU6IDEycHg7XG4gICAgY29sb3I6IHJnYmEoMjU1LCAyNTUsIDI1NSwgMC4zNSk7XG4gICAgZm9udC1zdHlsZTogaXRhbGljO1xuICAgIHBhZGRpbmc6IDhweCAwO1xufVxuXG4udGFnLWlucHV0LXJvdyB7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcbiAgICBnYXA6IDEycHg7XG59XG5cbi50YWctbGFiZWwge1xuICAgIGZvbnQtc2l6ZTogMTJweDtcbiAgICBjb2xvcjogI2NjY2NjYztcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuICAgIHRleHQtb3ZlcmZsb3c6IGVsbGlwc2lzO1xuICAgIHdoaXRlLXNwYWNlOiBub3dyYXA7XG4gICAgbWF4LXdpZHRoOiAxNjBweDtcbn1cblxuLnNpbS1pbnB1dCB7XG4gICAgd2lkdGg6IDkwcHg7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogIzJiMmIyYjtcbiAgICBib3JkZXI6IDFweCBzb2xpZCByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMSk7XG4gICAgY29sb3I6ICNmZmZmZmY7XG4gICAgcGFkZGluZzogNHB4IDhweDtcbiAgICBmb250LXNpemU6IDEzcHg7XG4gICAgYm9yZGVyLXJhZGl1czogNHB4O1xuICAgIHRleHQtYWxpZ246IHJpZ2h0O1xuICAgIG91dGxpbmU6IG5vbmU7XG4gICAgdHJhbnNpdGlvbjogYm9yZGVyLWNvbG9yIDAuMnM7XG59XG5cbi5zaW0taW5wdXQ6Zm9jdXMge1xuICAgIGJvcmRlci1jb2xvcjogIzExNzdiYjtcbn1cblxuLm91dHB1dC1jYXJkIHtcbiAgICBiYWNrZ3JvdW5kOiAjMjUyNTI2O1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHJnYmEoMjU1LCAyNTUsIDI1NSwgMC4wNik7XG4gICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgIHBhZGRpbmc6IDEwcHggMTJweDtcbiAgICBtYXJnaW4tYm90dG9tOiA4cHg7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICAgIGdhcDogNnB4O1xufVxuXG4ub3V0cHV0LWNhcmQtaGVhZGVyIHtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgIGdhcDogOHB4O1xufVxuXG4uY29tcC1uYW1lIHtcbiAgICBmb250LXNpemU6IDEycHg7XG4gICAgZm9udC13ZWlnaHQ6IDYwMDtcbiAgICBjb2xvcjogIzViYjVmNTtcbiAgICBmbGV4OiAxO1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG4gICAgdGV4dC1vdmVyZmxvdzogZWxsaXBzaXM7XG4gICAgd2hpdGUtc3BhY2U6IG5vd3JhcDtcbn1cblxuLmNvbXAtdHlwZSB7XG4gICAgZm9udC1zaXplOiA5cHg7XG4gICAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTtcbiAgICBjb2xvcjogcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjM1KTtcbiAgICBiYWNrZ3JvdW5kOiByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMDUpO1xuICAgIHBhZGRpbmc6IDFweCA0cHg7XG4gICAgYm9yZGVyLXJhZGl1czogM3B4O1xufVxuXG4uZ3JhcGgtYWN0aW9uLWJ0biB7XG4gICAgYmFja2dyb3VuZDogbm9uZTtcbiAgICBib3JkZXI6IG5vbmU7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGNvbG9yOiAjNWJiNWY1O1xuICAgIHBhZGRpbmc6IDJweDtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgYm9yZGVyLXJhZGl1czogNHB4O1xuICAgIHRyYW5zaXRpb246IGJhY2tncm91bmQtY29sb3IgMC4ycywgY29sb3IgMC4ycztcbn1cblxuLmdyYXBoLWFjdGlvbi1idG46aG92ZXIge1xuICAgIGJhY2tncm91bmQtY29sb3I6IHJnYmEoMjU1LCAyNTUsIDI1NSwgMC4wOCk7XG4gICAgY29sb3I6ICM4YWNiZjk7XG59XG5cbi5ncmFwaC1idG4taWNvbiB7XG4gICAgZm9udC1zaXplOiAxNnB4O1xuICAgIHdpZHRoOiAxNnB4O1xuICAgIGhlaWdodDogMTZweDtcbn1cblxuLm91dHB1dC1jYXJkLXJlc3VsdCB7XG4gICAgZm9udC1zaXplOiAxMnB4O1xuICAgIGNvbG9yOiAjZTBlMGUwO1xuICAgIGxpbmUtaGVpZ2h0OiAxLjQ7XG4gICAgd29yZC1icmVhazogYnJlYWstd29yZDtcbn1cblxuLyogVG9nZ2xlIE9wdGlvbiBSb3cgKi9cbi50b2dnbGUtcm93IHtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgIGJhY2tncm91bmQtY29sb3I6ICMyNTI1MjY7XG4gICAgcGFkZGluZzogOHB4IDEycHg7XG4gICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHJnYmEoMjU1LCAyNTUsIDI1NSwgMC4wNSk7XG59XG5cbi50b2dnbGUtbGFiZWwge1xuICAgIGZvbnQtc2l6ZTogMTJweDtcbiAgICBmb250LXdlaWdodDogNjAwO1xuICAgIGNvbG9yOiAjZTBlMGUwO1xufVxuXG4vKiBUcmVuZCBHcmFwaCBjb250YWluZXIgKi9cbi5jaGFydC1jb250YWluZXIge1xuICAgIGJhY2tncm91bmQtY29sb3I6ICMxMjEyMTI7XG4gICAgYm9yZGVyOiAxcHggc29saWQgcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA2KTtcbiAgICBib3JkZXItcmFkaXVzOiA2cHg7XG4gICAgcGFkZGluZzogMTBweDtcbiAgICBtYXJnaW4tdG9wOiA0cHg7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICAgIGdhcDogOHB4O1xufVxuXG4uY2hhcnQtY29udHJvbHMge1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICBnYXA6IDhweDtcbn1cblxuLmN0cmwtYnRuIHtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjMmIyYjJiO1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHJnYmEoMjU1LCAyNTUsIDI1NSwgMC4xKTtcbiAgICBjb2xvcjogI2ZmZmZmZjtcbiAgICBwYWRkaW5nOiA0cHggMTBweDtcbiAgICBmb250LXNpemU6IDExcHg7XG4gICAgZm9udC13ZWlnaHQ6IDYwMDtcbiAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGRpc3BsYXk6IGlubGluZS1mbGV4O1xuICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgdHJhbnNpdGlvbjogYmFja2dyb3VuZC1jb2xvciAwLjJzLCBib3JkZXItY29sb3IgMC4ycztcbn1cblxuLmN0cmwtYnRuOmhvdmVyIHtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjM2QzZDNkO1xuICAgIGJvcmRlci1jb2xvcjogIzExNzdiYjtcbn1cblxuLmN0cmwtYnRuLnBsYXkge1xuICAgIGJhY2tncm91bmQtY29sb3I6IHJnYmEoMTcsIDExOSwgMTg3LCAwLjIpO1xuICAgIGJvcmRlci1jb2xvcjogcmdiYSgxNywgMTE5LCAxODcsIDAuNCk7XG4gICAgY29sb3I6ICM1YmI1ZjU7XG59XG5cbi5jdHJsLWJ0bi5wbGF5OmhvdmVyIHtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiByZ2JhKDE3LCAxMTksIDE4NywgMC4zNSk7XG59XG5cbi50aWNrLWNvdW50ZXIge1xuICAgIGZvbnQtc2l6ZTogMTFweDtcbiAgICBjb2xvcjogcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjQpO1xuICAgIG1hcmdpbi1sZWZ0OiBhdXRvO1xuICAgIGZvbnQtZmFtaWx5OiBtb25vc3BhY2U7XG59XG5cbi5zaW0tY2hhcnQtc3ZnIHtcbiAgICB3aWR0aDogMTAwJTtcbiAgICBoZWlnaHQ6IGF1dG87XG4gICAgZGlzcGxheTogYmxvY2s7XG59XG5cbi8qIEdyYXBoIFZpZXdlciBNb2RhbCBvdmVybGF5ICovXG4uZ3JhcGgtbW9kYWwtb3ZlcmxheSB7XG4gICAgcG9zaXRpb246IGZpeGVkO1xuICAgIHRvcDogMDtcbiAgICBsZWZ0OiAwO1xuICAgIHdpZHRoOiAxMDB2dztcbiAgICBoZWlnaHQ6IDEwMHZoO1xuICAgIGJhY2tncm91bmQtY29sb3I6IHJnYmEoMCwgMCwgMCwgMC42NSk7XG4gICAgei1pbmRleDogOTk5OTk5ICFpbXBvcnRhbnQ7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICAgIGFuaW1hdGlvbjogZmFkZUluIDAuMThzIGVhc2Utb3V0O1xufVxuXG4uZ3JhcGgtbW9kYWwtY29udGFpbmVyIHtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjMmUyZTMwO1xuICAgIGJvcmRlci1yYWRpdXM6IDhweDtcbiAgICBib3gtc2hhZG93OiAwIDE2cHggNDhweCByZ2JhKDAsIDAsIDAsIDAuNSk7XG4gICAgd2lkdGg6IDY0MHB4O1xuICAgIG1heC13aWR0aDogOTB2dztcbiAgICBtYXgtaGVpZ2h0OiA4NXZoO1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgZmxleC1kaXJlY3Rpb246IGNvbHVtbjtcbiAgICBib3JkZXI6IDFweCBzb2xpZCByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMDgpO1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG4gICAgYW5pbWF0aW9uOiBzY2FsZVVwIDAuMThzIGN1YmljLWJlemllcigwLjE2LCAxLCAwLjMsIDEpO1xufVxuXG4uZ3JhcGgtbW9kYWwtaGVhZGVyIHtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjMWExYTFjO1xuICAgIGhlaWdodDogNDRweDtcbiAgICBwYWRkaW5nOiAwIDE2cHg7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcbiAgICBib3JkZXItYm90dG9tOiAxcHggc29saWQgcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA4KTtcbn1cblxuLmdyYXBoLW1vZGFsLXRpdGxlIHtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgZ2FwOiA4cHg7XG4gICAgZm9udC1zaXplOiAxM3B4O1xuICAgIGZvbnQtd2VpZ2h0OiA2MDA7XG4gICAgY29sb3I6ICNmZmZmZmY7XG4gICAgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTtcbiAgICBsZXR0ZXItc3BhY2luZzogMC41cHg7XG59XG5cbi5ncmFwaC10aXRsZS1pY29uIHtcbiAgICBmb250LXNpemU6IDE4cHg7XG4gICAgd2lkdGg6IDE4cHg7XG4gICAgaGVpZ2h0OiAxOHB4O1xuICAgIGNvbG9yOiAjNWJiNWY1O1xufVxuXG4uZ3JhcGgtbW9kYWwtY2xvc2UtYnRuIHtcbiAgICBiYWNrZ3JvdW5kOiBub25lO1xuICAgIGJvcmRlcjogbm9uZTtcbiAgICBjb2xvcjogIzg4ODg4ODtcbiAgICBmb250LXNpemU6IDI4cHg7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGxpbmUtaGVpZ2h0OiA0NHB4O1xuICAgIHRyYW5zaXRpb246IGNvbG9yIDAuMnM7XG59XG5cbi5ncmFwaC1tb2RhbC1jbG9zZS1idG46aG92ZXIge1xuICAgIGNvbG9yOiAjZmZmZmZmO1xufVxuXG4uZ3JhcGgtbW9kYWwtYm9keSB7XG4gICAgcGFkZGluZzogMTZweDtcbiAgICBvdmVyZmxvdy15OiBhdXRvO1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjMTIxMjEyO1xufVxuXG4uZnVsbC1ncmFwaC1pbWFnZSB7XG4gICAgbWF4LXdpZHRoOiAxMDAlO1xuICAgIG1heC1oZWlnaHQ6IDYwdmg7XG4gICAgb2JqZWN0LWZpdDogY29udGFpbjtcbiAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgYm9yZGVyOiAxcHggc29saWQgcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA1KTtcbn1cblxuQGtleWZyYW1lcyBmYWRlSW4ge1xuICAgIGZyb20geyBvcGFjaXR5OiAwOyB9XG4gICAgdG8geyBvcGFjaXR5OiAxOyB9XG59XG5cbkBrZXlmcmFtZXMgc2NhbGVVcCB7XG4gICAgZnJvbSB7IHRyYW5zZm9ybTogc2NhbGUoMC45NSk7IG9wYWNpdHk6IDA7IH1cbiAgICB0byB7IHRyYW5zZm9ybTogc2NhbGUoMSk7IG9wYWNpdHk6IDE7IH1cbn1cbiJdfQ== */`, "",{"version":3,"sources":["webpack://./src/app/simulator/simulator.component.css"],"names":[],"mappings":"AAAA;IACI,YAAY;IACZ,YAAY;IACZ,+BAA+B;IAC/B,yBAAyB;IACzB,kBAAkB;IAClB,WAAW;IACX,SAAS;IACT,cAAc;IACd,yBAAyB;IACzB,yCAAyC;IACzC,kBAAkB;IAClB,2CAA2C;IAC3C,aAAa;IACb,sBAAsB;IACtB,gBAAgB;IAChB,uGAAuG;AAC3G;;AAEA;IACI,YAAY;IACZ,cAAc;IACd,eAAe;IACf,YAAY;IACZ,iBAAiB;IACjB,yBAAyB;IACzB,aAAa;IACb,8BAA8B;IAC9B,mBAAmB;IACnB,kDAAkD;AACtD;;AAEA;IACI,eAAe;IACf,gBAAgB;IAChB,qBAAqB;IACrB,yBAAyB;AAC7B;;AAEA;IACI,eAAe;IACf,eAAe;IACf,YAAY;IACZ,6BAA6B;AACjC;;AAEA;IACI,UAAU;AACd;;AAEA;IACI,gBAAgB;IAChB,OAAO;IACP,aAAa;IACb,aAAa;IACb,sBAAsB;IACtB,SAAS;AACb;;AAEA;IACI,aAAa;IACb,sBAAsB;IACtB,QAAQ;AACZ;;AAEA;IACI,eAAe;IACf,gBAAgB;IAChB,+BAA+B;IAC/B,yBAAyB;IACzB,mBAAmB;IACnB,kDAAkD;IAClD,mBAAmB;IACnB,kBAAkB;AACtB;;AAEA;IACI,eAAe;IACf,gCAAgC;IAChC,kBAAkB;IAClB,cAAc;AAClB;;AAEA;IACI,aAAa;IACb,mBAAmB;IACnB,8BAA8B;IAC9B,SAAS;AACb;;AAEA;IACI,eAAe;IACf,cAAc;IACd,gBAAgB;IAChB,uBAAuB;IACvB,mBAAmB;IACnB,gBAAgB;AACpB;;AAEA;IACI,WAAW;IACX,yBAAyB;IACzB,0CAA0C;IAC1C,cAAc;IACd,gBAAgB;IAChB,eAAe;IACf,kBAAkB;IAClB,iBAAiB;IACjB,aAAa;IACb,6BAA6B;AACjC;;AAEA;IACI,qBAAqB;AACzB;;AAEA;IACI,mBAAmB;IACnB,2CAA2C;IAC3C,kBAAkB;IAClB,kBAAkB;IAClB,kBAAkB;IAClB,aAAa;IACb,sBAAsB;IACtB,QAAQ;AACZ;;AAEA;IACI,aAAa;IACb,8BAA8B;IAC9B,mBAAmB;IACnB,QAAQ;AACZ;;AAEA;IACI,eAAe;IACf,gBAAgB;IAChB,cAAc;IACd,OAAO;IACP,gBAAgB;IAChB,uBAAuB;IACvB,mBAAmB;AACvB;;AAEA;IACI,cAAc;IACd,yBAAyB;IACzB,gCAAgC;IAChC,qCAAqC;IACrC,gBAAgB;IAChB,kBAAkB;AACtB;;AAEA;IACI,gBAAgB;IAChB,YAAY;IACZ,eAAe;IACf,cAAc;IACd,YAAY;IACZ,aAAa;IACb,mBAAmB;IACnB,uBAAuB;IACvB,kBAAkB;IAClB,6CAA6C;AACjD;;AAEA;IACI,2CAA2C;IAC3C,cAAc;AAClB;;AAEA;IACI,eAAe;IACf,WAAW;IACX,YAAY;AAChB;;AAEA;IACI,eAAe;IACf,cAAc;IACd,gBAAgB;IAChB,sBAAsB;AAC1B;;AAEA,sBAAsB;AACtB;IACI,aAAa;IACb,8BAA8B;IAC9B,mBAAmB;IACnB,yBAAyB;IACzB,iBAAiB;IACjB,kBAAkB;IAClB,2CAA2C;AAC/C;;AAEA;IACI,eAAe;IACf,gBAAgB;IAChB,cAAc;AAClB;;AAEA,0BAA0B;AAC1B;IACI,yBAAyB;IACzB,2CAA2C;IAC3C,kBAAkB;IAClB,aAAa;IACb,eAAe;IACf,aAAa;IACb,sBAAsB;IACtB,QAAQ;AACZ;;AAEA;IACI,aAAa;IACb,mBAAmB;IACnB,QAAQ;AACZ;;AAEA;IACI,yBAAyB;IACzB,0CAA0C;IAC1C,cAAc;IACd,iBAAiB;IACjB,eAAe;IACf,gBAAgB;IAChB,kBAAkB;IAClB,eAAe;IACf,oBAAoB;IACpB,mBAAmB;IACnB,oDAAoD;AACxD;;AAEA;IACI,yBAAyB;IACzB,qBAAqB;AACzB;;AAEA;IACI,yCAAyC;IACzC,qCAAqC;IACrC,cAAc;AAClB;;AAEA;IACI,0CAA0C;AAC9C;;AAEA;IACI,eAAe;IACf,+BAA+B;IAC/B,iBAAiB;IACjB,sBAAsB;AAC1B;;AAEA;IACI,WAAW;IACX,YAAY;IACZ,cAAc;AAClB;;AAEA,+BAA+B;AAC/B;IACI,eAAe;IACf,MAAM;IACN,OAAO;IACP,YAAY;IACZ,aAAa;IACb,qCAAqC;IACrC,0BAA0B;IAC1B,aAAa;IACb,mBAAmB;IACnB,uBAAuB;IACvB,gCAAgC;AACpC;;AAEA;IACI,yBAAyB;IACzB,kBAAkB;IAClB,0CAA0C;IAC1C,YAAY;IACZ,eAAe;IACf,gBAAgB;IAChB,aAAa;IACb,sBAAsB;IACtB,2CAA2C;IAC3C,gBAAgB;IAChB,sDAAsD;AAC1D;;AAEA;IACI,yBAAyB;IACzB,YAAY;IACZ,eAAe;IACf,aAAa;IACb,mBAAmB;IACnB,8BAA8B;IAC9B,kDAAkD;AACtD;;AAEA;IACI,aAAa;IACb,mBAAmB;IACnB,QAAQ;IACR,eAAe;IACf,gBAAgB;IAChB,cAAc;IACd,yBAAyB;IACzB,qBAAqB;AACzB;;AAEA;IACI,eAAe;IACf,WAAW;IACX,YAAY;IACZ,cAAc;AAClB;;AAEA;IACI,gBAAgB;IAChB,YAAY;IACZ,cAAc;IACd,eAAe;IACf,eAAe;IACf,iBAAiB;IACjB,sBAAsB;AAC1B;;AAEA;IACI,cAAc;AAClB;;AAEA;IACI,aAAa;IACb,gBAAgB;IAChB,aAAa;IACb,mBAAmB;IACnB,uBAAuB;IACvB,yBAAyB;AAC7B;;AAEA;IACI,eAAe;IACf,gBAAgB;IAChB,mBAAmB;IACnB,kBAAkB;IAClB,2CAA2C;AAC/C;;AAEA;IACI,OAAO,UAAU,EAAE;IACnB,KAAK,UAAU,EAAE;AACrB;;AAEA;IACI,OAAO,sBAAsB,EAAE,UAAU,EAAE;IAC3C,KAAK,mBAAmB,EAAE,UAAU,EAAE;AAC1C;;AAEA,olcAAolc","sourcesContent":[".tester-panel {\n    width: 325px;\n    height: auto;\n    max-height: calc(100vh - 100px);\n    z-index: 99999 !important;\n    position: absolute;\n    right: 20px;\n    top: 60px;\n    color: #e0e0e0;\n    background-color: #1e1e1e;\n    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);\n    border-radius: 8px;\n    border: 1px solid rgba(255, 255, 255, 0.08);\n    display: flex;\n    flex-direction: column;\n    overflow: hidden;\n    font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\n}\n\n.tester-header {\n    height: 40px;\n    color: #ffffff;\n    padding: 0 16px;\n    cursor: move;\n    line-height: 40px;\n    background-color: #121212;\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    border-bottom: 1px solid rgba(255, 255, 255, 0.08);\n}\n\n.tester-title {\n    font-size: 14px;\n    font-weight: 600;\n    letter-spacing: 0.5px;\n    text-transform: uppercase;\n}\n\n.tester-close {\n    font-size: 24px;\n    cursor: pointer;\n    opacity: 0.7;\n    transition: opacity 0.2s ease;\n}\n\n.tester-close:hover {\n    opacity: 1;\n}\n\n.tester-body {\n    overflow-y: auto;\n    flex: 1;\n    padding: 16px;\n    display: flex;\n    flex-direction: column;\n    gap: 20px;\n}\n\n.sim-section {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n\n.section-header {\n    font-size: 11px;\n    font-weight: 700;\n    color: rgba(255, 255, 255, 0.4);\n    text-transform: uppercase;\n    letter-spacing: 1px;\n    border-bottom: 1px solid rgba(255, 255, 255, 0.06);\n    padding-bottom: 4px;\n    margin-bottom: 4px;\n}\n\n.empty-message {\n    font-size: 12px;\n    color: rgba(255, 255, 255, 0.35);\n    font-style: italic;\n    padding: 8px 0;\n}\n\n.tag-input-row {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n}\n\n.tag-label {\n    font-size: 12px;\n    color: #cccccc;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n    max-width: 160px;\n}\n\n.sim-input {\n    width: 90px;\n    background-color: #2b2b2b;\n    border: 1px solid rgba(255, 255, 255, 0.1);\n    color: #ffffff;\n    padding: 4px 8px;\n    font-size: 13px;\n    border-radius: 4px;\n    text-align: right;\n    outline: none;\n    transition: border-color 0.2s;\n}\n\n.sim-input:focus {\n    border-color: #1177bb;\n}\n\n.output-card {\n    background: #252526;\n    border: 1px solid rgba(255, 255, 255, 0.06);\n    border-radius: 6px;\n    padding: 10px 12px;\n    margin-bottom: 8px;\n    display: flex;\n    flex-direction: column;\n    gap: 6px;\n}\n\n.output-card-header {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    gap: 8px;\n}\n\n.comp-name {\n    font-size: 12px;\n    font-weight: 600;\n    color: #5bb5f5;\n    flex: 1;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n.comp-type {\n    font-size: 9px;\n    text-transform: uppercase;\n    color: rgba(255, 255, 255, 0.35);\n    background: rgba(255, 255, 255, 0.05);\n    padding: 1px 4px;\n    border-radius: 3px;\n}\n\n.graph-action-btn {\n    background: none;\n    border: none;\n    cursor: pointer;\n    color: #5bb5f5;\n    padding: 2px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: 4px;\n    transition: background-color 0.2s, color 0.2s;\n}\n\n.graph-action-btn:hover {\n    background-color: rgba(255, 255, 255, 0.08);\n    color: #8acbf9;\n}\n\n.graph-btn-icon {\n    font-size: 16px;\n    width: 16px;\n    height: 16px;\n}\n\n.output-card-result {\n    font-size: 12px;\n    color: #e0e0e0;\n    line-height: 1.4;\n    word-break: break-word;\n}\n\n/* Toggle Option Row */\n.toggle-row {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    background-color: #252526;\n    padding: 8px 12px;\n    border-radius: 6px;\n    border: 1px solid rgba(255, 255, 255, 0.05);\n}\n\n.toggle-label {\n    font-size: 12px;\n    font-weight: 600;\n    color: #e0e0e0;\n}\n\n/* Trend Graph container */\n.chart-container {\n    background-color: #121212;\n    border: 1px solid rgba(255, 255, 255, 0.06);\n    border-radius: 6px;\n    padding: 10px;\n    margin-top: 4px;\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n\n.chart-controls {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n}\n\n.ctrl-btn {\n    background-color: #2b2b2b;\n    border: 1px solid rgba(255, 255, 255, 0.1);\n    color: #ffffff;\n    padding: 4px 10px;\n    font-size: 11px;\n    font-weight: 600;\n    border-radius: 4px;\n    cursor: pointer;\n    display: inline-flex;\n    align-items: center;\n    transition: background-color 0.2s, border-color 0.2s;\n}\n\n.ctrl-btn:hover {\n    background-color: #3d3d3d;\n    border-color: #1177bb;\n}\n\n.ctrl-btn.play {\n    background-color: rgba(17, 119, 187, 0.2);\n    border-color: rgba(17, 119, 187, 0.4);\n    color: #5bb5f5;\n}\n\n.ctrl-btn.play:hover {\n    background-color: rgba(17, 119, 187, 0.35);\n}\n\n.tick-counter {\n    font-size: 11px;\n    color: rgba(255, 255, 255, 0.4);\n    margin-left: auto;\n    font-family: monospace;\n}\n\n.sim-chart-svg {\n    width: 100%;\n    height: auto;\n    display: block;\n}\n\n/* Graph Viewer Modal overlay */\n.graph-modal-overlay {\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    background-color: rgba(0, 0, 0, 0.65);\n    z-index: 999999 !important;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    animation: fadeIn 0.18s ease-out;\n}\n\n.graph-modal-container {\n    background-color: #2e2e30;\n    border-radius: 8px;\n    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);\n    width: 640px;\n    max-width: 90vw;\n    max-height: 85vh;\n    display: flex;\n    flex-direction: column;\n    border: 1px solid rgba(255, 255, 255, 0.08);\n    overflow: hidden;\n    animation: scaleUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n.graph-modal-header {\n    background-color: #1a1a1c;\n    height: 44px;\n    padding: 0 16px;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    border-bottom: 1px solid rgba(255, 255, 255, 0.08);\n}\n\n.graph-modal-title {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    font-size: 13px;\n    font-weight: 600;\n    color: #ffffff;\n    text-transform: uppercase;\n    letter-spacing: 0.5px;\n}\n\n.graph-title-icon {\n    font-size: 18px;\n    width: 18px;\n    height: 18px;\n    color: #5bb5f5;\n}\n\n.graph-modal-close-btn {\n    background: none;\n    border: none;\n    color: #888888;\n    font-size: 28px;\n    cursor: pointer;\n    line-height: 44px;\n    transition: color 0.2s;\n}\n\n.graph-modal-close-btn:hover {\n    color: #ffffff;\n}\n\n.graph-modal-body {\n    padding: 16px;\n    overflow-y: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    background-color: #121212;\n}\n\n.full-graph-image {\n    max-width: 100%;\n    max-height: 60vh;\n    object-fit: contain;\n    border-radius: 4px;\n    border: 1px solid rgba(255, 255, 255, 0.05);\n}\n\n@keyframes fadeIn {\n    from { opacity: 0; }\n    to { opacity: 1; }\n}\n\n@keyframes scaleUp {\n    from { transform: scale(0.95); opacity: 0; }\n    to { transform: scale(1); opacity: 1; }\n}\n"],"sourceRoot":""}]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___.toString();
 
@@ -65076,8 +66637,327 @@ var ___CSS_LOADER_API_SOURCEMAP_IMPORT___ = __webpack_require__(/*! ../../../../
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(/*! ../../../../../node_modules/css-loader/dist/runtime/api.js */ 31386);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `
-/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IiIsImZpbGUiOiJmbGV4LWlvLmNvbXBvbmVudC5zY3NzIn0= */`, "",{"version":3,"sources":["webpack://./src/app/gauges/gauge-property/flex-io/flex-io.component.scss"],"names":[],"mappings":";AACA,oKAAoK","sourceRoot":""}]);
+___CSS_LOADER_EXPORT___.push([module.id, `.specs-logic-container {
+  padding: 12px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+.specs-logic-container .component-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 14px 20px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--formBorder, rgba(39, 39, 39, 0.42));
+  background: var(--formExtInputBackground, #424242);
+  transition: border-color 0.2s ease;
+}
+.specs-logic-container .component-card:hover {
+  border-color: var(--formInputBorderFocus, #1177BB);
+}
+.specs-logic-container .card-main-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+.specs-logic-container .svg-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 90px;
+  flex-shrink: 0;
+}
+.specs-logic-container .svg-preview .svg-icon-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--formInputBackground, #37373D);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5b9bd5;
+}
+.specs-logic-container .svg-preview .component-name {
+  font-size: 0.75em;
+  font-weight: 600;
+  color: var(--formInputColor, #fff);
+  text-align: center;
+  max-width: 85px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.specs-logic-container .svg-preview .component-type-badge {
+  font-size: 0.6em;
+  color: var(--formInputColor, #aaa);
+  opacity: 0.6;
+  background: var(--formInputBackground, #37373D);
+  padding: 1px 5px;
+  border-radius: 3px;
+  text-align: center;
+  max-width: 85px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.specs-logic-container .details-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.specs-logic-container .details-row .form-field {
+  width: 130px;
+  flex-shrink: 0;
+}
+.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-wrapper {
+  margin: 0;
+  padding-bottom: 0;
+}
+.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-infix {
+  padding: 8px 0;
+  width: auto;
+}
+.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-outline-start,
+.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-outline-end,
+.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-outline-gap {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-outline-thick .mat-form-field-outline-start,
+.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-outline-thick .mat-form-field-outline-end,
+.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-outline-thick .mat-form-field-outline-gap {
+  border-color: var(--formInputBorderFocus, #1177BB) !important;
+}
+.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-label {
+  color: rgba(255, 255, 255, 0.55);
+}
+.specs-logic-container .details-row .form-field ::ng-deep .mat-input-element {
+  color: var(--formInputColor, #fff);
+  font-size: 13px;
+}
+.specs-logic-container .details-row .form-field ::ng-deep .mat-select-value {
+  color: var(--formInputColor, #fff) !important;
+  font-size: 13px;
+}
+.specs-logic-container .details-row .form-field ::ng-deep .mat-select-arrow {
+  color: rgba(255, 255, 255, 0.54) !important;
+}
+.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-label-wrapper {
+  overflow: visible !important;
+}
+::ng-deep .specs-logic-container .details-row .form-field.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {
+  background-color: var(--formExtInputBackground, #424242) !important;
+  padding: 0 6px !important;
+  transform: translateY(-1.1em) scale(0.75) !important;
+  width: auto !important;
+}
+::ng-deep .specs-logic-container .details-row .form-field.mat-focused .mat-form-field-label {
+  color: var(--formInputBorderFocus, #1177BB) !important;
+}
+.specs-logic-container .details-row .upload-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.specs-logic-container .details-row .upload-group .upload-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8em;
+  border-radius: 6px;
+  white-space: nowrap;
+  padding: 0 12px;
+  line-height: 34px;
+  height: 34px;
+}
+.specs-logic-container .details-row .upload-group .graph-thumb {
+  height: 34px;
+  width: 34px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--formBorder, rgba(255, 255, 255, 0.15));
+}
+.specs-logic-container .details-row .script-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8em;
+  border-radius: 6px;
+  white-space: nowrap;
+  padding: 0 14px;
+  line-height: 34px;
+  height: 34px;
+}
+.specs-logic-container .script-status-row {
+  margin-left: 106px;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+}
+.specs-logic-container .script-status-row .script-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72em;
+  font-weight: 500;
+}
+.specs-logic-container .script-status-row .script-status.attached {
+  color: #4caf50;
+}
+.specs-logic-container .script-status-row .script-status.empty {
+  color: var(--formInputColor, rgba(255, 255, 255, 0.4));
+  opacity: 0.6;
+}
+.specs-logic-container .script-status-row .script-status .status-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+.specs-logic-container .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--formInputColor, #888);
+  opacity: 0.5;
+  text-align: center;
+}
+.specs-logic-container .empty-state .empty-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 8px;
+}
+.specs-logic-container .empty-state p {
+  margin: 0;
+  font-size: 0.85em;
+}
+
+/* Script Editor Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.modal-container {
+  background: var(--workPanelBackground, #424242);
+  border-radius: 10px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  width: 680px;
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.2s ease-out;
+  overflow: hidden;
+  border: 1px solid var(--formBorder, rgba(255, 255, 255, 0.08));
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--formBorder, rgba(255, 255, 255, 0.1));
+  background: var(--headerBackground, #333333);
+}
+.modal-header .modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95em;
+  font-weight: 600;
+  color: var(--headerColor, #fff);
+}
+.modal-header button {
+  color: var(--headerColor, rgba(255, 255, 255, 0.7));
+}
+
+.modal-help {
+  padding: 8px 18px;
+  font-size: 0.78em;
+  color: var(--formInputColor, #bbb);
+  opacity: 0.7;
+  background: var(--formExtInputBackground, #37373D);
+  border-bottom: 1px solid var(--formBorder, rgba(255, 255, 255, 0.08));
+}
+.modal-help code {
+  background: var(--formInputBackground, #37373D);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.9em;
+  color: #5bb5f5;
+}
+
+.modal-body {
+  flex: 1;
+  overflow: auto;
+}
+.modal-body .modal-editor {
+  display: block;
+  height: 100%;
+}
+.modal-body .modal-editor ::ng-deep .CodeMirror {
+  height: 340px;
+  font-family: "Roboto Mono", monospace;
+  font-size: 13px;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-top: 1px solid var(--formBorder, rgba(255, 255, 255, 0.08));
+  background: var(--formExtInputBackground, #37373D);
+}
+.modal-footer .spacer {
+  flex: 1;
+}
+.modal-footer button {
+  color: var(--formInputColor, #ccc);
+}
+.modal-footer button + button {
+  margin-left: 8px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImZsZXgtaW8uY29tcG9uZW50LnNjc3MiLCIuLlxcLi5cXC4uXFwuLlxcLi5cXC4uXFwuLlxcLi5cXG5ldyUyMHBsYXRmb3JtYnVpbGRcXHhjYWRhXFxjbGllbnRcXHNyY1xcYXBwXFxnYXVnZXNcXGdhdWdlLXByb3BlcnR5XFxmbGV4LWlvXFxmbGV4LWlvLmNvbXBvbmVudC5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0UsYUFBQTtFQUNBLGlCQUFBO0VBQ0EsZ0JBQUE7QUNDRjtBRENFO0VBQ0UsYUFBQTtFQUNBLHNCQUFBO0VBQ0Esb0JBQUE7RUFDQSxrQkFBQTtFQUNBLGtCQUFBO0VBQ0Esa0JBQUE7RUFDQSwyREFBQTtFQUNBLGtEQUFBO0VBQ0Esa0NBQUE7QUNDSjtBRENJO0VBQ0Usa0RBQUE7QUNDTjtBREdFO0VBQ0UsYUFBQTtFQUNBLG1CQUFBO0VBQ0EsMkJBQUE7RUFDQSxTQUFBO0VBQ0EsV0FBQTtBQ0RKO0FESUU7RUFDRSxhQUFBO0VBQ0Esc0JBQUE7RUFDQSxtQkFBQTtFQUNBLHVCQUFBO0VBQ0EsUUFBQTtFQUNBLFdBQUE7RUFDQSxjQUFBO0FDRko7QURJSTtFQUNFLFdBQUE7RUFDQSxZQUFBO0VBQ0Esa0JBQUE7RUFDQSwrQ0FBQTtFQUNBLGFBQUE7RUFDQSxtQkFBQTtFQUNBLHVCQUFBO0VBQ0EsY0FBQTtBQ0ZOO0FES0k7RUFDRSxpQkFBQTtFQUNBLGdCQUFBO0VBQ0Esa0NBQUE7RUFDQSxrQkFBQTtFQUNBLGVBQUE7RUFDQSxnQkFBQTtFQUNBLHVCQUFBO0VBQ0EsbUJBQUE7QUNITjtBRE1JO0VBQ0UsZ0JBQUE7RUFDQSxrQ0FBQTtFQUNBLFlBQUE7RUFDQSwrQ0FBQTtFQUNBLGdCQUFBO0VBQ0Esa0JBQUE7RUFDQSxrQkFBQTtFQUNBLGVBQUE7RUFDQSxnQkFBQTtFQUNBLHVCQUFBO0VBQ0EsbUJBQUE7QUNKTjtBRFFFO0VBQ0UsT0FBQTtFQUNBLGFBQUE7RUFDQSxtQkFBQTtFQUNBLDJCQUFBO0VBQ0EsU0FBQTtFQUNBLGVBQUE7QUNOSjtBRFFJO0VBQ0UsWUFBQTtFQUNBLGNBQUE7QUNOTjtBRFFNO0VBQ0UsU0FBQTtFQUNBLGlCQUFBO0FDTlI7QURTTTtFQUNFLGNBQUE7RUFDQSxXQUFBO0FDUFI7QURXTTs7O0VBR0Usa0RBQUE7QUNUUjtBRGFROzs7RUFHRSw2REFBQTtBQ1hWO0FEZU07RUFDRSxnQ0FBQTtBQ2JSO0FEZ0JNO0VBQ0Usa0NBQUE7RUFDQSxlQUFBO0FDZFI7QURpQk07RUFDRSw2Q0FBQTtFQUNBLGVBQUE7QUNmUjtBRGtCTTtFQUNFLDJDQUFBO0FDaEJSO0FEb0JNO0VBQ0UsNEJBQUE7QUNsQlI7QURxQk07RUFDRSxtRUFBQTtFQUNBLHlCQUFBO0VBQ0Esb0RBQUE7RUFDQSxzQkFBQTtBQ25CUjtBRHNCTTtFQUNFLHNEQUFBO0FDcEJSO0FEd0JJO0VBQ0UsYUFBQTtFQUNBLG1CQUFBO0VBQ0EsUUFBQTtFQUNBLGNBQUE7QUN0Qk47QUR3Qk07RUFDRSxhQUFBO0VBQ0EsbUJBQUE7RUFDQSxRQUFBO0VBQ0EsZ0JBQUE7RUFDQSxrQkFBQTtFQUNBLG1CQUFBO0VBQ0EsZUFBQTtFQUNBLGlCQUFBO0VBQ0EsWUFBQTtBQ3RCUjtBRHlCTTtFQUNFLFlBQUE7RUFDQSxXQUFBO0VBQ0EsaUJBQUE7RUFDQSxrQkFBQTtFQUNBLDhEQUFBO0FDdkJSO0FEMkJJO0VBQ0UsYUFBQTtFQUNBLG1CQUFBO0VBQ0EsUUFBQTtFQUNBLGdCQUFBO0VBQ0Esa0JBQUE7RUFDQSxtQkFBQTtFQUNBLGVBQUE7RUFDQSxpQkFBQTtFQUNBLFlBQUE7QUN6Qk47QUQ2QkU7RUFDRSxrQkFBQTtFQUNBLGdCQUFBO0VBQ0EsYUFBQTtFQUNBLG1CQUFBO0FDM0JKO0FENkJJO0VBQ0UsYUFBQTtFQUNBLG1CQUFBO0VBQ0EsUUFBQTtFQUNBLGlCQUFBO0VBQ0EsZ0JBQUE7QUMzQk47QUQ2Qk07RUFDRSxjQUFBO0FDM0JSO0FEOEJNO0VBQ0Usc0RBQUE7RUFDQSxZQUFBO0FDNUJSO0FEK0JNO0VBQ0UsZUFBQTtFQUNBLFdBQUE7RUFDQSxZQUFBO0FDN0JSO0FEa0NFO0VBQ0UsYUFBQTtFQUNBLHNCQUFBO0VBQ0EsbUJBQUE7RUFDQSx1QkFBQTtFQUNBLGtCQUFBO0VBQ0Esa0NBQUE7RUFDQSxZQUFBO0VBQ0Esa0JBQUE7QUNoQ0o7QURrQ0k7RUFDRSxlQUFBO0VBQ0EsV0FBQTtFQUNBLFlBQUE7RUFDQSxrQkFBQTtBQ2hDTjtBRG1DSTtFQUNFLFNBQUE7RUFDQSxpQkFBQTtBQ2pDTjs7QURzQ0Esd0JBQUE7QUFDQTtFQUNFLGVBQUE7RUFDQSxNQUFBO0VBQ0EsT0FBQTtFQUNBLFlBQUE7RUFDQSxhQUFBO0VBQ0EsK0JBQUE7RUFDQSxZQUFBO0VBQ0EsYUFBQTtFQUNBLG1CQUFBO0VBQ0EsdUJBQUE7RUFDQSxnQ0FBQTtBQ25DRjs7QURzQ0E7RUFDRSwrQ0FBQTtFQUNBLG1CQUFBO0VBQ0EsMENBQUE7RUFDQSxZQUFBO0VBQ0EsZUFBQTtFQUNBLGdCQUFBO0VBQ0EsYUFBQTtFQUNBLHNCQUFBO0VBQ0EsZ0NBQUE7RUFDQSxnQkFBQTtFQUNBLDhEQUFBO0FDbkNGOztBRHNDQTtFQUNFLGFBQUE7RUFDQSxtQkFBQTtFQUNBLDhCQUFBO0VBQ0Esa0JBQUE7RUFDQSxvRUFBQTtFQUNBLDRDQUFBO0FDbkNGO0FEcUNFO0VBQ0UsYUFBQTtFQUNBLG1CQUFBO0VBQ0EsUUFBQTtFQUNBLGlCQUFBO0VBQ0EsZ0JBQUE7RUFDQSwrQkFBQTtBQ25DSjtBRHNDRTtFQUNFLG1EQUFBO0FDcENKOztBRHdDQTtFQUNFLGlCQUFBO0VBQ0EsaUJBQUE7RUFDQSxrQ0FBQTtFQUNBLFlBQUE7RUFDQSxrREFBQTtFQUNBLHFFQUFBO0FDckNGO0FEdUNFO0VBQ0UsK0NBQUE7RUFDQSxnQkFBQTtFQUNBLGtCQUFBO0VBQ0EscUNBQUE7RUFDQSxnQkFBQTtFQUNBLGNBQUE7QUNyQ0o7O0FEeUNBO0VBQ0UsT0FBQTtFQUNBLGNBQUE7QUN0Q0Y7QUR3Q0U7RUFDRSxjQUFBO0VBQ0EsWUFBQTtBQ3RDSjtBRHdDSTtFQUNFLGFBQUE7RUFDQSxxQ0FBQTtFQUNBLGVBQUE7QUN0Q047O0FEMkNBO0VBQ0UsYUFBQTtFQUNBLG1CQUFBO0VBQ0Esa0JBQUE7RUFDQSxrRUFBQTtFQUNBLGtEQUFBO0FDeENGO0FEMENFO0VBQ0UsT0FBQTtBQ3hDSjtBRDJDRTtFQUNFLGtDQUFBO0FDekNKO0FENENFO0VBQ0UsZ0JBQUE7QUMxQ0o7O0FEOENBO0VBQ0U7SUFBTyxVQUFBO0VDMUNQO0VEMkNBO0lBQUssVUFBQTtFQ3hDTDtBQUNGO0FEMENBO0VBQ0U7SUFBTywyQkFBQTtJQUE2QixVQUFBO0VDdENwQztFRHVDQTtJQUFLLHdCQUFBO0lBQTBCLFVBQUE7RUNuQy9CO0FBQ0YiLCJmaWxlIjoiZmxleC1pby5jb21wb25lbnQuc2NzcyIsInNvdXJjZXNDb250ZW50IjpbIi5zcGVjcy1sb2dpYy1jb250YWluZXIge1xuICBwYWRkaW5nOiAxMnB4O1xuICBtYXgtaGVpZ2h0OiA1MDBweDtcbiAgb3ZlcmZsb3cteTogYXV0bztcblxuICAuY29tcG9uZW50LWNhcmQge1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgZmxleC1kaXJlY3Rpb246IGNvbHVtbjtcbiAgICBhbGlnbi1pdGVtczogc3RyZXRjaDtcbiAgICBwYWRkaW5nOiAxNHB4IDIwcHg7XG4gICAgbWFyZ2luLWJvdHRvbTogOHB4O1xuICAgIGJvcmRlci1yYWRpdXM6IDhweDtcbiAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1mb3JtQm9yZGVyLCByZ2JhKDM5LCAzOSwgMzksIDAuNDIpKTtcbiAgICBiYWNrZ3JvdW5kOiB2YXIoLS1mb3JtRXh0SW5wdXRCYWNrZ3JvdW5kLCAjNDI0MjQyKTtcbiAgICB0cmFuc2l0aW9uOiBib3JkZXItY29sb3IgMC4ycyBlYXNlO1xuXG4gICAgJjpob3ZlciB7XG4gICAgICBib3JkZXItY29sb3I6IHZhcigtLWZvcm1JbnB1dEJvcmRlckZvY3VzLCAjMTE3N0JCKTtcbiAgICB9XG4gIH1cblxuICAuY2FyZC1tYWluLWNvbnRlbnQge1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICBqdXN0aWZ5LWNvbnRlbnQ6IGZsZXgtc3RhcnQ7XG4gICAgZ2FwOiAxNnB4O1xuICAgIHdpZHRoOiAxMDAlO1xuICB9XG5cbiAgLnN2Zy1wcmV2aWV3IHtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgICBnYXA6IDRweDtcbiAgICB3aWR0aDogOTBweDtcbiAgICBmbGV4LXNocmluazogMDtcblxuICAgIC5zdmctaWNvbi1jaXJjbGUge1xuICAgICAgd2lkdGg6IDM4cHg7XG4gICAgICBoZWlnaHQ6IDM4cHg7XG4gICAgICBib3JkZXItcmFkaXVzOiA1MCU7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1mb3JtSW5wdXRCYWNrZ3JvdW5kLCAjMzczNzNEKTtcbiAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICBjb2xvcjogIzViOWJkNTtcbiAgICB9XG5cbiAgICAuY29tcG9uZW50LW5hbWUge1xuICAgICAgZm9udC1zaXplOiAwLjc1ZW07XG4gICAgICBmb250LXdlaWdodDogNjAwO1xuICAgICAgY29sb3I6IHZhcigtLWZvcm1JbnB1dENvbG9yLCAjZmZmKTtcbiAgICAgIHRleHQtYWxpZ246IGNlbnRlcjtcbiAgICAgIG1heC13aWR0aDogODVweDtcbiAgICAgIG92ZXJmbG93OiBoaWRkZW47XG4gICAgICB0ZXh0LW92ZXJmbG93OiBlbGxpcHNpcztcbiAgICAgIHdoaXRlLXNwYWNlOiBub3dyYXA7XG4gICAgfVxuXG4gICAgLmNvbXBvbmVudC10eXBlLWJhZGdlIHtcbiAgICAgIGZvbnQtc2l6ZTogMC42ZW07XG4gICAgICBjb2xvcjogdmFyKC0tZm9ybUlucHV0Q29sb3IsICNhYWEpO1xuICAgICAgb3BhY2l0eTogMC42O1xuICAgICAgYmFja2dyb3VuZDogdmFyKC0tZm9ybUlucHV0QmFja2dyb3VuZCwgIzM3MzczRCk7XG4gICAgICBwYWRkaW5nOiAxcHggNXB4O1xuICAgICAgYm9yZGVyLXJhZGl1czogM3B4O1xuICAgICAgdGV4dC1hbGlnbjogY2VudGVyO1xuICAgICAgbWF4LXdpZHRoOiA4NXB4O1xuICAgICAgb3ZlcmZsb3c6IGhpZGRlbjtcbiAgICAgIHRleHQtb3ZlcmZsb3c6IGVsbGlwc2lzO1xuICAgICAgd2hpdGUtc3BhY2U6IG5vd3JhcDtcbiAgICB9XG4gIH1cblxuICAuZGV0YWlscy1yb3cge1xuICAgIGZsZXg6IDE7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgIGp1c3RpZnktY29udGVudDogZmxleC1zdGFydDtcbiAgICBnYXA6IDE0cHg7XG4gICAgZmxleC13cmFwOiB3cmFwO1xuXG4gICAgLmZvcm0tZmllbGQge1xuICAgICAgd2lkdGg6IDEzMHB4O1xuICAgICAgZmxleC1zaHJpbms6IDA7XG5cbiAgICAgIDo6bmctZGVlcCAubWF0LWZvcm0tZmllbGQtd3JhcHBlciB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgcGFkZGluZy1ib3R0b206IDA7XG4gICAgICB9XG5cbiAgICAgIDo6bmctZGVlcCAubWF0LWZvcm0tZmllbGQtaW5maXgge1xuICAgICAgICBwYWRkaW5nOiA4cHggMDtcbiAgICAgICAgd2lkdGg6IGF1dG87XG4gICAgICB9XG5cbiAgICAgIC8vIEZvcmNlIG91dGxpbmUgdG8gYWx3YXlzIGJlIHZpc2libGUgaW4gZGFyayB0aGVtZVxuICAgICAgOjpuZy1kZWVwIC5tYXQtZm9ybS1maWVsZC1vdXRsaW5lLXN0YXJ0LFxuICAgICAgOjpuZy1kZWVwIC5tYXQtZm9ybS1maWVsZC1vdXRsaW5lLWVuZCxcbiAgICAgIDo6bmctZGVlcCAubWF0LWZvcm0tZmllbGQtb3V0bGluZS1nYXAge1xuICAgICAgICBib3JkZXItY29sb3I6IHJnYmEoMjU1LCAyNTUsIDI1NSwgMC4yNSkgIWltcG9ydGFudDtcbiAgICAgIH1cblxuICAgICAgOjpuZy1kZWVwIC5tYXQtZm9ybS1maWVsZC1vdXRsaW5lLXRoaWNrIHtcbiAgICAgICAgLm1hdC1mb3JtLWZpZWxkLW91dGxpbmUtc3RhcnQsXG4gICAgICAgIC5tYXQtZm9ybS1maWVsZC1vdXRsaW5lLWVuZCxcbiAgICAgICAgLm1hdC1mb3JtLWZpZWxkLW91dGxpbmUtZ2FwIHtcbiAgICAgICAgICBib3JkZXItY29sb3I6IHZhcigtLWZvcm1JbnB1dEJvcmRlckZvY3VzLCAjMTE3N0JCKSAhaW1wb3J0YW50O1xuICAgICAgICB9XG4gICAgICB9XG5cbiAgICAgIDo6bmctZGVlcCAubWF0LWZvcm0tZmllbGQtbGFiZWwge1xuICAgICAgICBjb2xvcjogcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjU1KTtcbiAgICAgIH1cblxuICAgICAgOjpuZy1kZWVwIC5tYXQtaW5wdXQtZWxlbWVudCB7XG4gICAgICAgIGNvbG9yOiB2YXIoLS1mb3JtSW5wdXRDb2xvciwgI2ZmZik7XG4gICAgICAgIGZvbnQtc2l6ZTogMTNweDtcbiAgICAgIH1cblxuICAgICAgOjpuZy1kZWVwIC5tYXQtc2VsZWN0LXZhbHVlIHtcbiAgICAgICAgY29sb3I6IHZhcigtLWZvcm1JbnB1dENvbG9yLCAjZmZmKSAhaW1wb3J0YW50O1xuICAgICAgICBmb250LXNpemU6IDEzcHg7XG4gICAgICB9XG5cbiAgICAgIDo6bmctZGVlcCAubWF0LXNlbGVjdC1hcnJvdyB7XG4gICAgICAgIGNvbG9yOiByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuNTQpICFpbXBvcnRhbnQ7XG4gICAgICB9XG5cbiAgICAgIC8vIENsZWFuIGZsb2F0IGFuZCBtYXNrIG91dGxpbmUgbGluZSBnYXAgKGZpeCBsaW5lIGNyb3NzaW5nIGxhYmVsKVxuICAgICAgOjpuZy1kZWVwIC5tYXQtZm9ybS1maWVsZC1sYWJlbC13cmFwcGVyIHtcbiAgICAgICAgb3ZlcmZsb3c6IHZpc2libGUgIWltcG9ydGFudDtcbiAgICAgIH1cblxuICAgICAgOjpuZy1kZWVwICYubWF0LWZvcm0tZmllbGQtY2FuLWZsb2F0Lm1hdC1mb3JtLWZpZWxkLXNob3VsZC1mbG9hdCAubWF0LWZvcm0tZmllbGQtbGFiZWwge1xuICAgICAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1mb3JtRXh0SW5wdXRCYWNrZ3JvdW5kLCAjNDI0MjQyKSAhaW1wb3J0YW50O1xuICAgICAgICBwYWRkaW5nOiAwIDZweCAhaW1wb3J0YW50O1xuICAgICAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoLTEuMWVtKSBzY2FsZSgwLjc1KSAhaW1wb3J0YW50O1xuICAgICAgICB3aWR0aDogYXV0byAhaW1wb3J0YW50O1xuICAgICAgfVxuXG4gICAgICA6Om5nLWRlZXAgJi5tYXQtZm9jdXNlZCAubWF0LWZvcm0tZmllbGQtbGFiZWwge1xuICAgICAgICBjb2xvcjogdmFyKC0tZm9ybUlucHV0Qm9yZGVyRm9jdXMsICMxMTc3QkIpICFpbXBvcnRhbnQ7XG4gICAgICB9XG4gICAgfVxuXG4gICAgLnVwbG9hZC1ncm91cCB7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgIGdhcDogOHB4O1xuICAgICAgZmxleC1zaHJpbms6IDA7XG5cbiAgICAgIC51cGxvYWQtYnRuIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAgZ2FwOiA1cHg7XG4gICAgICAgIGZvbnQtc2l6ZTogMC44ZW07XG4gICAgICAgIGJvcmRlci1yYWRpdXM6IDZweDtcbiAgICAgICAgd2hpdGUtc3BhY2U6IG5vd3JhcDtcbiAgICAgICAgcGFkZGluZzogMCAxMnB4O1xuICAgICAgICBsaW5lLWhlaWdodDogMzRweDtcbiAgICAgICAgaGVpZ2h0OiAzNHB4O1xuICAgICAgfVxuXG4gICAgICAuZ3JhcGgtdGh1bWIge1xuICAgICAgICBoZWlnaHQ6IDM0cHg7XG4gICAgICAgIHdpZHRoOiAzNHB4O1xuICAgICAgICBvYmplY3QtZml0OiBjb3ZlcjtcbiAgICAgICAgYm9yZGVyLXJhZGl1czogNHB4O1xuICAgICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1mb3JtQm9yZGVyLCByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMTUpKTtcbiAgICAgIH1cbiAgICB9XG5cbiAgICAuc2NyaXB0LWJ0biB7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgIGdhcDogNXB4O1xuICAgICAgZm9udC1zaXplOiAwLjhlbTtcbiAgICAgIGJvcmRlci1yYWRpdXM6IDZweDtcbiAgICAgIHdoaXRlLXNwYWNlOiBub3dyYXA7XG4gICAgICBwYWRkaW5nOiAwIDE0cHg7XG4gICAgICBsaW5lLWhlaWdodDogMzRweDtcbiAgICAgIGhlaWdodDogMzRweDtcbiAgICB9XG4gIH1cblxuICAuc2NyaXB0LXN0YXR1cy1yb3cge1xuICAgIG1hcmdpbi1sZWZ0OiAxMDZweDtcbiAgICBwYWRkaW5nLXRvcDogNnB4O1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcblxuICAgIC5zY3JpcHQtc3RhdHVzIHtcbiAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgICAgZ2FwOiA0cHg7XG4gICAgICBmb250LXNpemU6IDAuNzJlbTtcbiAgICAgIGZvbnQtd2VpZ2h0OiA1MDA7XG5cbiAgICAgICYuYXR0YWNoZWQge1xuICAgICAgICBjb2xvcjogIzRjYWY1MDtcbiAgICAgIH1cblxuICAgICAgJi5lbXB0eSB7XG4gICAgICAgIGNvbG9yOiB2YXIoLS1mb3JtSW5wdXRDb2xvciwgcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjQpKTtcbiAgICAgICAgb3BhY2l0eTogMC42O1xuICAgICAgfVxuXG4gICAgICAuc3RhdHVzLWljb24ge1xuICAgICAgICBmb250LXNpemU6IDE0cHg7XG4gICAgICAgIHdpZHRoOiAxNHB4O1xuICAgICAgICBoZWlnaHQ6IDE0cHg7XG4gICAgICB9XG4gICAgfVxuICB9XG5cbiAgLmVtcHR5LXN0YXRlIHtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgICBwYWRkaW5nOiA0MHB4IDIwcHg7XG4gICAgY29sb3I6IHZhcigtLWZvcm1JbnB1dENvbG9yLCAjODg4KTtcbiAgICBvcGFjaXR5OiAwLjU7XG4gICAgdGV4dC1hbGlnbjogY2VudGVyO1xuXG4gICAgLmVtcHR5LWljb24ge1xuICAgICAgZm9udC1zaXplOiAzNnB4O1xuICAgICAgd2lkdGg6IDM2cHg7XG4gICAgICBoZWlnaHQ6IDM2cHg7XG4gICAgICBtYXJnaW4tYm90dG9tOiA4cHg7XG4gICAgfVxuXG4gICAgcCB7XG4gICAgICBtYXJnaW46IDA7XG4gICAgICBmb250LXNpemU6IDAuODVlbTtcbiAgICB9XG4gIH1cbn1cblxuLyogU2NyaXB0IEVkaXRvciBNb2RhbCAqL1xuLm1vZGFsLW92ZXJsYXkge1xuICBwb3NpdGlvbjogZml4ZWQ7XG4gIHRvcDogMDtcbiAgbGVmdDogMDtcbiAgd2lkdGg6IDEwMHZ3O1xuICBoZWlnaHQ6IDEwMHZoO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNTUpO1xuICB6LWluZGV4OiA5MDA7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICBhbmltYXRpb246IGZhZGVJbiAwLjE1cyBlYXNlLW91dDtcbn1cblxuLm1vZGFsLWNvbnRhaW5lciB7XG4gIGJhY2tncm91bmQ6IHZhcigtLXdvcmtQYW5lbEJhY2tncm91bmQsICM0MjQyNDIpO1xuICBib3JkZXItcmFkaXVzOiAxMHB4O1xuICBib3gtc2hhZG93OiAwIDE2cHggNDhweCByZ2JhKDAsIDAsIDAsIDAuNCk7XG4gIHdpZHRoOiA2ODBweDtcbiAgbWF4LXdpZHRoOiA5MHZ3O1xuICBtYXgtaGVpZ2h0OiA4NXZoO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICBhbmltYXRpb246IHNsaWRlVXAgMC4ycyBlYXNlLW91dDtcbiAgb3ZlcmZsb3c6IGhpZGRlbjtcbiAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tZm9ybUJvcmRlciwgcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA4KSk7XG59XG5cbi5tb2RhbC1oZWFkZXIge1xuICBkaXNwbGF5OiBmbGV4O1xuICBhbGlnbi1pdGVtczogY2VudGVyO1xuICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47XG4gIHBhZGRpbmc6IDE0cHggMThweDtcbiAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkIHZhcigtLWZvcm1Cb3JkZXIsIHJnYmEoMjU1LCAyNTUsIDI1NSwgMC4xKSk7XG4gIGJhY2tncm91bmQ6IHZhcigtLWhlYWRlckJhY2tncm91bmQsICMzMzMzMzMpO1xuXG4gIC5tb2RhbC10aXRsZSB7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgIGdhcDogOHB4O1xuICAgIGZvbnQtc2l6ZTogMC45NWVtO1xuICAgIGZvbnQtd2VpZ2h0OiA2MDA7XG4gICAgY29sb3I6IHZhcigtLWhlYWRlckNvbG9yLCAjZmZmKTtcbiAgfVxuXG4gIGJ1dHRvbiB7XG4gICAgY29sb3I6IHZhcigtLWhlYWRlckNvbG9yLCByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuNykpO1xuICB9XG59XG5cbi5tb2RhbC1oZWxwIHtcbiAgcGFkZGluZzogOHB4IDE4cHg7XG4gIGZvbnQtc2l6ZTogMC43OGVtO1xuICBjb2xvcjogdmFyKC0tZm9ybUlucHV0Q29sb3IsICNiYmIpO1xuICBvcGFjaXR5OiAwLjc7XG4gIGJhY2tncm91bmQ6IHZhcigtLWZvcm1FeHRJbnB1dEJhY2tncm91bmQsICMzNzM3M0QpO1xuICBib3JkZXItYm90dG9tOiAxcHggc29saWQgdmFyKC0tZm9ybUJvcmRlciwgcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA4KSk7XG5cbiAgY29kZSB7XG4gICAgYmFja2dyb3VuZDogdmFyKC0tZm9ybUlucHV0QmFja2dyb3VuZCwgIzM3MzczRCk7XG4gICAgcGFkZGluZzogMXB4IDRweDtcbiAgICBib3JkZXItcmFkaXVzOiAzcHg7XG4gICAgZm9udC1mYW1pbHk6ICdSb2JvdG8gTW9ubycsIG1vbm9zcGFjZTtcbiAgICBmb250LXNpemU6IDAuOWVtO1xuICAgIGNvbG9yOiAjNWJiNWY1O1xuICB9XG59XG5cbi5tb2RhbC1ib2R5IHtcbiAgZmxleDogMTtcbiAgb3ZlcmZsb3c6IGF1dG87XG5cbiAgLm1vZGFsLWVkaXRvciB7XG4gICAgZGlzcGxheTogYmxvY2s7XG4gICAgaGVpZ2h0OiAxMDAlO1xuXG4gICAgOjpuZy1kZWVwIC5Db2RlTWlycm9yIHtcbiAgICAgIGhlaWdodDogMzQwcHg7XG4gICAgICBmb250LWZhbWlseTogJ1JvYm90byBNb25vJywgbW9ub3NwYWNlO1xuICAgICAgZm9udC1zaXplOiAxM3B4O1xuICAgIH1cbiAgfVxufVxuXG4ubW9kYWwtZm9vdGVyIHtcbiAgZGlzcGxheTogZmxleDtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgcGFkZGluZzogMTBweCAxOHB4O1xuICBib3JkZXItdG9wOiAxcHggc29saWQgdmFyKC0tZm9ybUJvcmRlciwgcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA4KSk7XG4gIGJhY2tncm91bmQ6IHZhcigtLWZvcm1FeHRJbnB1dEJhY2tncm91bmQsICMzNzM3M0QpO1xuXG4gIC5zcGFjZXIge1xuICAgIGZsZXg6IDE7XG4gIH1cblxuICBidXR0b24ge1xuICAgIGNvbG9yOiB2YXIoLS1mb3JtSW5wdXRDb2xvciwgI2NjYyk7XG4gIH1cblxuICBidXR0b24gKyBidXR0b24ge1xuICAgIG1hcmdpbi1sZWZ0OiA4cHg7XG4gIH1cbn1cblxuQGtleWZyYW1lcyBmYWRlSW4ge1xuICBmcm9tIHsgb3BhY2l0eTogMDsgfVxuICB0byB7IG9wYWNpdHk6IDE7IH1cbn1cblxuQGtleWZyYW1lcyBzbGlkZVVwIHtcbiAgZnJvbSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWSgyMHB4KTsgb3BhY2l0eTogMDsgfVxuICB0byB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWSgwKTsgb3BhY2l0eTogMTsgfVxufVxuIiwiLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciB7XG4gIHBhZGRpbmc6IDEycHg7XG4gIG1heC1oZWlnaHQ6IDUwMHB4O1xuICBvdmVyZmxvdy15OiBhdXRvO1xufVxuLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuY29tcG9uZW50LWNhcmQge1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICBhbGlnbi1pdGVtczogc3RyZXRjaDtcbiAgcGFkZGluZzogMTRweCAyMHB4O1xuICBtYXJnaW4tYm90dG9tOiA4cHg7XG4gIGJvcmRlci1yYWRpdXM6IDhweDtcbiAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tZm9ybUJvcmRlciwgcmdiYSgzOSwgMzksIDM5LCAwLjQyKSk7XG4gIGJhY2tncm91bmQ6IHZhcigtLWZvcm1FeHRJbnB1dEJhY2tncm91bmQsICM0MjQyNDIpO1xuICB0cmFuc2l0aW9uOiBib3JkZXItY29sb3IgMC4ycyBlYXNlO1xufVxuLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuY29tcG9uZW50LWNhcmQ6aG92ZXIge1xuICBib3JkZXItY29sb3I6IHZhcigtLWZvcm1JbnB1dEJvcmRlckZvY3VzLCAjMTE3N0JCKTtcbn1cbi5zcGVjcy1sb2dpYy1jb250YWluZXIgLmNhcmQtbWFpbi1jb250ZW50IHtcbiAgZGlzcGxheTogZmxleDtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAganVzdGlmeS1jb250ZW50OiBmbGV4LXN0YXJ0O1xuICBnYXA6IDE2cHg7XG4gIHdpZHRoOiAxMDAlO1xufVxuLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuc3ZnLXByZXZpZXcge1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICBhbGlnbi1pdGVtczogY2VudGVyO1xuICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgZ2FwOiA0cHg7XG4gIHdpZHRoOiA5MHB4O1xuICBmbGV4LXNocmluazogMDtcbn1cbi5zcGVjcy1sb2dpYy1jb250YWluZXIgLnN2Zy1wcmV2aWV3IC5zdmctaWNvbi1jaXJjbGUge1xuICB3aWR0aDogMzhweDtcbiAgaGVpZ2h0OiAzOHB4O1xuICBib3JkZXItcmFkaXVzOiA1MCU7XG4gIGJhY2tncm91bmQ6IHZhcigtLWZvcm1JbnB1dEJhY2tncm91bmQsICMzNzM3M0QpO1xuICBkaXNwbGF5OiBmbGV4O1xuICBhbGlnbi1pdGVtczogY2VudGVyO1xuICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgY29sb3I6ICM1YjliZDU7XG59XG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5zdmctcHJldmlldyAuY29tcG9uZW50LW5hbWUge1xuICBmb250LXNpemU6IDAuNzVlbTtcbiAgZm9udC13ZWlnaHQ6IDYwMDtcbiAgY29sb3I6IHZhcigtLWZvcm1JbnB1dENvbG9yLCAjZmZmKTtcbiAgdGV4dC1hbGlnbjogY2VudGVyO1xuICBtYXgtd2lkdGg6IDg1cHg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIHRleHQtb3ZlcmZsb3c6IGVsbGlwc2lzO1xuICB3aGl0ZS1zcGFjZTogbm93cmFwO1xufVxuLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuc3ZnLXByZXZpZXcgLmNvbXBvbmVudC10eXBlLWJhZGdlIHtcbiAgZm9udC1zaXplOiAwLjZlbTtcbiAgY29sb3I6IHZhcigtLWZvcm1JbnB1dENvbG9yLCAjYWFhKTtcbiAgb3BhY2l0eTogMC42O1xuICBiYWNrZ3JvdW5kOiB2YXIoLS1mb3JtSW5wdXRCYWNrZ3JvdW5kLCAjMzczNzNEKTtcbiAgcGFkZGluZzogMXB4IDVweDtcbiAgYm9yZGVyLXJhZGl1czogM3B4O1xuICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gIG1heC13aWR0aDogODVweDtcbiAgb3ZlcmZsb3c6IGhpZGRlbjtcbiAgdGV4dC1vdmVyZmxvdzogZWxsaXBzaXM7XG4gIHdoaXRlLXNwYWNlOiBub3dyYXA7XG59XG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5kZXRhaWxzLXJvdyB7XG4gIGZsZXg6IDE7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGp1c3RpZnktY29udGVudDogZmxleC1zdGFydDtcbiAgZ2FwOiAxNHB4O1xuICBmbGV4LXdyYXA6IHdyYXA7XG59XG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5kZXRhaWxzLXJvdyAuZm9ybS1maWVsZCB7XG4gIHdpZHRoOiAxMzBweDtcbiAgZmxleC1zaHJpbms6IDA7XG59XG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5kZXRhaWxzLXJvdyAuZm9ybS1maWVsZCA6Om5nLWRlZXAgLm1hdC1mb3JtLWZpZWxkLXdyYXBwZXIge1xuICBtYXJnaW46IDA7XG4gIHBhZGRpbmctYm90dG9tOiAwO1xufVxuLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuZGV0YWlscy1yb3cgLmZvcm0tZmllbGQgOjpuZy1kZWVwIC5tYXQtZm9ybS1maWVsZC1pbmZpeCB7XG4gIHBhZGRpbmc6IDhweCAwO1xuICB3aWR0aDogYXV0bztcbn1cbi5zcGVjcy1sb2dpYy1jb250YWluZXIgLmRldGFpbHMtcm93IC5mb3JtLWZpZWxkIDo6bmctZGVlcCAubWF0LWZvcm0tZmllbGQtb3V0bGluZS1zdGFydCxcbi5zcGVjcy1sb2dpYy1jb250YWluZXIgLmRldGFpbHMtcm93IC5mb3JtLWZpZWxkIDo6bmctZGVlcCAubWF0LWZvcm0tZmllbGQtb3V0bGluZS1lbmQsXG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5kZXRhaWxzLXJvdyAuZm9ybS1maWVsZCA6Om5nLWRlZXAgLm1hdC1mb3JtLWZpZWxkLW91dGxpbmUtZ2FwIHtcbiAgYm9yZGVyLWNvbG9yOiByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMjUpICFpbXBvcnRhbnQ7XG59XG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5kZXRhaWxzLXJvdyAuZm9ybS1maWVsZCA6Om5nLWRlZXAgLm1hdC1mb3JtLWZpZWxkLW91dGxpbmUtdGhpY2sgLm1hdC1mb3JtLWZpZWxkLW91dGxpbmUtc3RhcnQsXG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5kZXRhaWxzLXJvdyAuZm9ybS1maWVsZCA6Om5nLWRlZXAgLm1hdC1mb3JtLWZpZWxkLW91dGxpbmUtdGhpY2sgLm1hdC1mb3JtLWZpZWxkLW91dGxpbmUtZW5kLFxuLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuZGV0YWlscy1yb3cgLmZvcm0tZmllbGQgOjpuZy1kZWVwIC5tYXQtZm9ybS1maWVsZC1vdXRsaW5lLXRoaWNrIC5tYXQtZm9ybS1maWVsZC1vdXRsaW5lLWdhcCB7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZm9ybUlucHV0Qm9yZGVyRm9jdXMsICMxMTc3QkIpICFpbXBvcnRhbnQ7XG59XG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5kZXRhaWxzLXJvdyAuZm9ybS1maWVsZCA6Om5nLWRlZXAgLm1hdC1mb3JtLWZpZWxkLWxhYmVsIHtcbiAgY29sb3I6IHJnYmEoMjU1LCAyNTUsIDI1NSwgMC41NSk7XG59XG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5kZXRhaWxzLXJvdyAuZm9ybS1maWVsZCA6Om5nLWRlZXAgLm1hdC1pbnB1dC1lbGVtZW50IHtcbiAgY29sb3I6IHZhcigtLWZvcm1JbnB1dENvbG9yLCAjZmZmKTtcbiAgZm9udC1zaXplOiAxM3B4O1xufVxuLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuZGV0YWlscy1yb3cgLmZvcm0tZmllbGQgOjpuZy1kZWVwIC5tYXQtc2VsZWN0LXZhbHVlIHtcbiAgY29sb3I6IHZhcigtLWZvcm1JbnB1dENvbG9yLCAjZmZmKSAhaW1wb3J0YW50O1xuICBmb250LXNpemU6IDEzcHg7XG59XG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5kZXRhaWxzLXJvdyAuZm9ybS1maWVsZCA6Om5nLWRlZXAgLm1hdC1zZWxlY3QtYXJyb3cge1xuICBjb2xvcjogcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjU0KSAhaW1wb3J0YW50O1xufVxuLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuZGV0YWlscy1yb3cgLmZvcm0tZmllbGQgOjpuZy1kZWVwIC5tYXQtZm9ybS1maWVsZC1sYWJlbC13cmFwcGVyIHtcbiAgb3ZlcmZsb3c6IHZpc2libGUgIWltcG9ydGFudDtcbn1cbjo6bmctZGVlcCAuc3BlY3MtbG9naWMtY29udGFpbmVyIC5kZXRhaWxzLXJvdyAuZm9ybS1maWVsZC5tYXQtZm9ybS1maWVsZC1jYW4tZmxvYXQubWF0LWZvcm0tZmllbGQtc2hvdWxkLWZsb2F0IC5tYXQtZm9ybS1maWVsZC1sYWJlbCB7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWZvcm1FeHRJbnB1dEJhY2tncm91bmQsICM0MjQyNDIpICFpbXBvcnRhbnQ7XG4gIHBhZGRpbmc6IDAgNnB4ICFpbXBvcnRhbnQ7XG4gIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgtMS4xZW0pIHNjYWxlKDAuNzUpICFpbXBvcnRhbnQ7XG4gIHdpZHRoOiBhdXRvICFpbXBvcnRhbnQ7XG59XG46Om5nLWRlZXAgLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuZGV0YWlscy1yb3cgLmZvcm0tZmllbGQubWF0LWZvY3VzZWQgLm1hdC1mb3JtLWZpZWxkLWxhYmVsIHtcbiAgY29sb3I6IHZhcigtLWZvcm1JbnB1dEJvcmRlckZvY3VzLCAjMTE3N0JCKSAhaW1wb3J0YW50O1xufVxuLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuZGV0YWlscy1yb3cgLnVwbG9hZC1ncm91cCB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGdhcDogOHB4O1xuICBmbGV4LXNocmluazogMDtcbn1cbi5zcGVjcy1sb2dpYy1jb250YWluZXIgLmRldGFpbHMtcm93IC51cGxvYWQtZ3JvdXAgLnVwbG9hZC1idG4ge1xuICBkaXNwbGF5OiBmbGV4O1xuICBhbGlnbi1pdGVtczogY2VudGVyO1xuICBnYXA6IDVweDtcbiAgZm9udC1zaXplOiAwLjhlbTtcbiAgYm9yZGVyLXJhZGl1czogNnB4O1xuICB3aGl0ZS1zcGFjZTogbm93cmFwO1xuICBwYWRkaW5nOiAwIDEycHg7XG4gIGxpbmUtaGVpZ2h0OiAzNHB4O1xuICBoZWlnaHQ6IDM0cHg7XG59XG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5kZXRhaWxzLXJvdyAudXBsb2FkLWdyb3VwIC5ncmFwaC10aHVtYiB7XG4gIGhlaWdodDogMzRweDtcbiAgd2lkdGg6IDM0cHg7XG4gIG9iamVjdC1maXQ6IGNvdmVyO1xuICBib3JkZXItcmFkaXVzOiA0cHg7XG4gIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWZvcm1Cb3JkZXIsIHJnYmEoMjU1LCAyNTUsIDI1NSwgMC4xNSkpO1xufVxuLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuZGV0YWlscy1yb3cgLnNjcmlwdC1idG4ge1xuICBkaXNwbGF5OiBmbGV4O1xuICBhbGlnbi1pdGVtczogY2VudGVyO1xuICBnYXA6IDVweDtcbiAgZm9udC1zaXplOiAwLjhlbTtcbiAgYm9yZGVyLXJhZGl1czogNnB4O1xuICB3aGl0ZS1zcGFjZTogbm93cmFwO1xuICBwYWRkaW5nOiAwIDE0cHg7XG4gIGxpbmUtaGVpZ2h0OiAzNHB4O1xuICBoZWlnaHQ6IDM0cHg7XG59XG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5zY3JpcHQtc3RhdHVzLXJvdyB7XG4gIG1hcmdpbi1sZWZ0OiAxMDZweDtcbiAgcGFkZGluZy10b3A6IDZweDtcbiAgZGlzcGxheTogZmxleDtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbn1cbi5zcGVjcy1sb2dpYy1jb250YWluZXIgLnNjcmlwdC1zdGF0dXMtcm93IC5zY3JpcHQtc3RhdHVzIHtcbiAgZGlzcGxheTogZmxleDtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgZ2FwOiA0cHg7XG4gIGZvbnQtc2l6ZTogMC43MmVtO1xuICBmb250LXdlaWdodDogNTAwO1xufVxuLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuc2NyaXB0LXN0YXR1cy1yb3cgLnNjcmlwdC1zdGF0dXMuYXR0YWNoZWQge1xuICBjb2xvcjogIzRjYWY1MDtcbn1cbi5zcGVjcy1sb2dpYy1jb250YWluZXIgLnNjcmlwdC1zdGF0dXMtcm93IC5zY3JpcHQtc3RhdHVzLmVtcHR5IHtcbiAgY29sb3I6IHZhcigtLWZvcm1JbnB1dENvbG9yLCByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuNCkpO1xuICBvcGFjaXR5OiAwLjY7XG59XG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5zY3JpcHQtc3RhdHVzLXJvdyAuc2NyaXB0LXN0YXR1cyAuc3RhdHVzLWljb24ge1xuICBmb250LXNpemU6IDE0cHg7XG4gIHdpZHRoOiAxNHB4O1xuICBoZWlnaHQ6IDE0cHg7XG59XG4uc3BlY3MtbG9naWMtY29udGFpbmVyIC5lbXB0eS1zdGF0ZSB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICBwYWRkaW5nOiA0MHB4IDIwcHg7XG4gIGNvbG9yOiB2YXIoLS1mb3JtSW5wdXRDb2xvciwgIzg4OCk7XG4gIG9wYWNpdHk6IDAuNTtcbiAgdGV4dC1hbGlnbjogY2VudGVyO1xufVxuLnNwZWNzLWxvZ2ljLWNvbnRhaW5lciAuZW1wdHktc3RhdGUgLmVtcHR5LWljb24ge1xuICBmb250LXNpemU6IDM2cHg7XG4gIHdpZHRoOiAzNnB4O1xuICBoZWlnaHQ6IDM2cHg7XG4gIG1hcmdpbi1ib3R0b206IDhweDtcbn1cbi5zcGVjcy1sb2dpYy1jb250YWluZXIgLmVtcHR5LXN0YXRlIHAge1xuICBtYXJnaW46IDA7XG4gIGZvbnQtc2l6ZTogMC44NWVtO1xufVxuXG4vKiBTY3JpcHQgRWRpdG9yIE1vZGFsICovXG4ubW9kYWwtb3ZlcmxheSB7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgdG9wOiAwO1xuICBsZWZ0OiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIGJhY2tncm91bmQ6IHJnYmEoMCwgMCwgMCwgMC41NSk7XG4gIHotaW5kZXg6IDkwMDtcbiAgZGlzcGxheTogZmxleDtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gIGFuaW1hdGlvbjogZmFkZUluIDAuMTVzIGVhc2Utb3V0O1xufVxuXG4ubW9kYWwtY29udGFpbmVyIHtcbiAgYmFja2dyb3VuZDogdmFyKC0td29ya1BhbmVsQmFja2dyb3VuZCwgIzQyNDI0Mik7XG4gIGJvcmRlci1yYWRpdXM6IDEwcHg7XG4gIGJveC1zaGFkb3c6IDAgMTZweCA0OHB4IHJnYmEoMCwgMCwgMCwgMC40KTtcbiAgd2lkdGg6IDY4MHB4O1xuICBtYXgtd2lkdGg6IDkwdnc7XG4gIG1heC1oZWlnaHQ6IDg1dmg7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gIGFuaW1hdGlvbjogc2xpZGVVcCAwLjJzIGVhc2Utb3V0O1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1mb3JtQm9yZGVyLCByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMDgpKTtcbn1cblxuLm1vZGFsLWhlYWRlciB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcbiAgcGFkZGluZzogMTRweCAxOHB4O1xuICBib3JkZXItYm90dG9tOiAxcHggc29saWQgdmFyKC0tZm9ybUJvcmRlciwgcmdiYSgyNTUsIDI1NSwgMjU1LCAwLjEpKTtcbiAgYmFja2dyb3VuZDogdmFyKC0taGVhZGVyQmFja2dyb3VuZCwgIzMzMzMzMyk7XG59XG4ubW9kYWwtaGVhZGVyIC5tb2RhbC10aXRsZSB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGdhcDogOHB4O1xuICBmb250LXNpemU6IDAuOTVlbTtcbiAgZm9udC13ZWlnaHQ6IDYwMDtcbiAgY29sb3I6IHZhcigtLWhlYWRlckNvbG9yLCAjZmZmKTtcbn1cbi5tb2RhbC1oZWFkZXIgYnV0dG9uIHtcbiAgY29sb3I6IHZhcigtLWhlYWRlckNvbG9yLCByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuNykpO1xufVxuXG4ubW9kYWwtaGVscCB7XG4gIHBhZGRpbmc6IDhweCAxOHB4O1xuICBmb250LXNpemU6IDAuNzhlbTtcbiAgY29sb3I6IHZhcigtLWZvcm1JbnB1dENvbG9yLCAjYmJiKTtcbiAgb3BhY2l0eTogMC43O1xuICBiYWNrZ3JvdW5kOiB2YXIoLS1mb3JtRXh0SW5wdXRCYWNrZ3JvdW5kLCAjMzczNzNEKTtcbiAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkIHZhcigtLWZvcm1Cb3JkZXIsIHJnYmEoMjU1LCAyNTUsIDI1NSwgMC4wOCkpO1xufVxuLm1vZGFsLWhlbHAgY29kZSB7XG4gIGJhY2tncm91bmQ6IHZhcigtLWZvcm1JbnB1dEJhY2tncm91bmQsICMzNzM3M0QpO1xuICBwYWRkaW5nOiAxcHggNHB4O1xuICBib3JkZXItcmFkaXVzOiAzcHg7XG4gIGZvbnQtZmFtaWx5OiBcIlJvYm90byBNb25vXCIsIG1vbm9zcGFjZTtcbiAgZm9udC1zaXplOiAwLjllbTtcbiAgY29sb3I6ICM1YmI1ZjU7XG59XG5cbi5tb2RhbC1ib2R5IHtcbiAgZmxleDogMTtcbiAgb3ZlcmZsb3c6IGF1dG87XG59XG4ubW9kYWwtYm9keSAubW9kYWwtZWRpdG9yIHtcbiAgZGlzcGxheTogYmxvY2s7XG4gIGhlaWdodDogMTAwJTtcbn1cbi5tb2RhbC1ib2R5IC5tb2RhbC1lZGl0b3IgOjpuZy1kZWVwIC5Db2RlTWlycm9yIHtcbiAgaGVpZ2h0OiAzNDBweDtcbiAgZm9udC1mYW1pbHk6IFwiUm9ib3RvIE1vbm9cIiwgbW9ub3NwYWNlO1xuICBmb250LXNpemU6IDEzcHg7XG59XG5cbi5tb2RhbC1mb290ZXIge1xuICBkaXNwbGF5OiBmbGV4O1xuICBhbGlnbi1pdGVtczogY2VudGVyO1xuICBwYWRkaW5nOiAxMHB4IDE4cHg7XG4gIGJvcmRlci10b3A6IDFweCBzb2xpZCB2YXIoLS1mb3JtQm9yZGVyLCByZ2JhKDI1NSwgMjU1LCAyNTUsIDAuMDgpKTtcbiAgYmFja2dyb3VuZDogdmFyKC0tZm9ybUV4dElucHV0QmFja2dyb3VuZCwgIzM3MzczRCk7XG59XG4ubW9kYWwtZm9vdGVyIC5zcGFjZXIge1xuICBmbGV4OiAxO1xufVxuLm1vZGFsLWZvb3RlciBidXR0b24ge1xuICBjb2xvcjogdmFyKC0tZm9ybUlucHV0Q29sb3IsICNjY2MpO1xufVxuLm1vZGFsLWZvb3RlciBidXR0b24gKyBidXR0b24ge1xuICBtYXJnaW4tbGVmdDogOHB4O1xufVxuXG5Aa2V5ZnJhbWVzIGZhZGVJbiB7XG4gIGZyb20ge1xuICAgIG9wYWNpdHk6IDA7XG4gIH1cbiAgdG8ge1xuICAgIG9wYWNpdHk6IDE7XG4gIH1cbn1cbkBrZXlmcmFtZXMgc2xpZGVVcCB7XG4gIGZyb20ge1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgyMHB4KTtcbiAgICBvcGFjaXR5OiAwO1xuICB9XG4gIHRvIHtcbiAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMCk7XG4gICAgb3BhY2l0eTogMTtcbiAgfVxufSJdfQ== */`, "",{"version":3,"sources":["webpack://./src/app/gauges/gauge-property/flex-io/flex-io.component.scss","webpack://./../../../new%20platformbuild/xcada/client/src/app/gauges/gauge-property/flex-io/flex-io.component.scss"],"names":[],"mappings":"AAAA;EACE,aAAA;EACA,iBAAA;EACA,gBAAA;ACCF;ADCE;EACE,aAAA;EACA,sBAAA;EACA,oBAAA;EACA,kBAAA;EACA,kBAAA;EACA,kBAAA;EACA,2DAAA;EACA,kDAAA;EACA,kCAAA;ACCJ;ADCI;EACE,kDAAA;ACCN;ADGE;EACE,aAAA;EACA,mBAAA;EACA,2BAAA;EACA,SAAA;EACA,WAAA;ACDJ;ADIE;EACE,aAAA;EACA,sBAAA;EACA,mBAAA;EACA,uBAAA;EACA,QAAA;EACA,WAAA;EACA,cAAA;ACFJ;ADII;EACE,WAAA;EACA,YAAA;EACA,kBAAA;EACA,+CAAA;EACA,aAAA;EACA,mBAAA;EACA,uBAAA;EACA,cAAA;ACFN;ADKI;EACE,iBAAA;EACA,gBAAA;EACA,kCAAA;EACA,kBAAA;EACA,eAAA;EACA,gBAAA;EACA,uBAAA;EACA,mBAAA;ACHN;ADMI;EACE,gBAAA;EACA,kCAAA;EACA,YAAA;EACA,+CAAA;EACA,gBAAA;EACA,kBAAA;EACA,kBAAA;EACA,eAAA;EACA,gBAAA;EACA,uBAAA;EACA,mBAAA;ACJN;ADQE;EACE,OAAA;EACA,aAAA;EACA,mBAAA;EACA,2BAAA;EACA,SAAA;EACA,eAAA;ACNJ;ADQI;EACE,YAAA;EACA,cAAA;ACNN;ADQM;EACE,SAAA;EACA,iBAAA;ACNR;ADSM;EACE,cAAA;EACA,WAAA;ACPR;ADWM;;;EAGE,kDAAA;ACTR;ADaQ;;;EAGE,6DAAA;ACXV;ADeM;EACE,gCAAA;ACbR;ADgBM;EACE,kCAAA;EACA,eAAA;ACdR;ADiBM;EACE,6CAAA;EACA,eAAA;ACfR;ADkBM;EACE,2CAAA;AChBR;ADoBM;EACE,4BAAA;AClBR;ADqBM;EACE,mEAAA;EACA,yBAAA;EACA,oDAAA;EACA,sBAAA;ACnBR;ADsBM;EACE,sDAAA;ACpBR;ADwBI;EACE,aAAA;EACA,mBAAA;EACA,QAAA;EACA,cAAA;ACtBN;ADwBM;EACE,aAAA;EACA,mBAAA;EACA,QAAA;EACA,gBAAA;EACA,kBAAA;EACA,mBAAA;EACA,eAAA;EACA,iBAAA;EACA,YAAA;ACtBR;ADyBM;EACE,YAAA;EACA,WAAA;EACA,iBAAA;EACA,kBAAA;EACA,8DAAA;ACvBR;AD2BI;EACE,aAAA;EACA,mBAAA;EACA,QAAA;EACA,gBAAA;EACA,kBAAA;EACA,mBAAA;EACA,eAAA;EACA,iBAAA;EACA,YAAA;ACzBN;AD6BE;EACE,kBAAA;EACA,gBAAA;EACA,aAAA;EACA,mBAAA;AC3BJ;AD6BI;EACE,aAAA;EACA,mBAAA;EACA,QAAA;EACA,iBAAA;EACA,gBAAA;AC3BN;AD6BM;EACE,cAAA;AC3BR;AD8BM;EACE,sDAAA;EACA,YAAA;AC5BR;AD+BM;EACE,eAAA;EACA,WAAA;EACA,YAAA;AC7BR;ADkCE;EACE,aAAA;EACA,sBAAA;EACA,mBAAA;EACA,uBAAA;EACA,kBAAA;EACA,kCAAA;EACA,YAAA;EACA,kBAAA;AChCJ;ADkCI;EACE,eAAA;EACA,WAAA;EACA,YAAA;EACA,kBAAA;AChCN;ADmCI;EACE,SAAA;EACA,iBAAA;ACjCN;;ADsCA,wBAAA;AACA;EACE,eAAA;EACA,MAAA;EACA,OAAA;EACA,YAAA;EACA,aAAA;EACA,+BAAA;EACA,YAAA;EACA,aAAA;EACA,mBAAA;EACA,uBAAA;EACA,gCAAA;ACnCF;;ADsCA;EACE,+CAAA;EACA,mBAAA;EACA,0CAAA;EACA,YAAA;EACA,eAAA;EACA,gBAAA;EACA,aAAA;EACA,sBAAA;EACA,gCAAA;EACA,gBAAA;EACA,8DAAA;ACnCF;;ADsCA;EACE,aAAA;EACA,mBAAA;EACA,8BAAA;EACA,kBAAA;EACA,oEAAA;EACA,4CAAA;ACnCF;ADqCE;EACE,aAAA;EACA,mBAAA;EACA,QAAA;EACA,iBAAA;EACA,gBAAA;EACA,+BAAA;ACnCJ;ADsCE;EACE,mDAAA;ACpCJ;;ADwCA;EACE,iBAAA;EACA,iBAAA;EACA,kCAAA;EACA,YAAA;EACA,kDAAA;EACA,qEAAA;ACrCF;ADuCE;EACE,+CAAA;EACA,gBAAA;EACA,kBAAA;EACA,qCAAA;EACA,gBAAA;EACA,cAAA;ACrCJ;;ADyCA;EACE,OAAA;EACA,cAAA;ACtCF;ADwCE;EACE,cAAA;EACA,YAAA;ACtCJ;ADwCI;EACE,aAAA;EACA,qCAAA;EACA,eAAA;ACtCN;;AD2CA;EACE,aAAA;EACA,mBAAA;EACA,kBAAA;EACA,kEAAA;EACA,kDAAA;ACxCF;AD0CE;EACE,OAAA;ACxCJ;AD2CE;EACE,kCAAA;ACzCJ;AD4CE;EACE,gBAAA;AC1CJ;;AD8CA;EACE;IAAO,UAAA;EC1CP;ED2CA;IAAK,UAAA;ECxCL;AACF;AD0CA;EACE;IAAO,2BAAA;IAA6B,UAAA;ECtCpC;EDuCA;IAAK,wBAAA;IAA0B,UAAA;ECnC/B;AACF;ADCA,glzBAAglzB","sourcesContent":[".specs-logic-container {\n  padding: 12px;\n  max-height: 500px;\n  overflow-y: auto;\n\n  .component-card {\n    display: flex;\n    flex-direction: column;\n    align-items: stretch;\n    padding: 14px 20px;\n    margin-bottom: 8px;\n    border-radius: 8px;\n    border: 1px solid var(--formBorder, rgba(39, 39, 39, 0.42));\n    background: var(--formExtInputBackground, #424242);\n    transition: border-color 0.2s ease;\n\n    &:hover {\n      border-color: var(--formInputBorderFocus, #1177BB);\n    }\n  }\n\n  .card-main-content {\n    display: flex;\n    align-items: center;\n    justify-content: flex-start;\n    gap: 16px;\n    width: 100%;\n  }\n\n  .svg-preview {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    gap: 4px;\n    width: 90px;\n    flex-shrink: 0;\n\n    .svg-icon-circle {\n      width: 38px;\n      height: 38px;\n      border-radius: 50%;\n      background: var(--formInputBackground, #37373D);\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      color: #5b9bd5;\n    }\n\n    .component-name {\n      font-size: 0.75em;\n      font-weight: 600;\n      color: var(--formInputColor, #fff);\n      text-align: center;\n      max-width: 85px;\n      overflow: hidden;\n      text-overflow: ellipsis;\n      white-space: nowrap;\n    }\n\n    .component-type-badge {\n      font-size: 0.6em;\n      color: var(--formInputColor, #aaa);\n      opacity: 0.6;\n      background: var(--formInputBackground, #37373D);\n      padding: 1px 5px;\n      border-radius: 3px;\n      text-align: center;\n      max-width: 85px;\n      overflow: hidden;\n      text-overflow: ellipsis;\n      white-space: nowrap;\n    }\n  }\n\n  .details-row {\n    flex: 1;\n    display: flex;\n    align-items: center;\n    justify-content: flex-start;\n    gap: 14px;\n    flex-wrap: wrap;\n\n    .form-field {\n      width: 130px;\n      flex-shrink: 0;\n\n      ::ng-deep .mat-form-field-wrapper {\n        margin: 0;\n        padding-bottom: 0;\n      }\n\n      ::ng-deep .mat-form-field-infix {\n        padding: 8px 0;\n        width: auto;\n      }\n\n      // Force outline to always be visible in dark theme\n      ::ng-deep .mat-form-field-outline-start,\n      ::ng-deep .mat-form-field-outline-end,\n      ::ng-deep .mat-form-field-outline-gap {\n        border-color: rgba(255, 255, 255, 0.25) !important;\n      }\n\n      ::ng-deep .mat-form-field-outline-thick {\n        .mat-form-field-outline-start,\n        .mat-form-field-outline-end,\n        .mat-form-field-outline-gap {\n          border-color: var(--formInputBorderFocus, #1177BB) !important;\n        }\n      }\n\n      ::ng-deep .mat-form-field-label {\n        color: rgba(255, 255, 255, 0.55);\n      }\n\n      ::ng-deep .mat-input-element {\n        color: var(--formInputColor, #fff);\n        font-size: 13px;\n      }\n\n      ::ng-deep .mat-select-value {\n        color: var(--formInputColor, #fff) !important;\n        font-size: 13px;\n      }\n\n      ::ng-deep .mat-select-arrow {\n        color: rgba(255, 255, 255, 0.54) !important;\n      }\n\n      // Clean float and mask outline line gap (fix line crossing label)\n      ::ng-deep .mat-form-field-label-wrapper {\n        overflow: visible !important;\n      }\n\n      ::ng-deep &.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {\n        background-color: var(--formExtInputBackground, #424242) !important;\n        padding: 0 6px !important;\n        transform: translateY(-1.1em) scale(0.75) !important;\n        width: auto !important;\n      }\n\n      ::ng-deep &.mat-focused .mat-form-field-label {\n        color: var(--formInputBorderFocus, #1177BB) !important;\n      }\n    }\n\n    .upload-group {\n      display: flex;\n      align-items: center;\n      gap: 8px;\n      flex-shrink: 0;\n\n      .upload-btn {\n        display: flex;\n        align-items: center;\n        gap: 5px;\n        font-size: 0.8em;\n        border-radius: 6px;\n        white-space: nowrap;\n        padding: 0 12px;\n        line-height: 34px;\n        height: 34px;\n      }\n\n      .graph-thumb {\n        height: 34px;\n        width: 34px;\n        object-fit: cover;\n        border-radius: 4px;\n        border: 1px solid var(--formBorder, rgba(255, 255, 255, 0.15));\n      }\n    }\n\n    .script-btn {\n      display: flex;\n      align-items: center;\n      gap: 5px;\n      font-size: 0.8em;\n      border-radius: 6px;\n      white-space: nowrap;\n      padding: 0 14px;\n      line-height: 34px;\n      height: 34px;\n    }\n  }\n\n  .script-status-row {\n    margin-left: 106px;\n    padding-top: 6px;\n    display: flex;\n    align-items: center;\n\n    .script-status {\n      display: flex;\n      align-items: center;\n      gap: 4px;\n      font-size: 0.72em;\n      font-weight: 500;\n\n      &.attached {\n        color: #4caf50;\n      }\n\n      &.empty {\n        color: var(--formInputColor, rgba(255, 255, 255, 0.4));\n        opacity: 0.6;\n      }\n\n      .status-icon {\n        font-size: 14px;\n        width: 14px;\n        height: 14px;\n      }\n    }\n  }\n\n  .empty-state {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    padding: 40px 20px;\n    color: var(--formInputColor, #888);\n    opacity: 0.5;\n    text-align: center;\n\n    .empty-icon {\n      font-size: 36px;\n      width: 36px;\n      height: 36px;\n      margin-bottom: 8px;\n    }\n\n    p {\n      margin: 0;\n      font-size: 0.85em;\n    }\n  }\n}\n\n/* Script Editor Modal */\n.modal-overlay {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100vw;\n  height: 100vh;\n  background: rgba(0, 0, 0, 0.55);\n  z-index: 900;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  animation: fadeIn 0.15s ease-out;\n}\n\n.modal-container {\n  background: var(--workPanelBackground, #424242);\n  border-radius: 10px;\n  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);\n  width: 680px;\n  max-width: 90vw;\n  max-height: 85vh;\n  display: flex;\n  flex-direction: column;\n  animation: slideUp 0.2s ease-out;\n  overflow: hidden;\n  border: 1px solid var(--formBorder, rgba(255, 255, 255, 0.08));\n}\n\n.modal-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 14px 18px;\n  border-bottom: 1px solid var(--formBorder, rgba(255, 255, 255, 0.1));\n  background: var(--headerBackground, #333333);\n\n  .modal-title {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    font-size: 0.95em;\n    font-weight: 600;\n    color: var(--headerColor, #fff);\n  }\n\n  button {\n    color: var(--headerColor, rgba(255, 255, 255, 0.7));\n  }\n}\n\n.modal-help {\n  padding: 8px 18px;\n  font-size: 0.78em;\n  color: var(--formInputColor, #bbb);\n  opacity: 0.7;\n  background: var(--formExtInputBackground, #37373D);\n  border-bottom: 1px solid var(--formBorder, rgba(255, 255, 255, 0.08));\n\n  code {\n    background: var(--formInputBackground, #37373D);\n    padding: 1px 4px;\n    border-radius: 3px;\n    font-family: 'Roboto Mono', monospace;\n    font-size: 0.9em;\n    color: #5bb5f5;\n  }\n}\n\n.modal-body {\n  flex: 1;\n  overflow: auto;\n\n  .modal-editor {\n    display: block;\n    height: 100%;\n\n    ::ng-deep .CodeMirror {\n      height: 340px;\n      font-family: 'Roboto Mono', monospace;\n      font-size: 13px;\n    }\n  }\n}\n\n.modal-footer {\n  display: flex;\n  align-items: center;\n  padding: 10px 18px;\n  border-top: 1px solid var(--formBorder, rgba(255, 255, 255, 0.08));\n  background: var(--formExtInputBackground, #37373D);\n\n  .spacer {\n    flex: 1;\n  }\n\n  button {\n    color: var(--formInputColor, #ccc);\n  }\n\n  button + button {\n    margin-left: 8px;\n  }\n}\n\n@keyframes fadeIn {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n\n@keyframes slideUp {\n  from { transform: translateY(20px); opacity: 0; }\n  to { transform: translateY(0); opacity: 1; }\n}\n",".specs-logic-container {\n  padding: 12px;\n  max-height: 500px;\n  overflow-y: auto;\n}\n.specs-logic-container .component-card {\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n  padding: 14px 20px;\n  margin-bottom: 8px;\n  border-radius: 8px;\n  border: 1px solid var(--formBorder, rgba(39, 39, 39, 0.42));\n  background: var(--formExtInputBackground, #424242);\n  transition: border-color 0.2s ease;\n}\n.specs-logic-container .component-card:hover {\n  border-color: var(--formInputBorderFocus, #1177BB);\n}\n.specs-logic-container .card-main-content {\n  display: flex;\n  align-items: center;\n  justify-content: flex-start;\n  gap: 16px;\n  width: 100%;\n}\n.specs-logic-container .svg-preview {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 4px;\n  width: 90px;\n  flex-shrink: 0;\n}\n.specs-logic-container .svg-preview .svg-icon-circle {\n  width: 38px;\n  height: 38px;\n  border-radius: 50%;\n  background: var(--formInputBackground, #37373D);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  color: #5b9bd5;\n}\n.specs-logic-container .svg-preview .component-name {\n  font-size: 0.75em;\n  font-weight: 600;\n  color: var(--formInputColor, #fff);\n  text-align: center;\n  max-width: 85px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.specs-logic-container .svg-preview .component-type-badge {\n  font-size: 0.6em;\n  color: var(--formInputColor, #aaa);\n  opacity: 0.6;\n  background: var(--formInputBackground, #37373D);\n  padding: 1px 5px;\n  border-radius: 3px;\n  text-align: center;\n  max-width: 85px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.specs-logic-container .details-row {\n  flex: 1;\n  display: flex;\n  align-items: center;\n  justify-content: flex-start;\n  gap: 14px;\n  flex-wrap: wrap;\n}\n.specs-logic-container .details-row .form-field {\n  width: 130px;\n  flex-shrink: 0;\n}\n.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-wrapper {\n  margin: 0;\n  padding-bottom: 0;\n}\n.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-infix {\n  padding: 8px 0;\n  width: auto;\n}\n.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-outline-start,\n.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-outline-end,\n.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-outline-gap {\n  border-color: rgba(255, 255, 255, 0.25) !important;\n}\n.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-outline-thick .mat-form-field-outline-start,\n.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-outline-thick .mat-form-field-outline-end,\n.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-outline-thick .mat-form-field-outline-gap {\n  border-color: var(--formInputBorderFocus, #1177BB) !important;\n}\n.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-label {\n  color: rgba(255, 255, 255, 0.55);\n}\n.specs-logic-container .details-row .form-field ::ng-deep .mat-input-element {\n  color: var(--formInputColor, #fff);\n  font-size: 13px;\n}\n.specs-logic-container .details-row .form-field ::ng-deep .mat-select-value {\n  color: var(--formInputColor, #fff) !important;\n  font-size: 13px;\n}\n.specs-logic-container .details-row .form-field ::ng-deep .mat-select-arrow {\n  color: rgba(255, 255, 255, 0.54) !important;\n}\n.specs-logic-container .details-row .form-field ::ng-deep .mat-form-field-label-wrapper {\n  overflow: visible !important;\n}\n::ng-deep .specs-logic-container .details-row .form-field.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label {\n  background-color: var(--formExtInputBackground, #424242) !important;\n  padding: 0 6px !important;\n  transform: translateY(-1.1em) scale(0.75) !important;\n  width: auto !important;\n}\n::ng-deep .specs-logic-container .details-row .form-field.mat-focused .mat-form-field-label {\n  color: var(--formInputBorderFocus, #1177BB) !important;\n}\n.specs-logic-container .details-row .upload-group {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n}\n.specs-logic-container .details-row .upload-group .upload-btn {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  font-size: 0.8em;\n  border-radius: 6px;\n  white-space: nowrap;\n  padding: 0 12px;\n  line-height: 34px;\n  height: 34px;\n}\n.specs-logic-container .details-row .upload-group .graph-thumb {\n  height: 34px;\n  width: 34px;\n  object-fit: cover;\n  border-radius: 4px;\n  border: 1px solid var(--formBorder, rgba(255, 255, 255, 0.15));\n}\n.specs-logic-container .details-row .script-btn {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  font-size: 0.8em;\n  border-radius: 6px;\n  white-space: nowrap;\n  padding: 0 14px;\n  line-height: 34px;\n  height: 34px;\n}\n.specs-logic-container .script-status-row {\n  margin-left: 106px;\n  padding-top: 6px;\n  display: flex;\n  align-items: center;\n}\n.specs-logic-container .script-status-row .script-status {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 0.72em;\n  font-weight: 500;\n}\n.specs-logic-container .script-status-row .script-status.attached {\n  color: #4caf50;\n}\n.specs-logic-container .script-status-row .script-status.empty {\n  color: var(--formInputColor, rgba(255, 255, 255, 0.4));\n  opacity: 0.6;\n}\n.specs-logic-container .script-status-row .script-status .status-icon {\n  font-size: 14px;\n  width: 14px;\n  height: 14px;\n}\n.specs-logic-container .empty-state {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 40px 20px;\n  color: var(--formInputColor, #888);\n  opacity: 0.5;\n  text-align: center;\n}\n.specs-logic-container .empty-state .empty-icon {\n  font-size: 36px;\n  width: 36px;\n  height: 36px;\n  margin-bottom: 8px;\n}\n.specs-logic-container .empty-state p {\n  margin: 0;\n  font-size: 0.85em;\n}\n\n/* Script Editor Modal */\n.modal-overlay {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100vw;\n  height: 100vh;\n  background: rgba(0, 0, 0, 0.55);\n  z-index: 900;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  animation: fadeIn 0.15s ease-out;\n}\n\n.modal-container {\n  background: var(--workPanelBackground, #424242);\n  border-radius: 10px;\n  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);\n  width: 680px;\n  max-width: 90vw;\n  max-height: 85vh;\n  display: flex;\n  flex-direction: column;\n  animation: slideUp 0.2s ease-out;\n  overflow: hidden;\n  border: 1px solid var(--formBorder, rgba(255, 255, 255, 0.08));\n}\n\n.modal-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 14px 18px;\n  border-bottom: 1px solid var(--formBorder, rgba(255, 255, 255, 0.1));\n  background: var(--headerBackground, #333333);\n}\n.modal-header .modal-title {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 0.95em;\n  font-weight: 600;\n  color: var(--headerColor, #fff);\n}\n.modal-header button {\n  color: var(--headerColor, rgba(255, 255, 255, 0.7));\n}\n\n.modal-help {\n  padding: 8px 18px;\n  font-size: 0.78em;\n  color: var(--formInputColor, #bbb);\n  opacity: 0.7;\n  background: var(--formExtInputBackground, #37373D);\n  border-bottom: 1px solid var(--formBorder, rgba(255, 255, 255, 0.08));\n}\n.modal-help code {\n  background: var(--formInputBackground, #37373D);\n  padding: 1px 4px;\n  border-radius: 3px;\n  font-family: \"Roboto Mono\", monospace;\n  font-size: 0.9em;\n  color: #5bb5f5;\n}\n\n.modal-body {\n  flex: 1;\n  overflow: auto;\n}\n.modal-body .modal-editor {\n  display: block;\n  height: 100%;\n}\n.modal-body .modal-editor ::ng-deep .CodeMirror {\n  height: 340px;\n  font-family: \"Roboto Mono\", monospace;\n  font-size: 13px;\n}\n\n.modal-footer {\n  display: flex;\n  align-items: center;\n  padding: 10px 18px;\n  border-top: 1px solid var(--formBorder, rgba(255, 255, 255, 0.08));\n  background: var(--formExtInputBackground, #37373D);\n}\n.modal-footer .spacer {\n  flex: 1;\n}\n.modal-footer button {\n  color: var(--formInputColor, #ccc);\n}\n.modal-footer button + button {\n  margin-left: 8px;\n}\n\n@keyframes fadeIn {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@keyframes slideUp {\n  from {\n    transform: translateY(20px);\n    opacity: 0;\n  }\n  to {\n    transform: translateY(0);\n    opacity: 1;\n  }\n}"],"sourceRoot":""}]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___.toString();
 
@@ -65254,6 +67134,10 @@ var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_SOUR
 ___CSS_LOADER_EXPORT___.push([module.id, `:host .container {
   width: 760px;
   position: relative;
+  padding: 8px 16px 0 16px;
+}
+:host mat-tab-group {
+  margin-top: 10px;
 }
 :host .toolbox {
   float: right;
@@ -65283,7 +67167,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:host .container {
 :host .mat-tab-container > div {
   display: block;
 }
-/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImdhdWdlLXByb3BlcnR5LmNvbXBvbmVudC5zY3NzIiwiLi5cXC4uXFwuLlxcLi5cXC4uXFwuLlxcLi5cXG5ldyUyMHBsYXRmb3JtYnVpbGRcXHhjYWRhXFxjbGllbnRcXHNyY1xcYXBwXFxnYXVnZXNcXGdhdWdlLXByb3BlcnR5XFxnYXVnZS1wcm9wZXJ0eS5jb21wb25lbnQuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFDRTtFQUNFLFlBQUE7RUFDQSxrQkFBQTtBQ0FKO0FERUU7RUFDSSxZQUFBO0VBQ0EsaUJBQUE7QUNBTjtBREdFO0VBQ0ksdUJBQUE7RUFDQSxpQkFBQTtBQ0ROO0FESUU7RUFDSSxnQkFBQTtFQUNBLG1CQUFBO0FDRk47QURLRTtFQUNJLGdDQUFBO0FDSE47QURNRTtFQUNFLHVCQUFBO0FDSko7QURPRTtFQUNFLGlCQUFBO0VBQ0EsY0FBQTtFQUNBLGdCQUFBO0VBQ0Esa0JBQUE7RUFDQSxpQkFBQTtBQ0xKO0FEUUU7RUFDRSxjQUFBO0FDTkoiLCJmaWxlIjoiZ2F1Z2UtcHJvcGVydHkuY29tcG9uZW50LnNjc3MiLCJzb3VyY2VzQ29udGVudCI6WyI6aG9zdCB7XHJcbiAgLmNvbnRhaW5lciB7XHJcbiAgICB3aWR0aDogNzYwcHg7XHJcbiAgICBwb3NpdGlvbjogcmVsYXRpdmU7XHJcbiAgfVxyXG4gIC50b29sYm94IHtcclxuICAgICAgZmxvYXQ6IHJpZ2h0O1xyXG4gICAgICBsaW5lLWhlaWdodDogNDRweDtcclxuICB9XHJcblxyXG4gIC50b29sYm94IGJ1dHRvbiB7XHJcbiAgICAgIC8qIG1hcmdpbi1yaWdodDogOHB4OyAqL1xyXG4gICAgICBtYXJnaW4tbGVmdDogMTBweDtcclxuICB9XHJcblxyXG4gIDo6bmctZGVlcCAuaW5wdXQtdGV4dCAubWF0LWZvcm0tZmllbGQtaW5maXgge1xyXG4gICAgICBwYWRkaW5nLXRvcDogNXB4O1xyXG4gICAgICBwYWRkaW5nLWJvdHRvbTogMHB4O1xyXG4gIH1cclxuXHJcbiAgOjpuZy1kZWVwIC5tYXQtZGlhbG9nLWNvbnRhaW5lciB7XHJcbiAgICAgIGRpc3BsYXk6IGlubGluZS10YWJsZSAhaW1wb3J0YW50O1xyXG4gIH1cclxuXHJcbiAgOjpuZy1kZWVwIC5tYXQtdGFiLWxhYmVsIHtcclxuICAgIGhlaWdodDogMzRweCAhaW1wb3J0YW50O1xyXG4gIH1cclxuXHJcbiAgLm1hdC10YWItY29udGFpbmVyIHtcclxuICAgIG1pbi1oZWlnaHQ6MzAwcHg7XHJcbiAgICBoZWlnaHQ6NjB2bWluO1xyXG4gICAgb3ZlcmZsb3cteTogYXV0bztcclxuICAgIG92ZXJmbG93LXg6IGhpZGRlbjtcclxuICAgIHBhZGRpbmctdG9wOiAxNXB4O1xyXG4gIH1cclxuXHJcbiAgLm1hdC10YWItY29udGFpbmVyID4gZGl2IHtcclxuICAgIGRpc3BsYXk6IGJsb2NrO1xyXG4gIH1cclxufVxyXG4iLCI6aG9zdCAuY29udGFpbmVyIHtcbiAgd2lkdGg6IDc2MHB4O1xuICBwb3NpdGlvbjogcmVsYXRpdmU7XG59XG46aG9zdCAudG9vbGJveCB7XG4gIGZsb2F0OiByaWdodDtcbiAgbGluZS1oZWlnaHQ6IDQ0cHg7XG59XG46aG9zdCAudG9vbGJveCBidXR0b24ge1xuICAvKiBtYXJnaW4tcmlnaHQ6IDhweDsgKi9cbiAgbWFyZ2luLWxlZnQ6IDEwcHg7XG59XG46aG9zdCA6Om5nLWRlZXAgLmlucHV0LXRleHQgLm1hdC1mb3JtLWZpZWxkLWluZml4IHtcbiAgcGFkZGluZy10b3A6IDVweDtcbiAgcGFkZGluZy1ib3R0b206IDBweDtcbn1cbjpob3N0IDo6bmctZGVlcCAubWF0LWRpYWxvZy1jb250YWluZXIge1xuICBkaXNwbGF5OiBpbmxpbmUtdGFibGUgIWltcG9ydGFudDtcbn1cbjpob3N0IDo6bmctZGVlcCAubWF0LXRhYi1sYWJlbCB7XG4gIGhlaWdodDogMzRweCAhaW1wb3J0YW50O1xufVxuOmhvc3QgLm1hdC10YWItY29udGFpbmVyIHtcbiAgbWluLWhlaWdodDogMzAwcHg7XG4gIGhlaWdodDogNjB2bWluO1xuICBvdmVyZmxvdy15OiBhdXRvO1xuICBvdmVyZmxvdy14OiBoaWRkZW47XG4gIHBhZGRpbmctdG9wOiAxNXB4O1xufVxuOmhvc3QgLm1hdC10YWItY29udGFpbmVyID4gZGl2IHtcbiAgZGlzcGxheTogYmxvY2s7XG59Il19 */`, "",{"version":3,"sources":["webpack://./src/app/gauges/gauge-property/gauge-property.component.scss","webpack://./../../../new%20platformbuild/xcada/client/src/app/gauges/gauge-property/gauge-property.component.scss"],"names":[],"mappings":"AACE;EACE,YAAA;EACA,kBAAA;ACAJ;ADEE;EACI,YAAA;EACA,iBAAA;ACAN;ADGE;EACI,uBAAA;EACA,iBAAA;ACDN;ADIE;EACI,gBAAA;EACA,mBAAA;ACFN;ADKE;EACI,gCAAA;ACHN;ADME;EACE,uBAAA;ACJJ;ADOE;EACE,iBAAA;EACA,cAAA;EACA,gBAAA;EACA,kBAAA;EACA,iBAAA;ACLJ;ADQE;EACE,cAAA;ACNJ;ADCA,glFAAglF","sourcesContent":[":host {\r\n  .container {\r\n    width: 760px;\r\n    position: relative;\r\n  }\r\n  .toolbox {\r\n      float: right;\r\n      line-height: 44px;\r\n  }\r\n\r\n  .toolbox button {\r\n      /* margin-right: 8px; */\r\n      margin-left: 10px;\r\n  }\r\n\r\n  ::ng-deep .input-text .mat-form-field-infix {\r\n      padding-top: 5px;\r\n      padding-bottom: 0px;\r\n  }\r\n\r\n  ::ng-deep .mat-dialog-container {\r\n      display: inline-table !important;\r\n  }\r\n\r\n  ::ng-deep .mat-tab-label {\r\n    height: 34px !important;\r\n  }\r\n\r\n  .mat-tab-container {\r\n    min-height:300px;\r\n    height:60vmin;\r\n    overflow-y: auto;\r\n    overflow-x: hidden;\r\n    padding-top: 15px;\r\n  }\r\n\r\n  .mat-tab-container > div {\r\n    display: block;\r\n  }\r\n}\r\n",":host .container {\n  width: 760px;\n  position: relative;\n}\n:host .toolbox {\n  float: right;\n  line-height: 44px;\n}\n:host .toolbox button {\n  /* margin-right: 8px; */\n  margin-left: 10px;\n}\n:host ::ng-deep .input-text .mat-form-field-infix {\n  padding-top: 5px;\n  padding-bottom: 0px;\n}\n:host ::ng-deep .mat-dialog-container {\n  display: inline-table !important;\n}\n:host ::ng-deep .mat-tab-label {\n  height: 34px !important;\n}\n:host .mat-tab-container {\n  min-height: 300px;\n  height: 60vmin;\n  overflow-y: auto;\n  overflow-x: hidden;\n  padding-top: 15px;\n}\n:host .mat-tab-container > div {\n  display: block;\n}"],"sourceRoot":""}]);
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImdhdWdlLXByb3BlcnR5LmNvbXBvbmVudC5zY3NzIiwiLi5cXC4uXFwuLlxcLi5cXC4uXFwuLlxcLi5cXG5ldyUyMHBsYXRmb3JtYnVpbGRcXHhjYWRhXFxjbGllbnRcXHNyY1xcYXBwXFxnYXVnZXNcXGdhdWdlLXByb3BlcnR5XFxnYXVnZS1wcm9wZXJ0eS5jb21wb25lbnQuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFDRTtFQUNFLFlBQUE7RUFDQSxrQkFBQTtFQUNBLHdCQUFBO0FDQUo7QURHRTtFQUNFLGdCQUFBO0FDREo7QURHRTtFQUNJLFlBQUE7RUFDQSxpQkFBQTtBQ0ROO0FESUU7RUFDSSx1QkFBQTtFQUNBLGlCQUFBO0FDRk47QURLRTtFQUNJLGdCQUFBO0VBQ0EsbUJBQUE7QUNITjtBRE1FO0VBQ0ksZ0NBQUE7QUNKTjtBRE9FO0VBQ0UsdUJBQUE7QUNMSjtBRFFFO0VBQ0UsaUJBQUE7RUFDQSxjQUFBO0VBQ0EsZ0JBQUE7RUFDQSxrQkFBQTtFQUNBLGlCQUFBO0FDTko7QURTRTtFQUNFLGNBQUE7QUNQSiIsImZpbGUiOiJnYXVnZS1wcm9wZXJ0eS5jb21wb25lbnQuc2NzcyIsInNvdXJjZXNDb250ZW50IjpbIjpob3N0IHtcclxuICAuY29udGFpbmVyIHtcclxuICAgIHdpZHRoOiA3NjBweDtcclxuICAgIHBvc2l0aW9uOiByZWxhdGl2ZTtcclxuICAgIHBhZGRpbmc6IDhweCAxNnB4IDAgMTZweDtcclxuICB9XHJcbiAgXHJcbiAgbWF0LXRhYi1ncm91cCB7XHJcbiAgICBtYXJnaW4tdG9wOiAxMHB4O1xyXG4gIH1cclxuICAudG9vbGJveCB7XHJcbiAgICAgIGZsb2F0OiByaWdodDtcclxuICAgICAgbGluZS1oZWlnaHQ6IDQ0cHg7XHJcbiAgfVxyXG5cclxuICAudG9vbGJveCBidXR0b24ge1xyXG4gICAgICAvKiBtYXJnaW4tcmlnaHQ6IDhweDsgKi9cclxuICAgICAgbWFyZ2luLWxlZnQ6IDEwcHg7XHJcbiAgfVxyXG5cclxuICA6Om5nLWRlZXAgLmlucHV0LXRleHQgLm1hdC1mb3JtLWZpZWxkLWluZml4IHtcclxuICAgICAgcGFkZGluZy10b3A6IDVweDtcclxuICAgICAgcGFkZGluZy1ib3R0b206IDBweDtcclxuICB9XHJcblxyXG4gIDo6bmctZGVlcCAubWF0LWRpYWxvZy1jb250YWluZXIge1xyXG4gICAgICBkaXNwbGF5OiBpbmxpbmUtdGFibGUgIWltcG9ydGFudDtcclxuICB9XHJcblxyXG4gIDo6bmctZGVlcCAubWF0LXRhYi1sYWJlbCB7XHJcbiAgICBoZWlnaHQ6IDM0cHggIWltcG9ydGFudDtcclxuICB9XHJcblxyXG4gIC5tYXQtdGFiLWNvbnRhaW5lciB7XHJcbiAgICBtaW4taGVpZ2h0OjMwMHB4O1xyXG4gICAgaGVpZ2h0OjYwdm1pbjtcclxuICAgIG92ZXJmbG93LXk6IGF1dG87XHJcbiAgICBvdmVyZmxvdy14OiBoaWRkZW47XHJcbiAgICBwYWRkaW5nLXRvcDogMTVweDtcclxuICB9XHJcblxyXG4gIC5tYXQtdGFiLWNvbnRhaW5lciA+IGRpdiB7XHJcbiAgICBkaXNwbGF5OiBibG9jaztcclxuICB9XHJcbn1cclxuIiwiOmhvc3QgLmNvbnRhaW5lciB7XG4gIHdpZHRoOiA3NjBweDtcbiAgcG9zaXRpb246IHJlbGF0aXZlO1xuICBwYWRkaW5nOiA4cHggMTZweCAwIDE2cHg7XG59XG46aG9zdCBtYXQtdGFiLWdyb3VwIHtcbiAgbWFyZ2luLXRvcDogMTBweDtcbn1cbjpob3N0IC50b29sYm94IHtcbiAgZmxvYXQ6IHJpZ2h0O1xuICBsaW5lLWhlaWdodDogNDRweDtcbn1cbjpob3N0IC50b29sYm94IGJ1dHRvbiB7XG4gIC8qIG1hcmdpbi1yaWdodDogOHB4OyAqL1xuICBtYXJnaW4tbGVmdDogMTBweDtcbn1cbjpob3N0IDo6bmctZGVlcCAuaW5wdXQtdGV4dCAubWF0LWZvcm0tZmllbGQtaW5maXgge1xuICBwYWRkaW5nLXRvcDogNXB4O1xuICBwYWRkaW5nLWJvdHRvbTogMHB4O1xufVxuOmhvc3QgOjpuZy1kZWVwIC5tYXQtZGlhbG9nLWNvbnRhaW5lciB7XG4gIGRpc3BsYXk6IGlubGluZS10YWJsZSAhaW1wb3J0YW50O1xufVxuOmhvc3QgOjpuZy1kZWVwIC5tYXQtdGFiLWxhYmVsIHtcbiAgaGVpZ2h0OiAzNHB4ICFpbXBvcnRhbnQ7XG59XG46aG9zdCAubWF0LXRhYi1jb250YWluZXIge1xuICBtaW4taGVpZ2h0OiAzMDBweDtcbiAgaGVpZ2h0OiA2MHZtaW47XG4gIG92ZXJmbG93LXk6IGF1dG87XG4gIG92ZXJmbG93LXg6IGhpZGRlbjtcbiAgcGFkZGluZy10b3A6IDE1cHg7XG59XG46aG9zdCAubWF0LXRhYi1jb250YWluZXIgPiBkaXYge1xuICBkaXNwbGF5OiBibG9jaztcbn0iXX0= */`, "",{"version":3,"sources":["webpack://./src/app/gauges/gauge-property/gauge-property.component.scss","webpack://./../../../new%20platformbuild/xcada/client/src/app/gauges/gauge-property/gauge-property.component.scss"],"names":[],"mappings":"AACE;EACE,YAAA;EACA,kBAAA;EACA,wBAAA;ACAJ;ADGE;EACE,gBAAA;ACDJ;ADGE;EACI,YAAA;EACA,iBAAA;ACDN;ADIE;EACI,uBAAA;EACA,iBAAA;ACFN;ADKE;EACI,gBAAA;EACA,mBAAA;ACHN;ADME;EACI,gCAAA;ACJN;ADOE;EACE,uBAAA;ACLJ;ADQE;EACE,iBAAA;EACA,cAAA;EACA,gBAAA;EACA,kBAAA;EACA,iBAAA;ACNJ;ADSE;EACE,cAAA;ACPJ;ADCA,41FAA41F","sourcesContent":[":host {\r\n  .container {\r\n    width: 760px;\r\n    position: relative;\r\n    padding: 8px 16px 0 16px;\r\n  }\r\n  \r\n  mat-tab-group {\r\n    margin-top: 10px;\r\n  }\r\n  .toolbox {\r\n      float: right;\r\n      line-height: 44px;\r\n  }\r\n\r\n  .toolbox button {\r\n      /* margin-right: 8px; */\r\n      margin-left: 10px;\r\n  }\r\n\r\n  ::ng-deep .input-text .mat-form-field-infix {\r\n      padding-top: 5px;\r\n      padding-bottom: 0px;\r\n  }\r\n\r\n  ::ng-deep .mat-dialog-container {\r\n      display: inline-table !important;\r\n  }\r\n\r\n  ::ng-deep .mat-tab-label {\r\n    height: 34px !important;\r\n  }\r\n\r\n  .mat-tab-container {\r\n    min-height:300px;\r\n    height:60vmin;\r\n    overflow-y: auto;\r\n    overflow-x: hidden;\r\n    padding-top: 15px;\r\n  }\r\n\r\n  .mat-tab-container > div {\r\n    display: block;\r\n  }\r\n}\r\n",":host .container {\n  width: 760px;\n  position: relative;\n  padding: 8px 16px 0 16px;\n}\n:host mat-tab-group {\n  margin-top: 10px;\n}\n:host .toolbox {\n  float: right;\n  line-height: 44px;\n}\n:host .toolbox button {\n  /* margin-right: 8px; */\n  margin-left: 10px;\n}\n:host ::ng-deep .input-text .mat-form-field-infix {\n  padding-top: 5px;\n  padding-bottom: 0px;\n}\n:host ::ng-deep .mat-dialog-container {\n  display: inline-table !important;\n}\n:host ::ng-deep .mat-tab-label {\n  height: 34px !important;\n}\n:host .mat-tab-container {\n  min-height: 300px;\n  height: 60vmin;\n  overflow-y: auto;\n  overflow-x: hidden;\n  padding-top: 15px;\n}\n:host .mat-tab-container > div {\n  display: block;\n}"],"sourceRoot":""}]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___.toString();
 
@@ -68723,6 +70607,17 @@ module.exports = "<div  [ngStyle]=\"{ visibility: viewLoaded ? 'visible' : 'hidd
 
 /***/ }),
 
+/***/ 6836:
+/*!*****************************************************************************************!*\
+  !*** ./src/app/fuxa-view/prediction-dialog/prediction-dialog.component.html?ngResource ***!
+  \*****************************************************************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = "<div class=\"prediction-dialog-container\">\n    <div class=\"dialog-header\">\n        <h1 mat-dialog-title>\n            {{ isCustomScript ? 'Asset Simulation & Analysis' : 'Mathematical Simulation Model' }}\n        </h1>\n        <mat-icon (click)=\"onNoClick()\" class=\"close-icon\">clear</mat-icon>\n    </div>\n\n    <div class=\"dialog-body\">\n        <!-- Custom Script UI -->\n        <div *ngIf=\"isCustomScript\">\n            <!-- Asset Info Card -->\n            <div class=\"asset-info-card\" *ngIf=\"make || model\">\n                <div class=\"asset-info-row\">\n                    <div class=\"asset-field\" *ngIf=\"make\">\n                        <span class=\"asset-label\">Make</span>\n                        <span class=\"asset-value\">{{ make }}</span>\n                    </div>\n                    <div class=\"asset-field\" *ngIf=\"model\">\n                        <span class=\"asset-label\">Model</span>\n                        <span class=\"asset-value\">{{ model }}</span>\n                    </div>\n                </div>\n            </div>\n            <div class=\"asset-info-card empty\" *ngIf=\"!make && !model\">\n                <mat-icon class=\"info-icon\">info_outline</mat-icon>\n                <span>No asset specifications provided.</span>\n            </div>\n\n            <!-- Performance Curve Graph preview -->\n            <div *ngIf=\"graph\" class=\"graph-card\">\n                <div class=\"graph-label\">Performance Curve Datasheet</div>\n                <img [src]=\"graph\" alt=\"Performance Graph\" class=\"graph-image\">\n            </div>\n\n            <!-- Parameters from script tags -->\n            <div class=\"params-section\">\n                <div class=\"section-title\">Input Parameters</div>\n                <div *ngIf=\"customTags.length === 0\" class=\"no-tags-msg\">\n                    <mat-icon>code_off</mat-icon>\n                    No Tag dependencies (<code>getTag('tagName')</code>) detected in logic script.\n                </div>\n                <div *ngFor=\"let tag of customTags\" class=\"param-field\">\n                    <label class=\"param-label\">{{ tag }}</label>\n                    <input type=\"number\" [(ngModel)]=\"tagInputs[tag]\" class=\"param-input\">\n                </div>\n            </div>\n\n            <!-- Result -->\n            <div *ngIf=\"predictionResult\" class=\"result-card\">\n                <mat-icon class=\"result-icon\">analytics</mat-icon>\n                <div>\n                    <div class=\"result-label\">Simulation Output</div>\n                    <div class=\"result-value\">{{ predictionResult }}</div>\n                </div>\n            </div>\n        </div>\n\n        <!-- Default Simulation UI -->\n        <div *ngIf=\"!isCustomScript\">\n            <div class=\"param-field\">\n                <label class=\"param-label\">Select Domain</label>\n                <mat-select [(value)]=\"domain\" (selectionChange)=\"predictionResult = ''\" class=\"domain-select\">\n                    <mat-option value=\"Electrical\">Electrical</mat-option>\n                    <mat-option value=\"Mechanical\">Mechanical</mat-option>\n                    <mat-option value=\"Fluids\">Fluids</mat-option>\n                </mat-select>\n            </div>\n\n            <!-- Electrical Inputs -->\n            <div *ngIf=\"domain === 'Electrical'\" class=\"params-section\">\n                <div class=\"section-title\">Electrical Parameters</div>\n                <div class=\"param-field\">\n                    <label class=\"param-label\">Voltage (V)</label>\n                    <input type=\"number\" [(ngModel)]=\"electrical.voltage\" class=\"param-input\">\n                </div>\n                <div class=\"param-field\">\n                    <label class=\"param-label\">Current (I)</label>\n                    <input type=\"number\" [(ngModel)]=\"electrical.current\" class=\"param-input\">\n                </div>\n                <div class=\"param-field\">\n                    <label class=\"param-label\">Resistance (R)</label>\n                    <input type=\"number\" [(ngModel)]=\"electrical.resistance\" class=\"param-input\">\n                </div>\n            </div>\n\n            <!-- Mechanical Inputs -->\n            <div *ngIf=\"domain === 'Mechanical'\" class=\"params-section\">\n                <div class=\"section-title\">Mechanical Parameters</div>\n                <div class=\"param-field\">\n                    <label class=\"param-label\">Mass (kg)</label>\n                    <input type=\"number\" [(ngModel)]=\"mechanical.mass\" class=\"param-input\">\n                </div>\n                <div class=\"param-field\">\n                    <label class=\"param-label\">Velocity (m/s)</label>\n                    <input type=\"number\" [(ngModel)]=\"mechanical.velocity\" class=\"param-input\">\n                </div>\n                <div class=\"param-field\">\n                    <label class=\"param-label\">Friction Coefficient</label>\n                    <input type=\"number\" [(ngModel)]=\"mechanical.friction\" class=\"param-input\">\n                </div>\n            </div>\n\n            <!-- Fluids Inputs -->\n            <div *ngIf=\"domain === 'Fluids'\" class=\"params-section\">\n                <div class=\"section-title\">Fluid Parameters</div>\n                <div class=\"param-field\">\n                    <label class=\"param-label\">Pressure (Pa)</label>\n                    <input type=\"number\" [(ngModel)]=\"fluids.pressure\" class=\"param-input\">\n                </div>\n                <div class=\"param-field\">\n                    <label class=\"param-label\">Volume (m³)</label>\n                    <input type=\"number\" [(ngModel)]=\"fluids.volume\" class=\"param-input\">\n                </div>\n                <div class=\"param-field\">\n                    <label class=\"param-label\">Temperature (K)</label>\n                    <input type=\"number\" [(ngModel)]=\"fluids.temperature\" class=\"param-input\">\n                </div>\n            </div>\n\n            <!-- Result for default -->\n            <div *ngIf=\"predictionResult\" class=\"result-card\">\n                <mat-icon class=\"result-icon\">analytics</mat-icon>\n                <div>\n                    <div class=\"result-label\">Result</div>\n                    <div class=\"result-value\">{{ predictionResult }}</div>\n                </div>\n            </div>\n        </div>\n    </div>\n\n    <div mat-dialog-actions class=\"dialog-action\">\n        <button mat-raised-button (click)=\"onNoClick()\">Cancel</button>\n        <button *ngIf=\"isCustomScript\" mat-raised-button color=\"primary\" (click)=\"runCustomScript()\">Calculate</button>\n        <button *ngIf=\"!isCustomScript\" mat-raised-button color=\"primary\" (click)=\"predict()\" [disabled]=\"!domain\">Simulation</button>\n    </div>\n</div>\n";
+
+/***/ }),
+
 /***/ 23726:
 /*!*****************************************************************************************!*\
   !*** ./src/app/gauges/controls/gauge-progress/gauge-progress.component.html?ngResource ***!
@@ -69159,7 +71054,7 @@ module.exports = "<div class=\"grid-conta\">\r\n    <div *ngFor=\"let item of ra
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<div *ngFor=\"let io of property.io; let i=index\" class=\"io-field\">\r\n  <mat-form-field>\r\n    <input matInput [(ngModel)]=\"io.name\" placeholder=\"Paramater Name\">\r\n  </mat-form-field>\r\n  <mat-form-field>\r\n    <input matInput [(ngModel)]=\"io.unit\" placeholder=\"Unit\">\r\n  </mat-form-field>\r\n\r\n  <mat-form-field>\r\n    <mat-select [(ngModel)]=\"io.type\" placeholder=\"Type\">\r\n      <mat-option value=\"input\">Input</mat-option>\r\n      <mat-option value=\"output\">Output</mat-option>\r\n    </mat-select>\r\n  </mat-form-field>\r\n  \r\n\r\n  \r\n</div>\r\n<!-- Button to add new IO row -->\r\n<button mat-raised-button color=\"primary\" (click)=\"onAddIo()\">+ Add IO</button>\r\n";
+module.exports = "<div class=\"specs-logic-container\">\n  <div *ngFor=\"let item of items; let idx = index\" class=\"component-card\">\n    <div class=\"card-main-content\">\n      <!-- Left: SVG preview thumbnail -->\n      <div class=\"svg-preview\">\n        <div class=\"svg-icon-circle\">\n          <mat-icon>widgets</mat-icon>\n        </div>\n        <span class=\"component-name\">{{ item.name || item.id }}</span>\n        <span class=\"component-type-badge\">{{ item.type | slice:0:20 }}</span>\n      </div>\n\n      <!-- Center: Configure Digital Twin Button -->\n      <div class=\"details-row\" style=\"justify-content: flex-end;\">\n        <button mat-raised-button color=\"accent\" class=\"action-btn\" (click)=\"showConfigModal = true\">\n          <mat-icon>settings</mat-icon>\n          Configure Digital Twin\n        </button>\n      </div>\n    </div>\n\n    <!-- Script status below the row -->\n    <div class=\"script-status-row\">\n      <span *ngIf=\"item.property.linkedScriptId\" class=\"script-status attached\">\n        <mat-icon class=\"status-icon\">link</mat-icon> Linked to: {{ getScriptName(item.property.linkedScriptId) }}\n      </span>\n      <span *ngIf=\"!item.property.linkedScriptId && hasLocalScript(item)\" class=\"script-status attached\">\n        <mat-icon class=\"status-icon\">check_circle</mat-icon> Local script(s) attached: {{ getAttachedScripts(item) }}\n      </span>\n      <span *ngIf=\"!item.property.linkedScriptId && !hasLocalScript(item)\" class=\"script-status empty\">\n        <mat-icon class=\"status-icon\">info_outline</mat-icon> No script\n      </span>\n    </div>\n\n    <!-- Config Modal Overlay -->\n    <div class=\"modal-overlay\" *ngIf=\"showConfigModal\" (click)=\"showConfigModal = false\">\n      <div class=\"modal-container\" (click)=\"$event.stopPropagation()\" style=\"width: 500px; max-width: 90vw;\">\n        <div class=\"modal-header\">\n          <div class=\"modal-title\">\n            <mat-icon>settings</mat-icon>\n            <span>Digital Twin Configuration — {{ item.name || item.id }}</span>\n          </div>\n          <button mat-icon-button (click)=\"showConfigModal = false\">\n            <mat-icon>close</mat-icon>\n          </button>\n        </div>\n        <div class=\"modal-body\" style=\"display: flex; flex-direction: column; gap: 15px; padding: 20px;\">\n          \n          <mat-form-field appearance=\"outline\" class=\"form-field select-field\" style=\"width: 100%;\">\n            <mat-label>Component Category</mat-label>\n            <mat-select [(ngModel)]=\"item.property.category\" (selectionChange)=\"onCategoryChange(item)\">\n              <mat-option *ngFor=\"let cat of categories\" [value]=\"cat\">{{ cat }}</mat-option>\n            </mat-select>\n          </mat-form-field>\n\n          <mat-form-field appearance=\"outline\" class=\"form-field\" style=\"width: 100%;\">\n            <mat-label>Make</mat-label>\n            <input matInput [(ngModel)]=\"item.property.make\" placeholder=\"e.g. Siemens\">\n          </mat-form-field>\n\n          <mat-form-field appearance=\"outline\" class=\"form-field\" style=\"width: 100%;\">\n            <mat-label>Model</mat-label>\n            <input matInput [(ngModel)]=\"item.property.model\" placeholder=\"Model No.\">\n          </mat-form-field>\n\n          <mat-form-field appearance=\"outline\" class=\"form-field\" style=\"width: 100%;\">\n            <mat-label>Data Sheet (JSON)</mat-label>\n            <textarea matInput [(ngModel)]=\"item.property.dataSheet\" (focus)=\"onDataSheetFocus(item)\" placeholder='{\"maxFlow\": 100}' rows=\"5\" style=\"font-family: monospace;\"></textarea>\n          </mat-form-field>\n\n          <mat-form-field appearance=\"outline\" class=\"form-field select-field\" style=\"width: 100%;\">\n            <mat-label>Simulation Type</mat-label>\n            <mat-select [(ngModel)]=\"item.property.selectedSimulationType\" (selectionChange)=\"onSimTypeChange(item)\">\n              <mat-option value=\"operation\">Operation</mat-option>\n              <mat-option value=\"degradation\">Degradation</mat-option>\n              <mat-option value=\"prediction\">Prediction</mat-option>\n            </mat-select>\n          </mat-form-field>\n\n          <mat-form-field appearance=\"outline\" class=\"form-field select-field\" style=\"width: 100%;\">\n            <mat-label>Global Script</mat-label>\n            <mat-select [(ngModel)]=\"item.property.linkedScriptId\">\n              <mat-option [value]=\"null\">-- None (Custom) --</mat-option>\n              <mat-option *ngFor=\"let s of scripts\" [value]=\"s.id\">{{ s.name }}</mat-option>\n            </mat-select>\n          </mat-form-field>\n\n          <div class=\"upload-group\" style=\"display: flex; align-items: center; gap: 10px;\">\n            <button mat-stroked-button color=\"primary\" class=\"upload-btn\" (click)=\"fileInput.click()\">\n              <mat-icon>cloud_upload</mat-icon>\n              Upload Graph\n            </button>\n            <input #fileInput type=\"file\" (change)=\"onUploadGraph($event, item)\" accept=\"image/*\" style=\"display: none;\">\n            <img *ngIf=\"item.property.graph\" [src]=\"item.property.graph\" alt=\"Graph\" class=\"graph-thumb\" style=\"height: 40px; border-radius: 4px;\">\n          </div>\n\n          <div style=\"margin-top: 10px;\">\n            <button mat-raised-button color=\"primary\" class=\"script-btn\" (click)=\"openScriptEditor(item)\" style=\"width: 100%;\">\n              <mat-icon>code</mat-icon>\n              Edit Local Script\n            </button>\n          </div>\n\n        </div>\n        <div class=\"modal-footer\">\n          <span class=\"spacer\"></span>\n          <button mat-raised-button color=\"primary\" (click)=\"showConfigModal = false\">\n            <mat-icon>check</mat-icon>\n            Save Configuration\n          </button>\n        </div>\n      </div>\n    </div>\n\n\n  </div>\n\n  <div *ngIf=\"items.length === 0\" class=\"empty-state\">\n    <mat-icon class=\"empty-icon\">drag_indicator</mat-icon>\n    <p>Drag &amp; drop SVG components onto the canvas to see them here.</p>\n  </div>\n</div>\n\n<!-- Script Editor Modal Overlay -->\n<div class=\"modal-overlay\" *ngIf=\"showScriptModal\" (click)=\"closeScriptEditor()\">\n  <div class=\"modal-container\" (click)=\"$event.stopPropagation()\">\n    <div class=\"modal-header\">\n      <div class=\"modal-title\">\n        <mat-icon>code</mat-icon>\n        <span>Script Editor — {{ editingItem?.name || editingItem?.id }}</span>\n      </div>\n      <button mat-icon-button (click)=\"closeScriptEditor()\">\n        <mat-icon>close</mat-icon>\n      </button>\n    </div>\n    <div class=\"modal-help\">\n      Use <code>getTag('TagName')</code> to read sensor values and <code>setResult(value)</code> to output the prediction result.\n    </div>\n    <div class=\"modal-body\">\n      <ngx-codemirror [(ngModel)]=\"scriptBuffer\" [options]=\"codeMirrorOptions\" class=\"modal-editor\"></ngx-codemirror>\n    </div>\n    <div class=\"modal-footer\">\n      <button mat-button (click)=\"loadSampleScript()\">\n        <mat-icon>science</mat-icon>\n        Load Sample\n      </button>\n      <span class=\"spacer\"></span>\n      <button mat-button (click)=\"closeScriptEditor()\">Cancel</button>\n      <button mat-raised-button color=\"primary\" (click)=\"saveScript()\">\n        <mat-icon>save</mat-icon>\n        Save Script\n      </button>\n    </div>\n  </div>\n</div>\n";
 
 /***/ }),
 
@@ -69214,7 +71109,7 @@ module.exports = "<div class=\"container\">\r\n    <div *ngFor=\"let varRef of p
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<div class=\"container\">\r\n    <h1 mat-dialog-title style=\"display:inline-block;cursor:move;\" mat-dialog-draggable>{{data.title}}</h1>\r\n    <mat-icon (click)=\"onNoClick()\" style=\"float:right;margin-right:-10px;margin-top:-10px;cursor:pointer;color:gray;\">clear</mat-icon>\r\n\t<mat-tab-group style=\"width: 100%;\">\r\n\t\t<mat-tab label=\"{{'gauges.property-props' | translate}}\">\r\n            <div class=\"mat-tab-container\">\r\n\t\t\t\t<div>\r\n\t\t\t\t\t<div class=\"my-form-field\"> \r\n\t\t\t\t\t\t<span>{{'gauges.property-name' | translate}}</span>\r\n\t\t\t\t\t\t<input [(ngModel)]=\"data.settings.name\" style=\"width: 220px\" type=\"text\">\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div class=\"my-form-field ml10\" style=\"vertical-align: bottom;\">\r\n\t\t\t\t\t\t<span>{{'gauges.property-permission' | translate}}</span>\r\n\t\t\t\t\t\t<div style=\"text-align:center;\" class=\"my-form-field-permission pointer\" (click)=\"onEditPermission()\">\r\n\t\t\t\t\t\t\t<mat-icon *ngIf=\"havePermission(); else unlock\"\r\n\t\t\t\t\t\t\t\t\t  class=\"header-icon\"\r\n\t\t\t\t\t\t\t\t\t  style=\"line-height: 28px;\">lock</mat-icon>\r\n\t\t\t\t\t\t\t<ng-template #unlock>\r\n\t\t\t\t\t\t\t\t<mat-icon class=\"header-icon\"\r\n\t\t\t\t\t\t\t\t\t\t  style=\"line-height: 28px;\">lock_open</mat-icon>\r\n\t\t\t\t\t\t\t</ng-template>\r\n\t\t\t\t\t\t</div>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div class=\"my-form-field ml10\" *ngIf=\"isTextToShow()\">\r\n\t\t\t\t\t\t<span>{{'gauges.property-text' | translate}}</span>\r\n\t\t\t\t\t\t<input [(ngModel)]=\"property.text\" style=\"width: 270px\" type=\"text\" placeholder=\"{{'gauges.property-language-text' | translate}}\">\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div class=\"my-form-field\" style=\"padding-left: 100px\" *ngIf=\"isReadonlyToShow()\">\r\n\t\t\t\t\t\t<span>{{'gauges.property-readonly' | translate}}</span>\r\n\t\t\t\t\t\t<mat-slide-toggle color=\"primary\" [(ngModel)]=\"property.readonly\"></mat-slide-toggle>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div class=\"toolbox\" *ngIf=\"isToolboxToShow()\">\r\n\t\t\t\t\t\t<button mat-icon-button (click)=\"onAddInput()\">\r\n\t\t\t\t\t\t\t<mat-icon>add_circle_outline</mat-icon>\r\n\t\t\t\t\t\t</button>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t</div>\r\n\t\t\t\t<div mat-dialog-content style=\"overflow: visible; width:100%;\">\r\n\t\t\t\t\t<flex-widget-property *ngIf=\"isWidget()\"\r\n\t\t\t\t\t\t\t\t\t\t  [property]=\"property\">\r\n\t\t\t\t\t</flex-widget-property>\r\n\t\t\t\t\t<flex-head *ngIf=\"!isWidget()\" [data]=\"data\" [property]=\"property\" #flexhead [withBitmask]=\"withBitmask\"></flex-head>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n\t\t</mat-tab>\r\n\t\t<mat-tab label=\"{{'gauges.property-events' | translate}}\" *ngIf=\"eventsSupported\">\r\n            <div class=\"mat-tab-container\">\r\n\t\t\t\t<div class=\"toolbox\">\r\n\t\t\t\t\t<button mat-icon-button (click)=\"onAddEvent()\" matTooltip=\"{{'gauges.property-tooltip-add-event' | translate}}\">\r\n\t\t\t\t\t\t<mat-icon>add_circle_outline</mat-icon>\r\n\t\t\t\t\t</button>\r\n\t\t\t\t</div>\r\n\t\t\t\t<div mat-dialog-content style=\"overflow: visible; width:100%;\">\r\n\t\t\t\t\t<flex-event [property]=\"property\" [views]=\"views\" [data]=\"data\" [inputs]=\"inputs\" [scripts]=\"scripts\" #flexevent style=\"padding-bottom: 5px\"></flex-event>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n        </mat-tab>\r\n        <mat-tab label=\"{{'gauges.property-actions' | translate}}\" *ngIf=\"actionsSupported\">\r\n            <div class=\"mat-tab-container\">\r\n                <div class=\"toolbox\">\r\n                    <button mat-icon-button (click)=\"onAddAction()\">\r\n                        <mat-icon>add_circle_outline</mat-icon>\r\n                    </button>\r\n                    <!-- <button mat-icon-button (click)=\"slideActionView = !slideActionView; onActionRangeViewToggle()\">\r\n                        <mat-icon class=\"header-icon\" *ngIf=\"slideActionView\">toll</mat-icon>\r\n                        <mat-icon class=\"header-icon\" *ngIf=\"!slideActionView\">input</mat-icon>\r\n                    </button>-->\r\n                </div>\r\n                <div mat-dialog-content style=\"overflow: visible; width:100%\">\r\n                    <flex-action [data]=\"data\" [property]=\"property\" [withBitmask]=\"withBitmask\" #flexaction style=\"padding-bottom: 5px\">\r\n\t\t\t\t\t</flex-action>\r\n                </div>\r\n            </div>\r\n        </mat-tab>\r\n\r\n\r\n\t\t<!-- custom added  inputs  -->\r\n\t\t<mat-tab label=\"{{'Add Inputs & Outputs' | translate}}\"> \r\n\t\t\t<div class=\"mat-tab-container\">\r\n\t\t\t\t<div class=\"toolbox\">\r\n\t\t\t\t\r\n\t\t\t\t</div>\r\n\t\t\t\t<div mat-dialog-content style=\"overflow: visible; width:100%;\">\r\n\t\t\t\t<flex-io [property]=\"property\" [data]=\"data\" #flexio style=\"padding-bottom: 5px\"></flex-io>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n\t\t</mat-tab>\r\n\r\n\r\n\r\n    </mat-tab-group>\r\n    <div mat-dialog-actions class=\"dialog-action\">\r\n        <button mat-raised-button (click)=\"onNoClick()\">{{'dlg.cancel' | translate}}</button>\r\n        <button mat-raised-button color=\"primary\" (click)=\"onOkClick()\" [mat-dialog-close]=\"data\" cdkFocusInitial>{{'dlg.ok' | translate}}</button>\r\n    </div>\r\n</div>\r\n";
+module.exports = "<div class=\"container\">\r\n    <h1 mat-dialog-title style=\"display:inline-block;cursor:move;\" mat-dialog-draggable>{{data.title}}</h1>\r\n    <mat-icon (click)=\"onNoClick()\" style=\"float:right;margin-right:-10px;margin-top:-10px;cursor:pointer;color:gray;\">clear</mat-icon>\r\n\t<mat-tab-group style=\"width: 100%;\">\r\n\t\t<mat-tab label=\"{{'gauges.property-props' | translate}}\">\r\n            <div class=\"mat-tab-container\">\r\n\t\t\t\t<div>\r\n\t\t\t\t\t<div class=\"my-form-field\"> \r\n\t\t\t\t\t\t<span>{{'gauges.property-name' | translate}}</span>\r\n\t\t\t\t\t\t<input [(ngModel)]=\"data.settings.name\" style=\"width: 220px\" type=\"text\">\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div class=\"my-form-field ml10\" style=\"vertical-align: bottom;\">\r\n\t\t\t\t\t\t<span>{{'gauges.property-permission' | translate}}</span>\r\n\t\t\t\t\t\t<div style=\"text-align:center;\" class=\"my-form-field-permission pointer\" (click)=\"onEditPermission()\">\r\n\t\t\t\t\t\t\t<mat-icon *ngIf=\"havePermission(); else unlock\"\r\n\t\t\t\t\t\t\t\t\t  class=\"header-icon\"\r\n\t\t\t\t\t\t\t\t\t  style=\"line-height: 28px;\">lock</mat-icon>\r\n\t\t\t\t\t\t\t<ng-template #unlock>\r\n\t\t\t\t\t\t\t\t<mat-icon class=\"header-icon\"\r\n\t\t\t\t\t\t\t\t\t\t  style=\"line-height: 28px;\">lock_open</mat-icon>\r\n\t\t\t\t\t\t\t</ng-template>\r\n\t\t\t\t\t\t</div>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div class=\"my-form-field ml10\" *ngIf=\"isTextToShow()\">\r\n\t\t\t\t\t\t<span>{{'gauges.property-text' | translate}}</span>\r\n\t\t\t\t\t\t<input [(ngModel)]=\"property.text\" style=\"width: 270px\" type=\"text\" placeholder=\"{{'gauges.property-language-text' | translate}}\">\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div class=\"my-form-field\" style=\"padding-left: 100px\" *ngIf=\"isReadonlyToShow()\">\r\n\t\t\t\t\t\t<span>{{'gauges.property-readonly' | translate}}</span>\r\n\t\t\t\t\t\t<mat-slide-toggle color=\"primary\" [(ngModel)]=\"property.readonly\"></mat-slide-toggle>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t\t<div class=\"toolbox\" *ngIf=\"isToolboxToShow()\">\r\n\t\t\t\t\t\t<button mat-icon-button (click)=\"onAddInput()\">\r\n\t\t\t\t\t\t\t<mat-icon>add_circle_outline</mat-icon>\r\n\t\t\t\t\t\t</button>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t</div>\r\n\t\t\t\t<div mat-dialog-content style=\"overflow: visible; width:100%;\">\r\n\t\t\t\t\t<flex-widget-property *ngIf=\"isWidget()\"\r\n\t\t\t\t\t\t\t\t\t\t  [property]=\"property\">\r\n\t\t\t\t\t</flex-widget-property>\r\n\t\t\t\t\t<flex-head *ngIf=\"!isWidget()\" [data]=\"data\" [property]=\"property\" #flexhead [withBitmask]=\"withBitmask\"></flex-head>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n\t\t</mat-tab>\r\n\t\t<mat-tab label=\"{{'gauges.property-events' | translate}}\" *ngIf=\"eventsSupported\">\r\n            <div class=\"mat-tab-container\">\r\n\t\t\t\t<div class=\"toolbox\">\r\n\t\t\t\t\t<button mat-icon-button (click)=\"onAddEvent()\" matTooltip=\"{{'gauges.property-tooltip-add-event' | translate}}\">\r\n\t\t\t\t\t\t<mat-icon>add_circle_outline</mat-icon>\r\n\t\t\t\t\t</button>\r\n\t\t\t\t</div>\r\n\t\t\t\t<div mat-dialog-content style=\"overflow: visible; width:100%;\">\r\n\t\t\t\t\t<flex-event [property]=\"property\" [views]=\"views\" [data]=\"data\" [inputs]=\"inputs\" [scripts]=\"scripts\" #flexevent style=\"padding-bottom: 5px\"></flex-event>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n        </mat-tab>\r\n        <mat-tab label=\"{{'gauges.property-actions' | translate}}\" *ngIf=\"actionsSupported\">\r\n            <div class=\"mat-tab-container\">\r\n                <div class=\"toolbox\">\r\n                    <button mat-icon-button (click)=\"onAddAction()\">\r\n                        <mat-icon>add_circle_outline</mat-icon>\r\n                    </button>\r\n                    <!-- <button mat-icon-button (click)=\"slideActionView = !slideActionView; onActionRangeViewToggle()\">\r\n                        <mat-icon class=\"header-icon\" *ngIf=\"slideActionView\">toll</mat-icon>\r\n                        <mat-icon class=\"header-icon\" *ngIf=\"!slideActionView\">input</mat-icon>\r\n                    </button>-->\r\n                </div>\r\n                <div mat-dialog-content style=\"overflow: visible; width:100%\">\r\n                    <flex-action [data]=\"data\" [property]=\"property\" [withBitmask]=\"withBitmask\" #flexaction style=\"padding-bottom: 5px\">\r\n\t\t\t\t\t</flex-action>\r\n                </div>\r\n            </div>\r\n        </mat-tab>\r\n\r\n\r\n\t\t<!-- custom added  inputs  -->\r\n\t\t<mat-tab label=\"{{'Asset Specs & Logic' | translate}}\"> \r\n\t\t\t<div class=\"mat-tab-container\">\r\n\t\t\t\t<div class=\"toolbox\">\r\n\t\t\t\t\r\n\t\t\t\t</div>\r\n\t\t\t\t<div mat-dialog-content style=\"overflow: visible; width:100%;\">\r\n\t\t\t\t<flex-io [property]=\"property\" [data]=\"data\" #flexio style=\"padding-bottom: 5px\"></flex-io>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n\t\t</mat-tab>\r\n\r\n\r\n\r\n    </mat-tab-group>\r\n    <div mat-dialog-actions class=\"dialog-action\">\r\n        <button mat-raised-button (click)=\"onNoClick()\">{{'dlg.cancel' | translate}}</button>\r\n        <button mat-raised-button color=\"primary\" (click)=\"onOkClick()\" cdkFocusInitial>{{'dlg.ok' | translate}}</button>\r\n    </div>\r\n</div>\r\n";
 
 /***/ }),
 
@@ -69533,7 +71428,7 @@ module.exports = "<div class=\"header-panel\">\r\n    <mat-icon svgIcon=\"nodere
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<div [style.background-color]=\"backgroudColor\" style=\"height: 100%\">\r\n    <app-fuxa-view *ngIf=\"labView\" class=\"lab-body\" id=\"lab\" [view]=\"currentView\" [hmi]=\"hmi\" [gaugesManager]=\"gaugesManager\"></app-fuxa-view>\r\n    <div *ngIf=\"!labView\">\r\n        Loading...\r\n    </div>\r\n    <template #messagecontainer>\r\n    </template>\r\n    <button mat-mini-fab color=\"warn\" class=\"fab-btn\" (click)=\"onTest()\">Test</button>\r\n    <app-tester #tester></app-tester>\r\n</div>";
+module.exports = "<div [style.background-color]=\"backgroudColor\" style=\"height: 100%\" (click)=\"onLabClick($event)\">\n    <app-fuxa-view *ngIf=\"labView\" class=\"lab-body\" id=\"lab\" [view]=\"currentView\" [hmi]=\"hmi\" [gaugesManager]=\"gaugesManager\"></app-fuxa-view>\n    <div *ngIf=\"!labView\">\n        Loading...\n    </div>\n    <template #messagecontainer>\n    </template>\n    <button mat-raised-button color=\"warn\" class=\"fab-btn\" (click)=\"onTest()\">Test</button>\n    <button mat-raised-button color=\"primary\" class=\"fab-btn\" style=\"right: 90px;\" (click)=\"onSimulate()\">Simulate</button>\n    <app-tester #tester></app-tester>\n    <app-simulator #simulator></app-simulator>\n</div>";
 
 /***/ }),
 
@@ -69886,6 +71781,17 @@ module.exports = "<form [formGroup]=\"formGroup\" class=\"container\">\r\n    <h
 
 "use strict";
 module.exports = "<div class=\"sidenav-menu\" *ngIf=\"showSidenav\" style=\"height: 100%\"\r\n     [ngClass]=\"'sidenav-menu-' + layout.navigation.type\"\r\n     [style.background-color]=\"layoutNavigation.bkcolor\"\r\n     [style.color]=\"layoutNavigation.fgcolor\">\r\n\r\n  <mat-list style=\"background-color: inherit;\">\r\n    <!-- Header -->\r\n    <mat-list-item style=\"display: flex; justify-content: center; height: 35px; font-weight: bold; padding-bottom: 10px; margin-bottom: 10px; width: unset\"\r\n                   [style.color]=\"layoutNavigation.fgcolor\">\r\n      <span *ngIf=\"!logo; else hasLogo\">{{'sidenav.title' | translate}}</span>\r\n      <ng-template #hasLogo><img src=\"{{logo}}\" style=\"max-width: 100%; max-height: 100%;\"></ng-template>\r\n    </mat-list-item>\r\n\r\n    <!-- Existing dynamic items -->\r\n    <ng-container *ngFor=\"let item of layout.navigation.items; let i = index\">\r\n      <mat-list-item [ngClass]=\"'menu-item-' + layout.navigation.type\" style=\"width: unset\"\r\n                     [style.color]=\"layoutNavigation.fgcolor\">\r\n        <button type=\"button\" mat-button class=\"sidenav-btn\"\r\n                (click)=\"isExpandable(item) ? toggleSubMenu(item) : onGoTo(item)\"\r\n                [ngSwitch]=\"layout.navigation.type\">\r\n          <div *ngSwitchCase=\"'icon'\" class=\"menu-item-content-icon\">\r\n            <img *ngIf=\"item.image\" src=\"{{item.image}}\">\r\n            <mat-icon *ngIf=\"item.icon\">{{item.icon}}</mat-icon>\r\n          </div>\r\n          <div *ngSwitchCase=\"'text'\" class=\"menu-item-content-text\">\r\n            <span>{{item.text}}</span>\r\n          </div>\r\n          <div *ngSwitchCase=\"'block'\" class=\"menu-item-content-block\">\r\n            <img *ngIf=\"item.image\" src=\"{{item.image}}\">\r\n            <mat-icon *ngIf=\"item.icon\">{{item.icon}}</mat-icon>\r\n            <span>{{item.text}}</span>\r\n          </div>\r\n          <div *ngSwitchCase=\"'inline'\" class=\"menu-item-content-inline\">\r\n            <img *ngIf=\"item.image\" src=\"{{item.image}}\">\r\n            <mat-icon *ngIf=\"item.icon\">{{item.icon}}</mat-icon>\r\n            <span style=\"display: inline-block\">{{item.text}}</span>\r\n          </div>\r\n          <mat-icon *ngIf=\"isExpandable(item)\" class=\"sidenav-submenu-icon\">\r\n            {{ isExpanded(item) ? 'expand_less' : 'expand_more' }}\r\n          </mat-icon>\r\n        </button>\r\n      </mat-list-item>\r\n\r\n\r\n\r\n\r\n       \r\n\r\n      <!-- Submenu -->\r\n      <mat-list *ngIf=\"isExpandable(item) && isExpanded(item)\" class=\"submenu-list\">\r\n        <mat-list-item *ngFor=\"let child of item.children\" [ngClass]=\"'menu-item-' + layout.navigation.type\"\r\n                       class=\"sidenav-submenu-item\"\r\n                       [style.color]=\"layoutNavigation.fgcolor\">\r\n          <button type=\"button\" mat-button class=\"sidenav-btn\" (click)=\"onGoTo(child)\"\r\n                  style=\"padding-left: 20px !important;\"\r\n                  [ngSwitch]=\"layout.navigation.type\">\r\n            <div *ngSwitchCase=\"'icon'\" class=\"menu-item-content-icon\">\r\n              <img *ngIf=\"child.image\" src=\"{{child.image}}\">\r\n              <mat-icon *ngIf=\"child.icon\">{{child.icon}}</mat-icon>\r\n            </div>\r\n            <div *ngSwitchCase=\"'text'\" class=\"menu-item-content-text\">\r\n              <span>{{child.text}}</span>\r\n            </div>\r\n            <div *ngSwitchCase=\"'block'\" class=\"menu-item-content-block\">\r\n              <img *ngIf=\"child.image\" src=\"{{child.image}}\">\r\n              <mat-icon *ngIf=\"child.icon\">{{child.icon}}</mat-icon>\r\n              <span>{{child.text}}</span>\r\n            </div>\r\n            <div *ngSwitchCase=\"'inline'\" class=\"menu-item-content-inline\">\r\n              <img *ngIf=\"child.image\" src=\"{{child.image}}\">\r\n              <mat-icon *ngIf=\"child.icon\">{{child.icon}}</mat-icon>\r\n              <span style=\"display: inline-block\">{{child.text}}</span>\r\n            </div>\r\n          </button>\r\n        </mat-list-item>\r\n      </mat-list>\r\n    </ng-container>\r\n\r\n   \r\n  </mat-list>\r\n</div>\r\n";
+
+/***/ }),
+
+/***/ 74861:
+/*!***************************************************************!*\
+  !*** ./src/app/simulator/simulator.component.html?ngResource ***!
+  \***************************************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = "<div class=\"tester-panel\" *ngIf=\"show\" ngDraggable>\n    <div name=\"dlgTesterForm\">\n        <div class=\"tester-header\">\n            <div class=\"tester-title\">\n                {{'tester.title' | translate}}\n            </div>\n            <div class=\"tester-close\" (click)=\"close()\">\n                &times;\n            </div>\n        </div>\n        \n        <div class=\"tester-body\">\n            <!-- Trend Graph Option -->\n            <div class=\"sim-section\">\n                <div class=\"toggle-row\">\n                    <span class=\"toggle-label\">Show Trend Graph</span>\n                    <mat-slide-toggle color=\"primary\" [(ngModel)]=\"showTrendGraph\" (change)=\"onToggleTrendGraph()\"></mat-slide-toggle>\n                </div>\n                \n                <div *ngIf=\"showTrendGraph\" class=\"chart-container\">\n                    <div class=\"chart-controls\">\n                        <button class=\"ctrl-btn play\" (click)=\"togglePlayback()\" [title]=\"isPlaying ? 'Pause' : 'Play'\">\n                            <span *ngIf=\"!isPlaying\">▶ Play</span>\n                            <span *ngIf=\"isPlaying\">⏸ Pause</span>\n                        </button>\n                        <button class=\"ctrl-btn reset\" (click)=\"resetSimulation()\" title=\"Reset simulation\">\n                            ↺ Reset\n                        </button>\n                        <span class=\"tick-counter\">Tick: {{ tickCount }}</span>\n                    </div>\n\n                    <!-- SVG Chart -->\n                    <svg class=\"sim-chart-svg\" viewBox=\"0 0 300 150\">\n                        <!-- Grid lines -->\n                        <line x1=\"30\" y1=\"20\" x2=\"290\" y2=\"20\" stroke=\"rgba(255,255,255,0.06)\" />\n                        <line x1=\"30\" y1=\"50\" x2=\"290\" y2=\"50\" stroke=\"rgba(255,255,255,0.06)\" />\n                        <line x1=\"30\" y1=\"80\" x2=\"290\" y2=\"80\" stroke=\"rgba(255,255,255,0.06)\" />\n                        <line x1=\"30\" y1=\"110\" x2=\"290\" y2=\"110\" stroke=\"rgba(255,255,255,0.06)\" />\n                        \n                        <!-- Base axes -->\n                        <line x1=\"30\" y1=\"130\" x2=\"290\" y2=\"130\" stroke=\"rgba(255,255,255,0.15)\" />\n                        <line x1=\"30\" y1=\"20\" x2=\"30\" y2=\"130\" stroke=\"rgba(255,255,255,0.15)\" />\n\n                        <!-- Labels -->\n                        <text x=\"5\" y=\"24\" fill=\"rgba(255,255,255,0.3)\" font-size=\"8\">100</text>\n                        <text x=\"5\" y=\"79\" fill=\"rgba(255,255,255,0.3)\" font-size=\"8\">50</text>\n                        <text x=\"5\" y=\"133\" fill=\"rgba(255,255,255,0.3)\" font-size=\"8\">0</text>\n\n                        <!-- Glowing Area & Line -->\n                        <path [attr.d]=\"svgAreaPath\" fill=\"url(#chartGrad)\" opacity=\"0.12\" *ngIf=\"svgAreaPath\" />\n                        <path [attr.d]=\"svgPath\" fill=\"none\" stroke=\"#5bb5f5\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" *ngIf=\"svgPath\" />\n                        <path [attr.d]=\"svgPath\" fill=\"none\" stroke=\"#5bb5f5\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.15\" *ngIf=\"svgPath\" style=\"filter: blur(2px);\" />\n\n                        <defs>\n                            <linearGradient id=\"chartGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n                                <stop offset=\"0%\" stop-color=\"#5bb5f5\" />\n                                <stop offset=\"100%\" stop-color=\"#5bb5f5\" stop-opacity=\"0\" />\n                            </linearGradient>\n                        </defs>\n                    </svg>\n                </div>\n            </div>\n\n            <!-- Inputs Section -->\n            <div class=\"sim-section\">\n                <div class=\"section-header\">Simulation Inputs</div>\n                <div *ngIf=\"uniqueTags.length === 0\" class=\"empty-message\">\n                    No components with active scripts found in the view.\n                </div>\n                <div *ngFor=\"let tagName of uniqueTags\" class=\"tag-input-row\">\n                    <label class=\"tag-label\" [title]=\"tagName\">{{ tagName }}</label>\n                    <input type=\"number\" \n                           [ngModel]=\"tagInputs[tagName]\" \n                           (ngModelChange)=\"onTagValueChange(tagName, $event)\" \n                           class=\"sim-input\" />\n                </div>\n            </div>\n\n            <!-- Outputs Section -->\n            <div class=\"sim-section\">\n                <div class=\"section-header\">Component Outputs</div>\n                <div *ngIf=\"(componentOutputs | keyvalue)?.length === 0\" class=\"empty-message\">\n                    No simulation results yet.\n                </div>\n                <div *ngFor=\"let out of componentOutputs | keyvalue\" class=\"output-card\">\n                    <div class=\"output-card-header\">\n                        <span class=\"comp-name\">{{ out.value.name }}</span>\n                        <span class=\"comp-type\">{{ out.value.type }}</span>\n                        <button *ngIf=\"hasGraph(out.key)\" class=\"graph-action-btn\" (click)=\"showGraphForId(out.key)\" title=\"View Datasheet Graph\">\n                            <mat-icon class=\"graph-btn-icon\">show_chart</mat-icon>\n                        </button>\n                    </div>\n                    <div class=\"output-card-result\">{{ out.value.result }}</div>\n                </div>\n            </div>\n        </div>\n    </div>\n</div>\n\n<!-- Graph Viewer Modal Overlay -->\n<div class=\"graph-modal-overlay\" *ngIf=\"showGraphModal\" (click)=\"closeGraphModal()\">\n    <div class=\"graph-modal-container\" (click)=\"$event.stopPropagation()\">\n        <div class=\"graph-modal-header\">\n            <div class=\"graph-modal-title\">\n                <mat-icon class=\"graph-title-icon\">show_chart</mat-icon>\n                <span>Datasheet Graph — {{ activeGraphName }}</span>\n            </div>\n            <button class=\"graph-modal-close-btn\" (click)=\"closeGraphModal()\">\n                &times;\n            </button>\n        </div>\n        <div class=\"graph-modal-body\">\n            <img [src]=\"activeGraphUrl\" alt=\"Datasheet Graph\" class=\"full-graph-image\" />\n        </div>\n    </div>\n</div>";
 
 /***/ }),
 

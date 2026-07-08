@@ -58,6 +58,7 @@ import { TagOptionsComponent } from './device/tag-options/tag-options.component'
 import { TopicPropertyComponent } from './device/topic-property/topic-property.component';
 import { DeviceListComponent } from './device/device-list/device-list.component';
 import { DeviceMapComponent } from './device/device-map/device-map.component';
+import { SimulatorComponent } from './simulator/simulator.component';
 import { FuxaViewComponent } from './fuxa-view/fuxa-view.component';
 import { CardsViewComponent } from './cards-view/cards-view.component';
 import { TesterComponent } from './tester/tester.component';
@@ -182,6 +183,7 @@ import { PanelComponent } from './gauges/controls/panel/panel.component';
 import { PanelPropertyComponent } from './gauges/controls/panel/panel-property/panel-property.component';
 import { UserEditComponent } from './users/user-edit/user-edit.component';
 import { FuxaViewDialogComponent } from './fuxa-view/fuxa-view-dialog/fuxa-view-dialog.component';
+import { PredictionDialogComponent } from './fuxa-view/prediction-dialog/prediction-dialog.component';
 import { DeviceTagSelectionComponent } from './device/device-tag-selection/device-tag-selection.component';
 import { WebcamPlayerComponent } from './gui-helpers/webcam-player/webcam-player.component';
 import { WebcamPlayerDialogComponent } from './gui-helpers/webcam-player/webcam-player-dialog/webcam-player-dialog.component';
@@ -279,6 +281,7 @@ export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
         HidrecComponent,
         FlexIoComponent,
         LandingComponent,
+        SimulatorComponent,
         IframeComponent,
         AppComponent,
         LabComponent,
@@ -309,6 +312,7 @@ export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
         DeviceMapComponent,
         FuxaViewComponent,
         FuxaViewDialogComponent,
+        PredictionDialogComponent,
         ViewPropertyComponent,
         DialogLinkProperty,
         EditNameComponent,

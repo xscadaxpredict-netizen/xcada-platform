@@ -88,6 +88,11 @@ export class GaugePropertyComponent implements AfterViewInit {
     }
 
     onOkClick(): void {
+        let ioData: any = null;
+        if (this.flexIo) {
+            ioData = this.flexIo.getIo();
+        }
+
         if (this.isWidget()) {
             this.data.settings.property = this.property;
         } else {
@@ -100,14 +105,25 @@ export class GaugePropertyComponent implements AfterViewInit {
         if (this.flexAction) {
             this.data.settings.property.actions = this.flexAction.getActions();
         }
-        if (this.flexIo) {
-            this.data.settings.property.io = this.flexIo.getIo();
+        if (ioData) {
+            this.data.settings.property.make = ioData.make || '';
+            this.data.settings.property.model = ioData.model || '';
+            this.data.settings.property.category = ioData.category || 'Custom';
+            this.data.settings.property.dataSheet = ioData.dataSheet || '';
+            this.data.settings.property.graph = ioData.graph || '';
+            this.data.settings.property.logicScript = ioData.logicScript || '';
+            this.data.settings.property.selectedSimulationType = ioData.selectedSimulationType || 'operation';
+            this.data.settings.property.linkedScriptId = ioData.linkedScriptId || null;
+            this.data.settings.property.operationScript = ioData.operationScript || '';
+            this.data.settings.property.degradationScript = ioData.degradationScript || '';
+            this.data.settings.property.predictionScript = ioData.predictionScript || '';
         }
         if (this.property.readonly) {
             this.property.readonly = true;
         } else {
             delete this.property.readonly;
         }
+        this.dialogRef.close(this.data);
     }
 
     onAddInput() {

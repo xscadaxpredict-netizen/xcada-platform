@@ -2,6 +2,11 @@
   .container {
     width: 760px;
     position: relative;
+    padding: 8px 16px 0 16px;
+  }
+  
+  mat-tab-group {
+    margin-top: 10px;
   }
   .toolbox {
       float: right;

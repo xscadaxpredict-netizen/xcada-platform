@@ -251,6 +251,16 @@ export class GaugeProperty {
     options: any;
     readonly: boolean;
     text: string;               // Text property (used by button)
+    make: string;
+    model: string;
+    category?: string;
+    graph: string;
+    logicScript: string;
+    selectedSimulationType?: string; // 'operation' | 'degradation' | 'prediction'
+    linkedScriptId?: string;
+    operationScript?: string;
+    degradationScript?: string;
+    predictionScript?: string;
 }
 
 export interface PermissionRoles {
@@ -419,6 +429,7 @@ export enum GaugeEventActionType {
     onRunScript = 'shapes.event-onrunscript',
     onViewToPanel = 'shapes.event-onViewToPanel',
     onMonitor = 'shapes.event-onmonitor',
+    onPrediction = 'shapes.event-onprediction',
 }
 
 export enum ViewEventType {

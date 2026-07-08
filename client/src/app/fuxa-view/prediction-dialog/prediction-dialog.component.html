@@ -1,0 +1,137 @@
+<div class="prediction-dialog-container">
+    <div class="dialog-header">
+        <h1 mat-dialog-title>
+            {{ isCustomScript ? 'Asset Simulation & Analysis' : 'Mathematical Simulation Model' }}
+        </h1>
+        <mat-icon (click)="onNoClick()" class="close-icon">clear</mat-icon>
+    </div>
+
+    <div class="dialog-body">
+        <!-- Custom Script UI -->
+        <div *ngIf="isCustomScript">
+            <!-- Asset Info Card -->
+            <div class="asset-info-card" *ngIf="make || model">
+                <div class="asset-info-row">
+                    <div class="asset-field" *ngIf="make">
+                        <span class="asset-label">Make</span>
+                        <span class="asset-value">{{ make }}</span>
+                    </div>
+                    <div class="asset-field" *ngIf="model">
+                        <span class="asset-label">Model</span>
+                        <span class="asset-value">{{ model }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="asset-info-card empty" *ngIf="!make && !model">
+                <mat-icon class="info-icon">info_outline</mat-icon>
+                <span>No asset specifications provided.</span>
+            </div>
+
+            <!-- Performance Curve Graph preview -->
+            <div *ngIf="graph" class="graph-card">
+                <div class="graph-label">Performance Curve Datasheet</div>
+                <img [src]="graph" alt="Performance Graph" class="graph-image">
+            </div>
+
+            <!-- Parameters from script tags -->
+            <div class="params-section">
+                <div class="section-title">Input Parameters</div>
+                <div *ngIf="customTags.length === 0" class="no-tags-msg">
+                    <mat-icon>code_off</mat-icon>
+                    No Tag dependencies (<code>getTag('tagName')</code>) detected in logic script.
+                </div>
+                <div *ngFor="let tag of customTags" class="param-field">
+                    <label class="param-label">{{ tag }}</label>
+                    <input type="number" [(ngModel)]="tagInputs[tag]" class="param-input">
+                </div>
+            </div>
+
+            <!-- Result -->
+            <div *ngIf="predictionResult" class="result-card">
+                <mat-icon class="result-icon">analytics</mat-icon>
+                <div>
+                    <div class="result-label">Simulation Output</div>
+                    <div class="result-value">{{ predictionResult }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Default Simulation UI -->
+        <div *ngIf="!isCustomScript">
+            <div class="param-field">
+                <label class="param-label">Select Domain</label>
+                <mat-select [(value)]="domain" (selectionChange)="predictionResult = ''" class="domain-select">
+                    <mat-option value="Electrical">Electrical</mat-option>
+                    <mat-option value="Mechanical">Mechanical</mat-option>
+                    <mat-option value="Fluids">Fluids</mat-option>
+                </mat-select>
+            </div>
+
+            <!-- Electrical Inputs -->
+            <div *ngIf="domain === 'Electrical'" class="params-section">
+                <div class="section-title">Electrical Parameters</div>
+                <div class="param-field">
+                    <label class="param-label">Voltage (V)</label>
+                    <input type="number" [(ngModel)]="electrical.voltage" class="param-input">
+                </div>
+                <div class="param-field">
+                    <label class="param-label">Current (I)</label>
+                    <input type="number" [(ngModel)]="electrical.current" class="param-input">
+                </div>
+                <div class="param-field">
+                    <label class="param-label">Resistance (R)</label>
+                    <input type="number" [(ngModel)]="electrical.resistance" class="param-input">
+                </div>
+            </div>
+
+            <!-- Mechanical Inputs -->
+            <div *ngIf="domain === 'Mechanical'" class="params-section">
+                <div class="section-title">Mechanical Parameters</div>
+                <div class="param-field">
+                    <label class="param-label">Mass (kg)</label>
+                    <input type="number" [(ngModel)]="mechanical.mass" class="param-input">
+                </div>
+                <div class="param-field">
+                    <label class="param-label">Velocity (m/s)</label>
+                    <input type="number" [(ngModel)]="mechanical.velocity" class="param-input">
+                </div>
+                <div class="param-field">
+                    <label class="param-label">Friction Coefficient</label>
+                    <input type="number" [(ngModel)]="mechanical.friction" class="param-input">
+                </div>
+            </div>
+
+            <!-- Fluids Inputs -->
+            <div *ngIf="domain === 'Fluids'" class="params-section">
+                <div class="section-title">Fluid Parameters</div>
+                <div class="param-field">
+                    <label class="param-label">Pressure (Pa)</label>
+                    <input type="number" [(ngModel)]="fluids.pressure" class="param-input">
+                </div>
+                <div class="param-field">
+                    <label class="param-label">Volume (m³)</label>
+                    <input type="number" [(ngModel)]="fluids.volume" class="param-input">
+                </div>
+                <div class="param-field">
+                    <label class="param-label">Temperature (K)</label>
+                    <input type="number" [(ngModel)]="fluids.temperature" class="param-input">
+                </div>
+            </div>
+
+            <!-- Result for default -->
+            <div *ngIf="predictionResult" class="result-card">
+                <mat-icon class="result-icon">analytics</mat-icon>
+                <div>
+                    <div class="result-label">Result</div>
+                    <div class="result-value">{{ predictionResult }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div mat-dialog-actions class="dialog-action">
+        <button mat-raised-button (click)="onNoClick()">Cancel</button>
+        <button *ngIf="isCustomScript" mat-raised-button color="primary" (click)="runCustomScript()">Calculate</button>
+        <button *ngIf="!isCustomScript" mat-raised-button color="primary" (click)="predict()" [disabled]="!domain">Simulation</button>
+    </div>
+</div>

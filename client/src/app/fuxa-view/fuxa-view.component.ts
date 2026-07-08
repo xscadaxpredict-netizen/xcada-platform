@@ -28,6 +28,7 @@ import { HmiService } from '../_services/hmi.service';
 import { EndPointApi } from '../_helpers/endpointapi';
 import { HtmlSelectComponent } from '../gauges/controls/html-select/html-select.component';
 import { FuxaViewDialogComponent, FuxaViewDialogData } from './fuxa-view-dialog/fuxa-view-dialog.component';
+import { PredictionDialogComponent } from './prediction-dialog/prediction-dialog.component';
 import { LegacyDialogPosition as DialogPosition, MatLegacyDialog as MatDialog } from '@angular/material/legacy-dialog';
 import { WebcamPlayerDialogComponent, WebcamPlayerDialogData } from '../gui-helpers/webcam-player/webcam-player-dialog/webcam-player-dialog.component';
 import { DevicesUtils, PlaceholderDevice, Tag } from '../_models/device';
@@ -580,6 +581,8 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
                 self.onOpenTab(events[i], events[i].actoptions);
             } else if (events[i].action === this.eventViewToPanel) {
                 self.onSetViewToPanel(events[i]);
+            } else if (eventTypes.indexOf(GaugeEventActionType.onPrediction) === actindex) {
+                self.openPredictionDialog(ev, ga);
             }
         }
     }
@@ -827,6 +830,17 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
             panelClass: 'fuxa-dialog-property',
             disableClose: true,
             data: dialogData,
+            autoFocus: false,
+            position: { top: '60px' }
+        });
+        dialogRef.afterClosed().subscribe();
+    }
+
+    openPredictionDialog(event, ga?: any) {
+        let dialogRef = this.fuxaDialog.open(PredictionDialogComponent, {
+            panelClass: 'fuxa-dialog-property',
+            disableClose: true,
+            data: { settings: ga },
             autoFocus: false,
             position: { top: '60px' }
         });
