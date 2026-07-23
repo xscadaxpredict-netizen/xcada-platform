@@ -17,6 +17,7 @@ import { TutorialComponent } from '../help/tutorial/tutorial.component';
 import { TranslateService } from '@ngx-translate/core';
 import { EditNameComponent } from '../gui-helpers/edit-name/edit-name.component';
 import { HmiService } from '../_services/hmi.service';
+import { AuthService } from '../_services/auth.service';
 
 const editorModeRouteKey = ['/editor', '/device', '/messages', '/language', '/users', '/userRoles', '/notifications', '/scripts', '/reports', '/materials', '/logs', '/events', '/mapsLocations'];
 const saveFromEditorRouteKey = ['/device', '/messages', '/language', '/users', '/userRoles', '/notifications', '/scripts', '/reports', '/materials', '/logs', '/events', '/mapsLocations'];
@@ -50,6 +51,7 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
                 private translateService: TranslateService,
                 private themeService: ThemeService,
                 private projectService: ProjectService,
+                private authService: AuthService,
                 /** services start --Rahul-- */
                 private HmiService: HmiService,
                 /**services end --Rahul-- */
@@ -285,6 +287,14 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
             this.headerPanel.savePanel = true;
             this.headerPanel.editProjectPanel = true;
         }
+    }
+
+    canSwitchModules(): boolean {
+        return this.authService.hasPermission('xcada:design') || 
+               this.authService.hasPermission('xcada:controls') || 
+               this.authService.hasPermission('xcada:performance') || 
+               this.authService.hasPermission('xcada:lifing') || 
+               this.authService.hasPermission('xcada:prognostics');
     }
 
     onNavigateToModule() {

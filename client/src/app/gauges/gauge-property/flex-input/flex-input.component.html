@@ -85,6 +85,29 @@
             <flex-variable #digits [data]="data" (onchange)="onFormatDigitChanged(item, $event)" [variableId]="item.fractionDigitsId"
                 [variableValue]="item.fractionDigits" [variableLabel]="'gauges.property-format-digits'">
             </flex-variable>
+            <!-- Value Mappings section -->
+            <div style="margin-top:12px; width:100%;">
+                <div style="display:flex; align-items:center; margin-bottom:6px;">
+                    <span style="font-size:13px; font-weight:500;">Value Mappings</span>
+                    <button mat-icon-button (click)="onAddValueMapping()" style="margin-left:8px;" title="Add mapping">
+                        <mat-icon style="font-size:18px;">add_circle</mat-icon>
+                    </button>
+                </div>
+                <div *ngFor="let mapping of property.valueMappings; index as mi" style="display:flex; align-items:center; margin-bottom:4px; gap:8px;">
+                    <div class="my-form-field">
+                        <span>Value</span>
+                        <input [(ngModel)]="mapping.value" type="text" style="width:70px; text-align:center;" placeholder="0">
+                    </div>
+                    <span style="font-size:18px; padding:0 4px;">→</span>
+                    <div class="my-form-field">
+                        <span>Display Text</span>
+                        <input [(ngModel)]="mapping.text" type="text" style="width:100px; text-align:left;" placeholder="Off">
+                    </div>
+                    <button mat-icon-button (click)="onRemoveValueMapping(mi)" class="remove">
+                        <mat-icon>clear</mat-icon>
+                    </button>
+                </div>
+            </div>
         </div>
         <div *ngIf="isInputMinMax()">
             <p>{{'gauges.property-input-range' | translate}}</p>

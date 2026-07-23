@@ -37,7 +37,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api get resources/images: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:design')) {
                 res.status(401).json({ error: "unauthorized_error", message: "Unauthorized!" });
                 runtime.logger.error("api get resources/images: Unauthorized!");
             } else {
@@ -74,7 +74,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api get resources/resources: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:design')) {
                 res.status(401).json({ error: "unauthorized_error", message: "Unauthorized!" });
                 runtime.logger.error("api get resources/resources: Unauthorized!");
             } else {
@@ -119,7 +119,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api post device: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:design')) {
                 res.status(401).json({ error: "unauthorized_error", message: "Unauthorized!" });
                 runtime.logger.error("api post remove resource: Unauthorized");
             } else {
@@ -150,7 +150,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api get resources/generateImage: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:design')) {
                 res.status(401).json({ error: "unauthorized_error", message: "Unauthorized!" });
                 runtime.logger.error("api get resources/generateImage: Unauthorized!");
             } else {
@@ -186,7 +186,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api get templates: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:design')) {
                 res.status(401).json({ error: "unauthorized_error", message: "Unauthorized!" });
                 runtime.logger.error("api get templates: Unauthorized!");
             } else {
@@ -219,7 +219,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api post device: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:design')) {
                 res.status(401).json({ error: "unauthorized_error", message: "Unauthorized!" });
                 runtime.logger.error("api post template: Unauthorized");
             } else {
@@ -243,7 +243,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api delete templates: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:design')) {
                 res.status(401).json({ error: "unauthorized_error", message: "Unauthorized!" });
                 runtime.logger.error("api delete templates: Unauthorized");
             } else {
@@ -270,7 +270,7 @@ module.exports = {
                 runtime.logger.error("api get resources/widgets: Token Expired");
                 return;
             }
-            if (!authJwt.haveAdminPermission(permission)) {
+            if (!authJwt.hasPermission(req, 'xcada:design')) {
                 runtime.logger.error("api get resources/widgets: Unauthorized!");
                 return res.status(401).json({ error: "unauthorized_error" });
             }
@@ -354,7 +354,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api resources/removeWidget: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:design')) {
                 runtime.logger.error("api resources/removeWidget: Unauthorized!");
                 return res.status(401).json({ error: "unauthorized_error", message: "Unauthorized!" });
             }

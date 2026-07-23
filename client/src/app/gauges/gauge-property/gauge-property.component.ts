@@ -5,7 +5,7 @@ import { FlexHeadComponent } from './flex-head/flex-head.component';
 import { FlexEventComponent } from './flex-event/flex-event.component';
 import { FlexActionComponent } from './flex-action/flex-action.component';
 // custom
-import { FlexIoComponent } from './flex-io/flex-io.component';
+
 import { GaugeProperty, GaugeSettings, View, WidgetProperty } from '../../_models/hmi';
 import { Script } from '../../_models/script';
 import { PropertyType } from './flex-input/flex-input.component';
@@ -25,8 +25,7 @@ export class GaugePropertyComponent implements AfterViewInit {
     @ViewChild('flexhead', {static: false}) flexHead: FlexHeadComponent;
     @ViewChild('flexevent', {static: false}) flexEvent: FlexEventComponent;
     @ViewChild('flexaction', {static: false}) flexAction: FlexActionComponent;
-    // custom
-    @ViewChild('flexio', { static: false }) flexIo: FlexIoComponent;  // later replace `any` with your FlexIoComponent
+
 
 
     slideView = true;
@@ -88,11 +87,6 @@ export class GaugePropertyComponent implements AfterViewInit {
     }
 
     onOkClick(): void {
-        let ioData: any = null;
-        if (this.flexIo) {
-            ioData = this.flexIo.getIo();
-        }
-
         if (this.isWidget()) {
             this.data.settings.property = this.property;
         } else {
@@ -105,19 +99,7 @@ export class GaugePropertyComponent implements AfterViewInit {
         if (this.flexAction) {
             this.data.settings.property.actions = this.flexAction.getActions();
         }
-        if (ioData) {
-            this.data.settings.property.make = ioData.make || '';
-            this.data.settings.property.model = ioData.model || '';
-            this.data.settings.property.category = ioData.category || 'Custom';
-            this.data.settings.property.dataSheet = ioData.dataSheet || '';
-            this.data.settings.property.graph = ioData.graph || '';
-            this.data.settings.property.logicScript = ioData.logicScript || '';
-            this.data.settings.property.selectedSimulationType = ioData.selectedSimulationType || 'operation';
-            this.data.settings.property.linkedScriptId = ioData.linkedScriptId || null;
-            this.data.settings.property.operationScript = ioData.operationScript || '';
-            this.data.settings.property.degradationScript = ioData.degradationScript || '';
-            this.data.settings.property.predictionScript = ioData.predictionScript || '';
-        }
+
         if (this.property.readonly) {
             this.property.readonly = true;
         } else {
@@ -136,10 +118,6 @@ export class GaugePropertyComponent implements AfterViewInit {
 
     onAddAction() {
         this.flexAction.onAddAction();
-    }
-    // custom
-    onAddIo() {
-        this.flexIo.onAddIo();
     }
 
     onRangeViewToggle() {

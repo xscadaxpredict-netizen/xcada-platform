@@ -27,7 +27,6 @@ import { LogsViewComponent } from './logs-view/logs-view.component';
 import { SidenavComponent } from './sidenav/sidenav.component';
 // custom
 import { LandingComponent } from './landingpage/landing.component';
-import { FlexIoComponent } from './gauges/gauge-property/flex-io/flex-io.component';
 import { HidrecComponent } from './gauges/controls/Hidrec-Components/hidrec-components';
 
 
@@ -58,7 +57,6 @@ import { TagOptionsComponent } from './device/tag-options/tag-options.component'
 import { TopicPropertyComponent } from './device/topic-property/topic-property.component';
 import { DeviceListComponent } from './device/device-list/device-list.component';
 import { DeviceMapComponent } from './device/device-map/device-map.component';
-import { SimulatorComponent } from './simulator/simulator.component';
 import { FuxaViewComponent } from './fuxa-view/fuxa-view.component';
 import { CardsViewComponent } from './cards-view/cards-view.component';
 import { TesterComponent } from './tester/tester.component';
@@ -279,9 +277,7 @@ export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
 
         BomModalComponent, 
         HidrecComponent,
-        FlexIoComponent,
         LandingComponent,
-        SimulatorComponent,
         IframeComponent,
         AppComponent,
         LabComponent,

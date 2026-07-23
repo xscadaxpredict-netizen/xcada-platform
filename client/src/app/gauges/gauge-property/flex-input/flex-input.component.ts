@@ -193,6 +193,19 @@ export class FlexInputComponent implements OnInit {
     private addInput(gap: GaugeRangeProperty) {
         this.ranges.push(gap);
     }
+
+    onAddValueMapping() {
+        if (!this.property.valueMappings) {
+            this.property.valueMappings = [];
+        }
+        this.property.valueMappings.push({ value: '', text: '' });
+    }
+
+    onRemoveValueMapping(index: number) {
+        if (this.property.valueMappings) {
+            this.property.valueMappings.splice(index, 1);
+        }
+    }
 }
 
 export enum InputItemType {

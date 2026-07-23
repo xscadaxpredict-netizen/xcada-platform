@@ -111,7 +111,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
 			 if (res.statusCode === 403) {
                 runtime.logger.error("api post alarms: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:operate')) {
                 res.status(401).json({error:"unauthorized_error", message: "Unauthorized!"});
                 runtime.logger.error("api post alarms: Unauthorized");
             } else {

@@ -1,4 +1,4 @@
-<div [style.background-color]="backgroudColor" style="height: 100%" (click)="onLabClick($event)">
+<div [style.background-color]="backgroudColor" style="height: 100%">
     <app-fuxa-view *ngIf="labView" class="lab-body" id="lab" [view]="currentView" [hmi]="hmi" [gaugesManager]="gaugesManager"></app-fuxa-view>
     <div *ngIf="!labView">
         Loading...
@@ -6,7 +6,5 @@
     <template #messagecontainer>
     </template>
     <button mat-raised-button color="warn" class="fab-btn" (click)="onTest()">Test</button>
-    <button mat-raised-button color="primary" class="fab-btn" style="right: 90px;" (click)="onSimulate()">Simulate</button>
     <app-tester #tester></app-tester>
-    <app-simulator #simulator></app-simulator>
 </div>

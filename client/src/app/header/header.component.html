@@ -9,7 +9,7 @@
         <mat-icon aria-label="Logout">power_settings_new</mat-icon>
     </button>
     <mat-menu #navigateMenu="matMenu" class="leftbar-item-menu header-menu" yPosition="below" [overlapTrigger]="false">
-        <button mat-menu-item (click)="onNavigateToModule()">Select Module</button>
+        <button mat-menu-item *ngIf="canSwitchModules()" (click)="onNavigateToModule()">Select Module</button>
         <button mat-menu-item (click)="onNavigateToProject()">Select Project</button>
         <button mat-menu-item (click)="onNavigateToAnalytics()">Analytics</button>
     </mat-menu>

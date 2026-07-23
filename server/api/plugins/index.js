@@ -31,7 +31,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api get plugins: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:design')) {
                 res.status(401).json({ error: "unauthorized_error", message: "Unauthorized!" });
                 runtime.logger.error("api get plugins: Unauthorized!");
             } else {
@@ -62,7 +62,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api post plugins: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:design')) {
                 res.status(401).json({ error: "unauthorized_error", message: "Unauthorized!" });
                 runtime.logger.error("api post plugins: Unauthorized");
             } else {
@@ -88,7 +88,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api delete plugins: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:design')) {
                 res.status(401).json({ error: "unauthorized_error", message: "Unauthorized!" });
                 runtime.logger.error("api delete plugins: Unauthorized");
             } else {

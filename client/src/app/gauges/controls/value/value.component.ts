@@ -83,8 +83,20 @@ export class ValueComponent extends GaugeBaseComponent {
                     }
                     if (ga.property.variableId === sig.id) {
                         try {
-                            g.textContent = val;
-                            if (unit) {
+                            // Check value mappings first (e.g. 0 -> "Off", 1 -> "On")
+                            let displayVal: any = val;
+                            let match = null;
+                            if (ga.property.valueMappings && ga.property.valueMappings.length > 0) {
+                                match = ga.property.valueMappings.find(
+                                    m => m.value !== '' && (String(parseFloat(m.value)) === String(parseFloat(sig.value))
+                                        || m.value === String(sig.value))
+                                );
+                                if (match) {
+                                    displayVal = match.text;
+                                }
+                            }
+                            g.textContent = displayVal;
+                            if (unit && !match) {
                                 g.textContent += ' ' + unit;
                             }
                         } catch (err) {

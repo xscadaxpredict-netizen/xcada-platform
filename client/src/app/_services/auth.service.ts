@@ -83,7 +83,7 @@ export class AuthService {
 	}
 
     isAdmin(): boolean {
-        if (this.currentUser && UserGroups.ADMINMASK.indexOf(this.currentUser.groups) !== -1) {
+        if (this.currentUser && (this.currentUser as any).permissions && (this.currentUser as any).permissions.includes('xcada:design')) {
             return true;
         }
         return false;
@@ -112,6 +112,17 @@ export class AuthService {
 		this.currentUser = null;
 		localStorage.removeItem('currentUser');
 		this.currentUser$.next(this.currentUser);
+	}
+
+	hasPermission(permissionName: string): boolean {
+		if (this.currentUser && this.currentUser.permissions && Array.isArray(this.currentUser.permissions)) {
+			return this.currentUser.permissions.includes(permissionName);
+		}
+		// Admin fallback: If groups contains -1, allow everything
+		if (this.currentUser && this.currentUser.groups && (this.currentUser.groups as any).includes(-1)) {
+			return true;
+		}
+		return false;
 	}
 
 	/**
@@ -179,6 +190,7 @@ export class AuthService {
 export class UserProfile extends User {
 	token: string;
 	infoRoles?: string[];
+	permissions?: string[];
 }
 
 export type CheckPermissionFunction = (context, forceUndefined?) => { show: boolean, enabled: boolean };

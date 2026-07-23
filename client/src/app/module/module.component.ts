@@ -6,6 +6,9 @@ import { Router } from '@angular/router';
 
 import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from '@angular/material/legacy-dialog';
 
+import { AuthService } from '../_services/auth.service';
+import { ToastrService } from 'ngx-toastr';
+
 @Component({
   selector: 'app-module',
   templateUrl: './module.component.html',
@@ -17,31 +20,37 @@ export class ModuleComponent{
         private router: Router,
         private translateService: TranslateService,
         private dialogRef: MatDialogRef<ModuleComponent>,
+        private authService: AuthService,
+        private toastr: ToastrService
     ){}
     
+    private checkAccess(permission: string, moduleType: ModuleType) {
+        if (!this.authService.hasPermission(permission)) {
+            this.toastr.error(`You do not have access to the ${ModuleType[moduleType]} module.`);
+            return;
+        }
+        this.module = moduleType;
+        this.dialogRef.close({module: this.module} as ModuleComponentResult);
+    }
+
     onDesign(){
-        this.module = ModuleType.design;
-        this.dialogRef.close({module: this.module,} as ModuleComponentResult);
+        this.checkAccess('xcada:design', ModuleType.design);
     }
 
     onControls(){
-        this.module = ModuleType.controls;
-        this.dialogRef.close({module: this.module} as ModuleComponentResult);
+        this.checkAccess('xcada:controls', ModuleType.controls);
     }
 
     onPerformance(){
-        this.module = ModuleType.performance;
-        this.dialogRef.close({module: this.module} as ModuleComponentResult);
+        this.checkAccess('xcada:performance', ModuleType.performance);
     }
 
     onLifing(){
-        this.module = ModuleType.lifing;
-        this.dialogRef.close({module: this.module} as ModuleComponentResult);
+        this.checkAccess('xcada:lifing', ModuleType.lifing);
     }
 
     onPrognostics(){
-        this.module = ModuleType.prognostics;
-        this.dialogRef.close({module: this.module} as ModuleComponentResult);
+        this.checkAccess('xcada:prognostics', ModuleType.prognostics);
     }
 }
 

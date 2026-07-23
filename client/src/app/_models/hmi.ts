@@ -261,6 +261,7 @@ export class GaugeProperty {
     operationScript?: string;
     degradationScript?: string;
     predictionScript?: string;
+    valueMappings?: { value: string; text: string }[];
 }
 
 export interface PermissionRoles {

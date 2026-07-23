@@ -33,7 +33,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api post command: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:operate')) {
                 res.status(401).json({error:"unauthorized_error", message: "Unauthorized!"});
                 runtime.logger.error("api post command: Unauthorized");
             } else {
@@ -71,7 +71,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api get getTagValue: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission) && !runtime.scriptsMgr.isAuthorisedByScriptName(req.query.sourceScriptName, permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:operate') && !runtime.scriptsMgr.isAuthorisedByScriptName(req.query.sourceScriptName, permission)) {
                 res.status(400).json({error:"unauthorized_error", message: "Unauthorized!"});
                 runtime.logger.error("api get getTagValue: Unauthorized");
             } else {
@@ -115,7 +115,7 @@ module.exports = {
             const permission = checkGroupsFnc(req);
             if (res.statusCode === 403) {
                 runtime.logger.error("api post setTagValue: Tocken Expired");
-            } else if (!authJwt.haveAdminPermission(permission)) {
+            } else if (!authJwt.hasPermission(req, 'xcada:operate')) {
                 res.status(401).json({error:"unauthorized_error", message: "Unauthorized!"});
                 runtime.logger.error("api post setTagValue: Unauthorized");
             } else {

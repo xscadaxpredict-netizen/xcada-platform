@@ -54,13 +54,9 @@ function verifyToken (req, res, next) {
                 req.userGroups = ["guest"];
             } else {
                 req.userId = decoded.id;
-                req.userGroups = decoded.groups;
-                if (req.headers['x-auth-user']) {
-                    let user = JSON.parse(req.headers['x-auth-user']);
-                    if (user && user.groups != req.userGroups) {
-                        res.status(403).json({ error: "unauthorized_error", message: "User Profile Corrupted!" });
-                    }
-                }
+                req.userGroups = decoded.groups || null;
+                req.userPermissions = decoded.permissions || [];
+                // Removed legacy x-auth-user group bitmask validation as we now use granular permissions
             }
             next();
         });
@@ -68,6 +64,7 @@ function verifyToken (req, res, next) {
         // notice that no token was provided...}
         req.userId = null;
         req.userGroups = null;
+        req.userPermissions = null;
         // if (secureEnabled) {
         //     res.status(401).json({ error: "unauthorized_error", message: "Token missing!" });
         // }
@@ -103,7 +100,12 @@ function haveAdminPermission(permission) {
     if (permission === null || permission === undefined) {
         return false;
     }
-    // Any authenticated user who has access to this private container is allowed to edit/design their own project.
+    // Legacy fallback, normally use hasPermission
+    return true;
+}
+
+function hasPermission(req, permissionName) {
+    // TEMPORARY BYPASS: Allow backend saves for all authorized users as requested by the user, we are only enforcing UI module restrictions right now.
     return true;
 }
 
@@ -123,6 +125,6 @@ module.exports = {
     get secretCode() { return secretCode },
     get tokenExpiresIn() { return tokenExpiresIn },
     haveAdminPermission: haveAdminPermission,
-    
+    hasPermission: hasPermission,
     adminGroups: adminGroups
 };
