@@ -19,6 +19,7 @@ import { EditNameComponent, EditNameData } from '../../gui-helpers/edit-name/edi
 import { CloneViewComponent } from '../clone-views-dialog/clone-views-dialog.component';
 import { ImportViewDialogComponent } from '../../editor/editor-views-list/import-view-dialog.component';
 import { WindowRef } from '../../_helpers/windowref';
+import { ResourcesService } from '../../_services/resources.service';
 
 @Component({
   selector: 'app-view-list',
@@ -36,6 +37,7 @@ export class ViewListComponent implements OnInit, OnDestroy{
     subscriptionLoad: Subscription;
     renderSvg: SafeHtml;
     currentView: View;
+    standardDesigns: string[] = [];
     @ViewChild('viewFileImportInput', {static: false}) viewFileImportInput: any;
     private destroy = new Subject<void>(); 
 
@@ -48,10 +50,15 @@ export class ViewListComponent implements OnInit, OnDestroy{
         private changeDetector: ChangeDetectorRef,
         private projectService: ProjectService, 
         private hmiService: HmiService,
+        private resourcesService: ResourcesService,
         private dialog: MatDialog,
     ){}
 
     ngOnInit(): void {
+        this.resourcesService.getStandardDesigns().subscribe(designs => {
+            this.standardDesigns = designs || [];
+        });
+
         const dialogRef = this.dialog.open<ModuleComponent, ModuleComponentData, ModuleComponentResult>(ModuleComponent,{
             disableClose: true
         });
@@ -132,6 +139,18 @@ export class ViewListComponent implements OnInit, OnDestroy{
                 this.saveView(view);
             }
         });
+    }
+
+    onImportStandardDesign(templateName: string) {
+        fetch(`/assets/templates/${templateName}.json`)
+            .then(res => res.json())
+            .then(viewData => {
+                this.importBlueprint(viewData);
+            })
+            .catch(err => {
+                console.error('Error importing standard design:', err);
+                alert('Could not load standard design template.');
+            });
     }
     
     onOpenView(view: View) {

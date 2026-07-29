@@ -239,6 +239,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
     cardViewType = ViewType.cards;
     svgViewType = ViewType.svg;
     mapsViewType = ViewType.maps;
+    standardDesigns: string[] = [];
     // custom
     shapesGrps = [];
     normalShapeGroups = [];
@@ -349,6 +350,10 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
      * Init Save Project event and clear gauge memory (to manage event signal/gauge)
      */
     ngOnInit() {
+
+        this.resourcesService.getStandardDesigns().subscribe(designs => {
+            this.standardDesigns = designs || [];
+        });
 
         let cModule = localStorage.getItem('@xcada.webmodule.currentmodule');
         this.currentModuleType = cModule ? parseInt(cModule, 10) : ViewModuleType.design;
@@ -1576,6 +1581,18 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
             this.onSelectView(view);
             this.saveView(this.currentView);
         }
+    }
+
+    onImportStandardDesign(templateName: string) {
+        fetch(`/assets/templates/${templateName}.json`)
+            .then(res => res.json())
+            .then(viewData => {
+                this.importBlueprint(viewData);
+            })
+            .catch(err => {
+                console.error('Error importing standard design:', err);
+                alert('Could not load standard design template.');
+            });
     }
 
     /**

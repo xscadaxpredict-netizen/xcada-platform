@@ -1,4 +1,4 @@
-FROM node:18-bookworm
+FROM node:20-bookworm
 
 RUN apt-get update && apt-get install -y dos2unix build-essential unixodbc unixodbc-dev sqlite3 libsqlite3-dev
 

@@ -6,10 +6,16 @@
                 <span>{{ 'viewList.views-title' | translate }}</span>
             </h1>
             <div class="views-actions">
-                <button mat-raised-button color="primary" (click)="onNewView()">
+                <button mat-raised-button color="primary" [matMenuTriggerFor]="newViewMenu">
                     <mat-icon style="margin-right: 4px;">add</mat-icon>
                     <span>{{ 'viewList-views-new-view' | translate }}</span>
                 </button>
+                <mat-menu #newViewMenu="matMenu">
+                    <button mat-menu-item (click)="onNewView()">Blank View</button>
+                    <button mat-menu-item *ngFor="let design of standardDesigns" (click)="onImportStandardDesign(design)">
+                        Standard Design - {{ design }}
+                    </button>
+                </mat-menu>
                 <button mat-icon-button title="{{ 'viewList.views-more-options' | translate }}" [matMenuTriggerFor]="mainmenu" #mainmenutrigger="matMenuTrigger" class="more-options">
                     <mat-icon>more_vert</mat-icon>
                 </button>

@@ -31,6 +31,26 @@ module.exports = {
         });
 
         /**
+         * GET Standard Designs (dynamic templates)
+         */
+        resourcesApp.get('/api/resources/standard-designs', secureFnc, function (req, res) {
+            try {
+                // Read from client/dist/assets/templates
+                const templatesDir = path.join(__dirname, '../../../client/dist/assets/templates');
+                if (fs.existsSync(templatesDir)) {
+                    const files = fs.readdirSync(templatesDir);
+                    const jsonFiles = files.filter(f => f.toLowerCase().endsWith('.json')).map(f => f.replace(/\.json$/i, ''));
+                    res.json(jsonFiles);
+                } else {
+                    res.json([]);
+                }
+            } catch (err) {
+                runtime.logger.error("api get standard-designs: " + err.message);
+                res.status(500).json({ error: "unexpected_error", message: err.toString() });
+            }
+        });
+
+        /**
          * GET Server images folder content
          */
         resourcesApp.get('/api/resources/images', secureFnc, function (req, res) {

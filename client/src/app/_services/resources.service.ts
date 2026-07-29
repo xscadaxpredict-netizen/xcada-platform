@@ -42,4 +42,9 @@ export class ResourcesService {
         const videoExtensions = ['.mp4', '.webm', '.ogg'];
         return videoExtensions.some(ext => path.toLowerCase().endsWith(ext));
     }
+
+    getStandardDesigns(): Observable<string[]> {
+        let header = new HttpHeaders({ 'Content-Type': 'application/json' });
+        return this.http.get<string[]>(this.endPointConfig + '/api/resources/standard-designs', { headers: header });
+    }
 }
