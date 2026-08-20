@@ -1,0 +1,31 @@
+.flex-analytics-container {
+    width: 100%;
+    
+    .specs-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .mapping-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .mapping-row {
+        display: flex;
+        align-items: center;
+        
+        .mapping-label {
+            width: 150px;
+            display: inline-block;
+        }
+
+        flex-device-tag {
+            flex-grow: 1;
+        }
+    }
+}

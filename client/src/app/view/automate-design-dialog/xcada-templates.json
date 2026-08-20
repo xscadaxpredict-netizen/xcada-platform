@@ -1,0 +1,348 @@
+{
+  "SHE_a3783111-e9454cb4": {
+    "id": "SHE_a3783111-e9454cb4",
+    "type": "svg-ext-proceng-misc5",
+    "name": "Screen chamber",
+    "property": {
+      "ranges": [
+        {
+          "min": 20,
+          "max": 80,
+          "color": "",
+          "type": 2,
+          "stroke": ""
+        }
+      ],
+      "events": [],
+      "actions": [],
+      "analytics": {
+        "enabled": false,
+        "assetId": "",
+        "assetType": "centrifugal_pump",
+        "specs": {
+          "ratedPower_kW": 0,
+          "ratedFlow_m3h": 0,
+          "ratedHead_m": 0,
+          "ratedEfficiency": 0,
+          "curve": []
+        },
+        "tagMap": {},
+        "outputs": []
+      }
+    },
+    "label": "Proc-Eng",
+    "hide": false,
+    "lock": false,
+    "customAttributes": {},
+    "svgTemplate": "<g data-name=\"Screen chamber\" stroke=\"#000000\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#4484efff\" type=\"svg-ext-proceng-misc5\" id=\"SHE_a3783111-e9454cb4\">\n   <path stroke=\"null\" d=\"M47.75,436.48L32,422.08L32,340.48L116,340.48L116,422.08L100.25,436.48L47.75,436.48z\" id=\"SHE_722a65ba-5362442b\" stroke-width=\"2\"/>\n   <path stroke=\"null\" d=\"M42.5,340.48L42.5,417.28L53,426.88L95,426.88L105.5,417.28L105.5,340.48\" id=\"SHE_70450d23-fc2244f9\" stroke-width=\"2\"/>\n  </g>"
+  },
+  "SHE_6c9db977-50aa497a": {
+    "id": "SHE_6c9db977-50aa497a",
+    "type": "svg-ext-proceng-exchanger9",
+    "name": "",
+    "property": null,
+    "label": "Proc-Eng",
+    "hide": false,
+    "lock": false,
+    "customAttributes": {},
+    "svgTemplate": "<g stroke=\"#000000\" transform=\"rotate(-90 71.02767944335945,371.2377014160157) \" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#FFFFFF\" type=\"svg-ext-proceng-exchanger9\" id=\"SHE_6c9db977-50aa497a\">\n   <path stroke=\"null\" d=\"M28.02768,348.23769L114.02768,348.23769L114.02768,394.23769L28.02768,394.23769L28.02768,348.23769z\" id=\"SHE_14258eb5-7ca24435\"/>\n   <path stroke=\"null\" d=\"M34.90768,348.23769L34.90768,394.23769M107.14768,348.23769L107.14768,394.23769M34.90768,353.98769L107.14768,353.98769M34.90768,359.73769L107.14768,359.73769M34.90768,365.48769L107.14768,365.48769M34.90768,371.23769L107.14768,371.23769M34.90768,376.98769L107.14768,376.98769M34.90768,382.73769L107.14768,382.73769M34.90768,388.48769L107.14768,388.48769\" id=\"SHE_bc8bfddf-2504470b\"/>\n  </g>"
+  },
+  "SHE_865c088f-b3ad44d4": {
+    "id": "SHE_865c088f-b3ad44d4",
+    "type": "svg-ext-shapes-rectangle",
+    "name": "Oil & grease Trap",
+    "property": {
+      "ranges": [
+        {
+          "min": 20,
+          "max": 80,
+          "color": "",
+          "type": 2,
+          "stroke": ""
+        }
+      ],
+      "events": [],
+      "actions": [],
+      "analytics": {
+        "enabled": false,
+        "assetId": "",
+        "assetType": "centrifugal_pump",
+        "specs": {
+          "ratedPower_kW": 0,
+          "ratedFlow_m3h": 0,
+          "ratedHead_m": 0,
+          "ratedEfficiency": 0,
+          "curve": []
+        },
+        "tagMap": {},
+        "outputs": []
+      }
+    },
+    "label": "Shapes",
+    "hide": false,
+    "lock": false,
+    "customAttributes": {},
+    "svgTemplate": "<g data-name=\"Oil &amp; grease Trap\" id=\"SHE_865c088f-b3ad44d4\" type=\"svg-ext-shapes-rectangle\" fill=\"#FFFFFF\" font-size=\"14\" font-family=\"sans-serif\" text-anchor=\"middle\" stroke=\"#000000\">\n   <rect stroke-width=\"2\" id=\"SHE_725a4a8f-abcd49fe\" width=\"90\" height=\"82\" y=\"322\" x=\"150\" stroke=\"null\"/>\n  </g>"
+  },
+  "SHE_46bc80d2-3ec64f5a": {
+    "id": "SHE_46bc80d2-3ec64f5a",
+    "type": "svg-ext-proceng-misc8",
+    "name": "",
+    "property": null,
+    "label": "Proc-Eng",
+    "hide": false,
+    "lock": false,
+    "customAttributes": {},
+    "svgTemplate": "<g id=\"SHE_46bc80d2-3ec64f5a\" type=\"svg-ext-proceng-misc8\" fill=\"#ffff00ff\" stroke-width=\"2\" font-size=\"14\" font-family=\"sans-serif\" text-anchor=\"middle\" stroke=\"#000000\">\n   <path stroke-width=\"2\" id=\"SHE_f3427cec-7e5d47f3\" d=\"M150.13933,326L155.63933,326L155.63933,348.53333L232.63933,348.53333L232.63933,326L238.13933,326L238.13933,352L150.13933,352L150.13933,326zM150.13933,327.73333L152.88933,326M150.13933,331.2L155.63933,327.73333M150.13933,334.66667L155.63933,331.2M150.13933,338.13333L155.63933,334.66667M150.13933,341.6L155.63933,338.13333M150.13933,345.06667L155.63933,341.6M172.13933,352L177.63933,348.53333M150.13933,348.53333L155.63933,345.06667M150.13933,352L155.63933,348.53333M155.63933,352L161.13933,348.53333M161.13933,352L166.63933,348.53333M166.63933,352L172.13933,348.53333M177.63933,352L183.13933,348.53333M183.13933,352L188.63933,348.53333M188.63933,352L194.13933,348.53333M194.13933,352L199.63933,348.53333M199.63933,352L205.13933,348.53333M210.63933,352L216.13933,348.53333M216.13933,352L221.63933,348.53333M221.63933,352L227.13933,348.53333M227.13933,352L238.13933,345.06667M232.63933,352L238.13933,348.53333M232.63933,345.06667L238.13933,341.6M232.63933,341.6L238.13933,338.13333M232.63933,338.13333L238.13933,334.66667M232.63933,334.66667L238.13933,331.2M232.63933,331.2L238.13933,327.73333M232.63933,327.73333L235.38933,326M205.13933,352L210.63933,348.53333\" stroke=\"null\"/>\n  </g>"
+  },
+  "OXC_e274ac93-dd4548ff": {
+    "id": "OXC_e274ac93-dd4548ff",
+    "type": "svg-ext-own_ctrl-image",
+    "name": "Equilization tank",
+    "property": {
+      "events": [],
+      "actions": [],
+      "address": "http://p-18312d3d-cd35-4822-b772-322251d88372.localhost:3000/_widgets/Plumbing & Tanks/Square tank/squareTankLevel-v2.svg",
+      "type": "widget",
+      "svgGuid": "12127b412a6_31110",
+      "svgContent": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"97\" height=\"93\" viewBox=\"0 0 150 150\" preserveAspectRatio=\"none\" stroke=\"null\" style=\"vector-effect: non-scaling-stroke;\">\n  <!-- Livello acqua con path -->\n  <path id=\"waterShape_12127b412a6_31110\" fill=\"#74b1e6ff\" d=\"M 9 101.4 Q 25.5 97.4, 42 101.4 Q 58.5 105.4, 75 101.4 Q 91.5 97.4, 108 101.4 Q 124.5 105.4, 141 101.4 V 141 H 9 Z\" stroke-width=\"1\" stroke-linecap=\"round\" stroke=\"#74b1e6ff\" style=\"fill: rgb(116, 177, 230); vector-effect: non-scaling-stroke;\"></path>\n  <path id=\"waterShapeBorder_12127b412a6_31110\" fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M 9 101.4 Q 25.5 97.4, 42 101.4 Q 58.5 105.4, 75 101.4 Q 91.5 97.4, 108 101.4 Q 124.5 105.4, 141 101.4 V 141 H 9 Z\" stroke=\"#3781d8ff\" style=\"vector-effect: non-scaling-stroke;\"></path>\n  <rect id=\"tankBorder_12127b412a6_31110\" x=\"7\" y=\"7\" width=\"136\" height=\"136\" stroke-width=\"4\" fill=\"none\" stroke=\"#888888\" style=\"stroke: rgb(137, 137, 137); vector-effect: non-scaling-stroke;\"></rect>\n\n  <!-- Static preview (used in <img>) -->\n  <path id=\"previewWater_12127b412a6_31110\" fill=\"#74b1e6\" d=\"M9 70 Q42 66, 75 70 Q108 74, 141 70 V141 H9 Z\" stroke=\"null\" style=\"display: none; vector-effect: non-scaling-stroke;\"></path>\n\n  <text id=\"tankText_12127b412a6_31110\" x=\"75\" y=\"85\" text-anchor=\"middle\" font-size=\"24\" fill=\"#000000\" font-family=\"Arial\" stroke=\"null\" style=\"fill: rgb(0, 0, 0); font-size: 24px; vector-effect: non-scaling-stroke;\">30%</text>\n\n  \n</svg>",
+      "scriptContent": {
+        "moduleId": "wModule_12127b412a6_31110",
+        "content": "var wModule_12127b412a6_31110 = window.wModule_12127b412a6_31110 || {};\n(function() {\n    \n    let initValue = 30;\n    //!export-start\n    let _pc_borderColor = \"#898989ff\";\n    let _pc_waterColor = \"#74b1e6ff\";\n    let _pc_waterBorderColor = \"#3781d8ff\";\n    let _pc_textColor = \"#000000ff\";\n    let _pn_textSize = 24;\n    let _pn_value = initValue;\n    let _pn_min = 0;\n    let _pn_max = 100;\n    \nwModule_12127b412a6_31110._pc_borderColor = _pc_borderColor;\nwModule_12127b412a6_31110._pc_waterColor = _pc_waterColor;\nwModule_12127b412a6_31110._pc_waterBorderColor = _pc_waterBorderColor;\nwModule_12127b412a6_31110._pc_textColor = _pc_textColor;\nwModule_12127b412a6_31110._pn_textSize = _pn_textSize;\nwModule_12127b412a6_31110._pn_value = _pn_value;\nwModule_12127b412a6_31110._pn_min = _pn_min;\nwModule_12127b412a6_31110._pn_max = _pn_max;//!export-end\n\n    function init() {\n      const pw = document.getElementById('previewWater_12127b412a6_31110');\n      if (pw) pw.style.display = \"none\";\n\n      document.getElementById('tankBorder_12127b412a6_31110').style.stroke = _pc_borderColor;\n      document.getElementById('waterShape_12127b412a6_31110').style.fill = _pc_waterColor;\n      document.getElementById('tankText_12127b412a6_31110').style.fill = _pc_textColor;\n      document.getElementById('tankText_12127b412a6_31110').style.fontSize = _pn_textSize + 'px';\n      updateWaterLevel(_pn_value);\n    }\n\n    let animationFrame = null;\n\n    function updateWaterLevel(pct) {\n      const shape = document.getElementById('waterShape_12127b412a6_31110');\n      const shapeBorder = document.getElementById('waterShapeBorder_12127b412a6_31110');\n      pct = Math.max(_pn_min, Math.min(_pn_max, pct));\n      const relativePct = Math.round(((pct - _pn_min) / (_pn_max - _pn_min)) * 100);\n      const displayPct = Math.max(0, Math.min(100, relativePct));\n      document.getElementById('tankText_12127b412a6_31110').textContent = displayPct + '%';\n\n      const x = 9;\n      const y = 9;\n      const width = 132;\n      const height = 132;\n      const fillHeight = height * (pct - _pn_min) / (_pn_max - _pn_min);\n      const topY = y + height - fillHeight;\n\n      const waveCount = 4;\n      const waveAmp = 4;\n      const waveWidth = width / waveCount;\n\n      let wavePath = `M ${x} ${topY}`;\n      for (let i = 0; i < waveCount; i++) {\n        const xStart = x + i * waveWidth;\n        const xMid = xStart + waveWidth / 2;\n        const xEnd = xStart + waveWidth;\n        const yCtrl = topY + (i % 2 === 0 ? -waveAmp : waveAmp);\n        wavePath += ` Q ${xMid} ${yCtrl}, ${xEnd} ${topY}`;\n      }\n      wavePath += ` V ${y + height} H ${x} Z`;\n\n      let waveBorderPath = `M ${x} ${topY}`;\n      for (let i = 0; i < waveCount; i++) {\n        const xStart = x + i * waveWidth;\n        const xMid = xStart + waveWidth / 2;\n        const xEnd = xStart + waveWidth;\n        const yCtrl = topY + (i % 2 === 0 ? -waveAmp : waveAmp);\n        waveBorderPath += ` Q ${xMid} ${yCtrl}, ${xEnd} ${topY}`;\n      }\n      waveBorderPath += ` V ${y + height} H ${x} Z`;\n\n      shape.setAttribute('d', wavePath);\n      shapeBorder.setAttribute('d', waveBorderPath);\n\n      shape.setAttribute('fill', _pc_waterColor);\n      shape.setAttribute('stroke', _pc_waterColor);\n      shape.setAttribute('stroke-width', '1');\n      shapeBorder.setAttribute('stroke', _pc_waterBorderColor);\n      shapeBorder.setAttribute('stroke-width', '4');\n      shape.setAttribute('stroke-linecap', 'round');\n      shapeBorder.setAttribute('stroke-linecap', 'round');\n    }\n\n    let animationTimer = null;\n\n    function putValue(id, value) {\n      switch(id) {\n        case '_pc_borderColor': _pc_borderColor = value; init(); break;\n        case '_pc_waterColor': _pc_waterColor = value; init(); break;\n        case '_pc_textColor': _pc_textColor = value; init(); break;\n        case '_pn_textSize': _pn_textSize = parseInt(value); init(); break;\n        case '_pn_value':\n          let newValue = parseFloat(value);\n          newValue = Math.max(_pn_min, Math.min(_pn_max, newValue));\n          const step = newValue > _pn_value ? 0.5 : -0.5;\n          const delay = 10;\n\n          const animateStep = () => {\n            if (_pn_value === newValue) {\n              animationTimer = null;\n              return;\n            }\n            _pn_value += step;\n            updateWaterLevel(_pn_value);\n            animationTimer = setTimeout(animateStep, delay);\n          };\n\n          if (animationTimer !== null) clearTimeout(animationTimer);\n          if (_pn_value !== newValue) animateStep();\n          break;\n      }\n    }\n\n    setTimeout(() => {\n      init();\n    }, 100);\n    \n  \nwModule_12127b412a6_31110.init = init;\nwModule_12127b412a6_31110.updateWaterLevel = updateWaterLevel;\nwModule_12127b412a6_31110.putValue = putValue;\n})();\nwindow.wModule_12127b412a6_31110=wModule_12127b412a6_31110"
+      },
+      "varsToBind": [
+        {
+          "originalName": "_pc_borderColor",
+          "name": "_pc_borderColor",
+          "type": "color"
+        },
+        {
+          "originalName": "_pc_waterColor",
+          "name": "_pc_waterColor",
+          "type": "color"
+        },
+        {
+          "originalName": "_pc_waterBorderColor",
+          "name": "_pc_waterBorderColor",
+          "type": "color"
+        },
+        {
+          "originalName": "_pc_textColor",
+          "name": "_pc_textColor",
+          "type": "color"
+        },
+        {
+          "originalName": "_pn_textSize",
+          "name": "_pn_textSize",
+          "type": "number"
+        },
+        {
+          "originalName": "_pn_value",
+          "name": "_pn_value",
+          "type": "number"
+        },
+        {
+          "originalName": "_pn_min",
+          "name": "_pn_min",
+          "type": "number"
+        },
+        {
+          "originalName": "_pn_max",
+          "name": "_pn_max",
+          "type": "number"
+        }
+      ],
+      "analytics": {
+        "enabled": false,
+        "assetId": "",
+        "assetType": "centrifugal_pump",
+        "specs": {
+          "ratedPower_kW": 0,
+          "ratedFlow_m3h": 0,
+          "ratedHead_m": 0,
+          "ratedEfficiency": 0,
+          "curve": []
+        },
+        "tagMap": {},
+        "outputs": []
+      }
+    },
+    "label": "HtmlImage",
+    "hide": false,
+    "lock": false,
+    "customAttributes": {},
+    "svgTemplate": "<g data-name=\"Equilization tank\" id=\"OXC_e274ac93-dd4548ff\" type=\"svg-ext-own_ctrl-image\" fill=\"#FFFFFF\" font-size=\"14\" font-family=\"sans-serif\" text-anchor=\"right\">\n   <rect stroke-width=\"0\" x=\"262\" y=\"326\" width=\"97\" height=\"93\" id=\"svg_32e90627-d7bb4fdf\" stroke=\"null\"/>\n   <foreignObject x=\"262\" y=\"326\" height=\"93\" width=\"97\" id=\"H-OXC_bb50a0ca-d25d40f9\">\n    <DIV type=\"widget\" style=\"width: 100%; height: 100%; vector-effect: non-scaling-stroke;\" id=\"D-OXC_bb50a0ca-d25d40f9\">\n     <svg style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\" preserveAspectRatio=\"none\" viewBox=\"0 0 150 150\" height=\"93\" width=\"97\" xmlns=\"http://www.w3.org/2000/svg\">\n      <!-- Livello acqua con path -->\n      <path style=\"fill: rgb(116, 177, 230); vector-effect: non-scaling-stroke;\" stroke=\"#74b1e6ff\" stroke-linecap=\"round\" d=\"M9,101.4Q25.5,97.4 42,101.4Q58.5,105.4 75,101.4Q91.5,97.4 108,101.4Q124.5,105.4 141,101.4L141,141L9,141z\" fill=\"#74b1e6ff\" id=\"waterShape_12127b412a6_31110\"/>\n      <path style=\"vector-effect: non-scaling-stroke;\" stroke=\"#3781d8ff\" d=\"M9,101.4Q25.5,97.4 42,101.4Q58.5,105.4 75,101.4Q91.5,97.4 108,101.4Q124.5,105.4 141,101.4L141,141L9,141z\" stroke-linecap=\"round\" stroke-width=\"4\" fill=\"none\" id=\"waterShapeBorder_12127b412a6_31110\"/>\n      <rect style=\"stroke: rgb(137, 137, 137); vector-effect: non-scaling-stroke;\" stroke=\"#888888\" fill=\"none\" stroke-width=\"4\" height=\"136\" width=\"136\" y=\"7\" x=\"7\" id=\"tankBorder_12127b412a6_31110\"/>\n      <!-- Static preview (used in <img>) -->\n      <path style=\"display: none; vector-effect: non-scaling-stroke;\" stroke=\"null\" d=\"M9,70Q42,66 75,70Q108,74 141,70L141,141L9,141z\" fill=\"#74b1e6\" id=\"previewWater_12127b412a6_31110\"/>\n      <text style=\"fill: rgb(0, 0, 0); font-size: 24px; vector-effect: non-scaling-stroke;\" stroke=\"null\" font-family=\"Arial\" fill=\"#000000\" font-size=\"24\" text-anchor=\"middle\" y=\"85\" x=\"75\" id=\"tankText_12127b412a6_31110\">30%</text>\n     </svg>\n    </DIV>\n   </foreignObject>\n  </g>"
+  },
+  "OXC_10fbd25d-a04f4c24": {
+    "id": "OXC_10fbd25d-a04f4c24",
+    "type": "svg-ext-own_ctrl-image",
+    "name": "raw sewage pump",
+    "property": {
+      "events": [],
+      "actions": [],
+      "address": "http://p-18312d3d-cd35-4822-b772-322251d88372.localhost:3000/_widgets/Fluid Machines/pump5/pump_3d_90_1.svg",
+      "type": "widget",
+      "svgGuid": "4b074698_111aa",
+      "svgContent": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" version=\"1.1\" id=\"Layer_1_4b074698_111aa\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\" width=\"55\" height=\"50\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"><desc style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\">Copyright Opto 22</desc> \n<g style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\">\n<g id=\"frame_4b074698_111aa\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\">\n\t<rect fill=\"none\" width=\"100\" height=\"100\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></rect>\n</g>\n<g id=\"shape_4b074698_111aa\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\">\n\t<circle fill=\"#b4b4b4\" cx=\"50.042\" cy=\"50\" r=\"35.208\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></circle>\n\t<path fill=\"#b4b4b4\" d=\"M50,57.667H0v-16h50c4.418,0,8,3.582,8,8S54.418,57.667,50,57.667z\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></path>\n\t<path fill=\"#b4b4b4\" d=\"M8,60.667H0v-22h8\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></path>\n\t<path fill=\"#b4b4b4\" d=\"M50.042,85.208c-2.753,0-5.429-0.326-8-0.924v15.674h16V84.284C55.471,84.882,52.795,85.208,50.042,85.208z   \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></path>\n\t<rect x=\"39.042\" y=\"91.958\" fill=\"#b4b4b4\" width=\"22\" height=\"8\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></rect>\n</g>\n<g id=\"dark_4b074698_111aa\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\">\n\t<path fill=\"#bfbfbf\" d=\"M50.042,15.875c-15.971,0-29.376,10.974-33.096,25.792H50c4.418,0,8,3.582,8,8s-3.582,8-8,8H16.792   c3.48,15.153,17.04,26.458,33.25,26.458c18.847,0,34.125-15.278,34.125-34.125S68.888,15.875,50.042,15.875z\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></path>\n\t<path fill=\"#bfbfbf\" d=\"M50,56.667c3.866,0,7-3.134,7-7s-3.134-7-7-7H0v14H50z\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></path>\n\t<path fill=\"#bfbfbf\" d=\"M57.042,84.51c-2.263,0.456-4.603,0.698-7,0.698s-4.737-0.242-7-0.698v15.448h14V84.51z\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></path>\n</g>\n<g id=\"light_4b074698_111aa\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\">\n\t<path fill=\"#dadada\" d=\"M50,44.667H0v10h50c2.761,0,5-2.239,5-5C55,46.905,52.761,44.667,50,44.667z\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></path>\n\t<path fill=\"#dadada\" d=\"M55.042,84.848c-1.634,0.232-3.302,0.36-5,0.36s-3.366-0.127-5-0.36v15.11h10V84.848z\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></path>\n</g>\n<g id=\"hlight_4b074698_111aa\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\">\n\t<path fill=\"#f8f8f8\" d=\"M50,53.167H0v-7h50c1.933,0,3.5,1.567,3.5,3.5S51.933,53.167,50,53.167z\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></path>\n\t<path fill=\"#f8f8f8\" d=\"M53.542,85.034c-1.151,0.114-2.319,0.174-3.5,0.174s-2.349-0.061-3.5-0.174v14.924h7V85.034z\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></path>\n</g>\n<g id=\"shadow_4b074698_111aa\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\">\n\t<path fill=\"#999999\" d=\"M50.042,21.292c-12.932,0-23.891,8.597-27.47,20.375h1.045c3.546-11.219,14.05-19.375,26.425-19.375   C65.32,22.292,77.75,34.722,77.75,50S65.32,77.708,50.042,77.708c-12.619,0-23.286-8.482-26.621-20.041h-1.04   c3.363,12.118,14.486,21.041,27.66,21.041C65.871,78.708,78.75,65.83,78.75,50S65.871,21.292,50.042,21.292z\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></path>\n\t<path fill=\"#999999\" d=\"M50.042,35.792c-4.72,0-8.898,2.323-11.483,5.875h1.247c2.424-2.972,6.111-4.875,10.236-4.875   c7.283,0,13.208,5.925,13.208,13.208s-5.926,13.208-13.208,13.208c-4.423,0-8.336-2.193-10.734-5.541h-1.209   c2.53,3.928,6.933,6.541,11.943,6.541c7.834,0,14.208-6.374,14.208-14.208S57.876,35.792,50.042,35.792z\" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></path>\n\t<polygon fill=\"#999999\" points=\"50.963,16.488 51.926,18.155 50.963,19.823 49.037,19.823 48.074,18.155 49.037,16.488  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"50.963,37.488 51.926,39.155 50.963,40.823 49.037,40.823 48.074,39.155 49.037,37.488  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"50.963,58.988 51.926,60.655 50.963,62.323 49.037,62.323 48.074,60.655 49.037,58.988  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"58.347,53.613 60.273,53.613 61.235,55.28 60.273,56.948 58.347,56.948 57.384,55.28  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"57.384,44.53 58.347,42.863 60.273,42.863 61.235,44.53 60.273,46.198 58.347,46.198  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"50.963,80.238 51.926,81.905 50.963,83.573 49.037,83.573 48.074,81.905 49.037,80.238  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"34.063,20.5 35.73,21.463 35.73,23.389 34.063,24.351 32.395,23.389 32.395,21.463  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"65.938,75.709 67.605,76.672 67.605,78.598 65.938,79.56 64.27,78.598 64.27,76.672  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"21.433,32.425 23.358,32.425 24.321,34.093 23.358,35.76 21.433,35.76 20.47,34.093  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"76.642,64.3 78.567,64.3 79.53,65.968 78.567,67.635 76.642,67.635 75.679,65.968  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"80.207,49.067 81.875,48.105 83.543,49.067 83.543,50.993 81.875,51.956 80.207,50.993  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"20.47,65.968 21.433,64.3 23.358,64.3 24.321,65.968 23.358,67.635 21.433,67.635  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"75.679,34.093 76.642,32.425 78.567,32.425 79.53,34.093 78.567,35.76 76.642,35.76  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"32.395,78.598 32.395,76.672 34.063,75.709 35.73,76.672 35.73,78.598 34.063,79.56  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n\t<polygon fill=\"#999999\" points=\"64.27,23.389 64.27,21.463 65.938,20.5 67.605,21.463 67.605,23.389 65.938,24.351  \" style=\"vector-effect: non-scaling-stroke;\" stroke=\"null\"></polygon>\n</g>\n</g>\n\n  \n\n</svg>",
+      "scriptContent": {
+        "moduleId": "wModule_4b074698_111aa",
+        "content": "var wModule_4b074698_111aa = window.wModule_4b074698_111aa || {};\n(function() {\n    \n    \n\n\t  // Global Parameters and Variables\n    //!export-start\n    let _pn_setState         = 0;\n    let _pb_boolState        = false;\n\t  let _pn_setInterval      = 500;\n    let _pc_state0Colour     = '#b4b4b4';\n    let _pc_state1Colour     = '#00ff00';\n    let _pc_state2Colour     = '#ff9500';\n    let _pc_state3Colour     = '#ff0000';\n    let _pc_state4Colour     = '#3c3c3c';\n    let _pc_state5Colour     = '#dcdcdc';\n    let _pn_lightShade       = 50;\n    let _pn_highLightShade   = 90;\n    let _pn_darkShade        = 15;\n    let _pn_shadowShade      = -15;\n    \nwModule_4b074698_111aa._pn_setState = _pn_setState;\nwModule_4b074698_111aa._pb_boolState = _pb_boolState;\nwModule_4b074698_111aa._pn_setInterval = _pn_setInterval;\nwModule_4b074698_111aa._pc_state0Colour = _pc_state0Colour;\nwModule_4b074698_111aa._pc_state1Colour = _pc_state1Colour;\nwModule_4b074698_111aa._pc_state2Colour = _pc_state2Colour;\nwModule_4b074698_111aa._pc_state3Colour = _pc_state3Colour;\nwModule_4b074698_111aa._pc_state4Colour = _pc_state4Colour;\nwModule_4b074698_111aa._pc_state5Colour = _pc_state5Colour;\nwModule_4b074698_111aa._pn_lightShade = _pn_lightShade;\nwModule_4b074698_111aa._pn_highLightShade = _pn_highLightShade;\nwModule_4b074698_111aa._pn_darkShade = _pn_darkShade;\nwModule_4b074698_111aa._pn_shadowShade = _pn_shadowShade;//!export-end\n\t  let stateNumber = 0;\n    let blinkInterval;\n\n    // Function to update the color based on the set state\n    function logic() {\n\n      switch (stateNumber) {\n        case 0: // off\n          setBaseColor( _pc_state0Colour);\n\t\t      clearBlinking();\n          break; \n        case 1: // run\n          setBaseColor( _pc_state1Colour);\n\t\t      clearBlinking();\n          break;\n        case 2: // warning\n          setBaseColor( _pc_state2Colour);\n\t\t      clearBlinking();\n          break;\n        case 3: // fault\n\t\t      startBlinking( _pc_state0Colour, _pc_state3Colour, _pn_setInterval );\n          break;\n        case 4: // invalid \n          setBaseColor( _pc_state4Colour);\n\t\t      clearBlinking();\n          break;\n        case 5: // spare\n          setBaseColor( _pc_state5Colour);\n\t\t      clearBlinking();\n          break;\n        default:\n          console.log('Undefined State');\n\t\t      clearBlinking();\n      }\n    }\n\n    // Initial setup\n    function init() {\n      logic(); // Initial state rendering\n    }\n\n    // Function to update values from Fuxa\n    function putValue(id, value) {\n      if (id === '_pn_setState') {\n        stateNumber = value;\n        logic(); \n      }\n      if (id === '_pb_boolState') {\n        _pb_boolState = value;\n        if (_pb_boolState === true) {\n          stateNumber = 1;\n        } else if (_pb_boolState === false) {\n          stateNumber = 0;\n        }\n        logic(); \n      }\n\t    if (id === '_pn_setInterval'   ) _pn_setInterval    = value;\n      if (id === '_pc_state0Colour'  ) _pc_state0Colour   = value;\n      if (id === '_pc_state1Colour'  ) _pc_state1Colour   = value;\n      if (id === '_pc_state2Colour'  ) _pc_state2Colour   = value;\n      if (id === '_pc_state3Colour'  ) _pc_state3Colour   = value;\n      if (id === '_pc_state4Colour'  ) _pc_state4Colour   = value;\n      if (id === '_pc_state5Colour'  ) _pc_state5Colour   = value;\n      if (id === '_pn_lightShade'    ) _pn_lightShade     = value;\n      if (id === '_pn_highLightShade') _pn_highLightShade = value;\n      if (id === '_pn_darkShade'     ) _pn_darkShade      = value;\n      if (id === '_pn_shadowShade'   ) _pn_shadowShade    = value;\n    }\n\n    // Function to send values back to Fuxa (placeholder)\n    function postValue(id, value) {\n      console.error('Not defined!');\n    }\n\n    // Initialize the SVG\n    init();\n\n\t// Function to update the color for the base shape group\n    function setBaseColor(baseColor) {\n      // Define color manipulations based on base color\n      const darkColor   = percentColor(baseColor, _pn_darkShade);\n      const shadowColor = percentColor(baseColor, _pn_shadowShade);\n      const lightColor  = percentColor(baseColor, _pn_lightShade);\n      const hlightColor = percentColor(baseColor, _pn_highLightShade);\n\n\t  document.getElementById('shape_4b074698_111aa').querySelectorAll('*').forEach(function(elem) {\n      elem.setAttribute('fill', baseColor);\n      });\n      document.getElementById('dark_4b074698_111aa').querySelectorAll('*').forEach(function(elem) {\n      elem.setAttribute('fill', darkColor);\n      });\n      document.getElementById('shadow_4b074698_111aa').querySelectorAll('*').forEach(function(elem) {\n      elem.setAttribute('fill', shadowColor);\n      });\n      document.getElementById('light_4b074698_111aa').querySelectorAll('*').forEach(function(elem) {\n      elem.setAttribute('fill', lightColor);\n      });\n\t  document.getElementById('hlight_4b074698_111aa').querySelectorAll('*').forEach(function(elem) {\n      elem.setAttribute('fill', hlightColor);\n      });\n\t}\n\n    // Function to manipulate color brightness/darkness (-100% = Black) (0 = unchanged) (100% = White)\n    function percentColor(color, percent) {\n      let R = parseInt(color.substring(1, 3), 16);\n      let G = parseInt(color.substring(3, 5), 16);\n      let B = parseInt(color.substring(5, 7), 16);\n\n      // Calculate the adjustment factor based on the percentage\n      if (percent > 0) {\n          // Lightening - move each channel closer to 255 (white)\n          R = Math.round(R + (255 - R) * (percent / 100));\n          G = Math.round(G + (255 - G) * (percent / 100));\n          B = Math.round(B + (255 - B) * (percent / 100));\n      } else {\n          // Darkening - move each channel closer to 0 (black)\n          R = Math.round(R * (1 + (percent / 100)));\n          G = Math.round(G * (1 + (percent / 100)));\n          B = Math.round(B * (1 + (percent / 100)));\n      }\n\n      // Clamp values to the [0, 255] range\n      R = Math.max(0, Math.min(255, R));\n      G = Math.max(0, Math.min(255, G));\n      B = Math.max(0, Math.min(255, B));\n\n      // Convert back to hexadecimal\n      const RR = (R.toString(16).length === 1) ? \"0\" + R.toString(16) : R.toString(16);\n      const GG = (G.toString(16).length === 1) ? \"0\" + G.toString(16) : G.toString(16);\n      const BB = (B.toString(16).length === 1) ? \"0\" + B.toString(16) : B.toString(16);\n\n      return \"#\" + RR + GG + BB;\n    }\n\n\t// Function to start blinking between two colors\n    function startBlinking(color1, color2, interval) {\n      clearBlinking(); // Clear any existing blinking interval\n    \n      let isColor1 = true; \n      blinkInterval = setInterval(function() {\n        const checkDestroy = document.getElementById('Layer_1_4b074698_111aa'); // Important must be name of the SVG!\n        if (!checkDestroy) {\n          clearBlinking(); \n          return;\n        }\n        if (isColor1) {\n          setBaseColor(color1); \n        } else {\n          setBaseColor(color2); \n        }\n        isColor1 = !isColor1; \n      }, interval);\n\n      // Set up the MutationObserver to watch for removal of the SVG element\n      const observer = new MutationObserver((mutations) => {\n        mutations.forEach((mutation) => {\n          mutation.removedNodes.forEach((node) => {\n            if (node.id === 'Layer_1_4b074698_111aa') { // Important must be name of the SVG!\n              clearBlinking(); \n              observer.disconnect(); \n            }\n          });\n        });\n      });\n\n      // Start observing the body or a parent element of the SVG\n      observer.observe(document.body, { childList: true, subtree: true }); \n    }\n\n    // Function to clear the blinking interval\n    function clearBlinking() {\n      if (blinkInterval) {\n        clearInterval(blinkInterval);\n        blinkInterval = null;\n      }\n    }\n\n    \n  \nwModule_4b074698_111aa.logic = logic;\nwModule_4b074698_111aa.init = init;\nwModule_4b074698_111aa.putValue = putValue;\nwModule_4b074698_111aa.postValue = postValue;\nwModule_4b074698_111aa.setBaseColor = setBaseColor;\nwModule_4b074698_111aa.percentColor = percentColor;\nwModule_4b074698_111aa.startBlinking = startBlinking;\nwModule_4b074698_111aa.clearBlinking = clearBlinking;\n})();\nwindow.wModule_4b074698_111aa=wModule_4b074698_111aa"
+      },
+      "varsToBind": [
+        {
+          "originalName": "_pn_setState",
+          "name": "_pn_setState",
+          "type": "number"
+        },
+        {
+          "originalName": "_pb_boolState",
+          "name": "_pb_boolState",
+          "type": "boolean"
+        },
+        {
+          "originalName": "_pn_setInterval",
+          "name": "_pn_setInterval",
+          "type": "number"
+        },
+        {
+          "originalName": "_pc_state0Colour",
+          "name": "_pc_state0Colour",
+          "type": "color"
+        },
+        {
+          "originalName": "_pc_state1Colour",
+          "name": "_pc_state1Colour",
+          "type": "color"
+        },
+        {
+          "originalName": "_pc_state2Colour",
+          "name": "_pc_state2Colour",
+          "type": "color"
+        },
+        {
+          "originalName": "_pc_state3Colour",
+          "name": "_pc_state3Colour",
+          "type": "color"
+        },
+        {
+          "originalName": "_pc_state4Colour",
+          "name": "_pc_state4Colour",
+          "type": "color"
+        },
+        {
+          "originalName": "_pc_state5Colour",
+          "name": "_pc_state5Colour",
+          "type": "color"
+        },
+        {
+          "originalName": "_pn_lightShade",
+          "name": "_pn_lightShade",
+          "type": "number"
+        },
+        {
+          "originalName": "_pn_highLightShade",
+          "name": "_pn_highLightShade",
+          "type": "number"
+        },
+        {
+          "originalName": "_pn_darkShade",
+          "name": "_pn_darkShade",
+          "type": "number"
+        },
+        {
+          "originalName": "_pn_shadowShade",
+          "name": "_pn_shadowShade",
+          "type": "number"
+        }
+      ],
+      "analytics": {
+        "enabled": false,
+        "assetId": "",
+        "assetType": "centrifugal_pump",
+        "specs": {
+          "ratedPower_kW": 0,
+          "ratedFlow_m3h": 0,
+          "ratedHead_m": 0,
+          "ratedEfficiency": 0,
+          "curve": []
+        },
+        "tagMap": {},
+        "outputs": []
+      }
+    },
+    "label": "HtmlImage",
+    "hide": false,
+    "lock": false,
+    "customAttributes": {},
+    "svgTemplate": "<g data-name=\"raw sewage pump\" id=\"OXC_10fbd25d-a04f4c24\" type=\"svg-ext-own_ctrl-image\" fill=\"#FFFFFF\" font-size=\"14\" font-family=\"sans-serif\" text-anchor=\"right\" transform=\"rotate(-90 338.50000000000006,276) \">\n   <rect stroke-width=\"0\" x=\"311\" y=\"251\" width=\"55\" height=\"50\" id=\"svg_46783944-ec00411e\" stroke=\"null\"/>\n   <foreignObject x=\"311\" y=\"251\" height=\"50\" width=\"55\" id=\"H-OXC_5f8e4db1-d15a4c6c\">\n    <DIV type=\"widget\" style=\"width: 100%; height: 100%; vector-effect: non-scaling-stroke;\" id=\"D-OXC_5f8e4db1-d15a4c6c\">\n     <svg stroke=\"null\" style=\"vector-effect: non-scaling-stroke;\" height=\"50\" width=\"55\" xml:space=\"preserve\" viewBox=\"0 0 100 100\" y=\"0px\" x=\"0px\" id=\"Layer_1_4b074698_111aa\" version=\"1.1\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns=\"http://www.w3.org/2000/svg\">\n      <desc stroke=\"null\" style=\"vector-effect: non-scaling-stroke;\">Copyright Opto 22</desc>\n      <g stroke=\"null\" style=\"vector-effect: non-scaling-stroke;\">\n       <g stroke=\"null\" style=\"vector-effect: non-scaling-stroke;\" id=\"frame_4b074698_111aa\">\n        <rect stroke=\"null\" style=\"vector-effect: non-scaling-stroke;\" height=\"100\" width=\"100\" fill=\"none\"/>\n       </g>"
+  },
+  "PIE_b875f225-d31d448a": {
+    "id": "PIE_b875f225-d31d448a",
+    "type": "svg-ext-pipe",
+    "name": "pipe_1",
+    "property": {
+      "events": [],
+      "actions": [],
+      "options": {
+        "border": "#3F4964",
+        "borderWidth": 11,
+        "pipe": "#4484efff",
+        "pipeWidth": 6,
+        "content": "#DADADA",
+        "contentWidth": 6,
+        "contentSpace": 20
+      }
+    },
+    "label": "Pipe",
+    "hide": false,
+    "lock": false,
+    "customAttributes": {},
+    "svgTemplate": "<g id=\"PIE_b875f225-d31d448a\" type=\"svg-ext-pipe\">\n   <path stroke-width=\"11\" id=\"bPIE_089aeebe-b9b64072\" d=\"M338,300C338,300 338,334 338,334\" stroke=\"#3F4964\" fill=\"none\"/>\n   <path stroke-width=\"6\" id=\"pPIE_30300fdb-47a6460c\" d=\"M338,300C338,300 338,334 338,334\" stroke=\"#4484efff\" fill=\"none\"/>\n   <path stroke-width=\"6\" stroke-dasharray=\"20 20\" id=\"cPIE_308f8959-5fdf4e45\" d=\"M338,300C338,300 338,334 338,334\" stroke=\"#DADADA\" fill=\"none\"/>\n  </g>"
+  },
+  "PIE_c779c417-d9d5492e": {
+    "id": "PIE_c779c417-d9d5492e",
+    "type": "svg-ext-pipe",
+    "name": "pipe_13",
+    "property": {
+      "events": [],
+      "actions": [],
+      "options": {
+        "border": "#3F4964",
+        "borderWidth": 11,
+        "pipe": "#3358c0ff",
+        "pipeWidth": 6,
+        "content": "#DADADA",
+        "contentWidth": 6,
+        "contentSpace": 20
+      }
+    },
+    "label": "Pipe",
+    "hide": false,
+    "lock": false,
+    "customAttributes": {},
+    "svgTemplate": "<g id=\"PIE_c779c417-d9d5492e\" type=\"svg-ext-pipe\">\n   <path stroke-width=\"11\" id=\"bPIE_4840f070-a04a427c\" d=\"M100,346C100,346 100,312 100,312C100,312 134,312 134,312C134,312 134,376 134,376C134,376 154,376 154,376\" stroke=\"#3F4964\" fill=\"none\"/>\n   <path stroke-width=\"6\" id=\"pPIE_258c0a70-8c754f0b\" d=\"M100,346C100,346 100,312 100,312C100,312 134,312 134,312C134,312 134,376 134,376C134,376 154,376 154,376\" stroke=\"#3358c0ff\" fill=\"none\"/>\n   <path stroke-width=\"6\" stroke-dasharray=\"20 20\" id=\"cPIE_87d46f6c-2f70456f\" d=\"M100,346C100,346 100,312 100,312C100,312 134,312 134,312C134,312 134,376 134,376C134,376 154,376 154,376\" stroke=\"#DADADA\" fill=\"none\"/>\n  </g>"
+  },
+  "PIE_43ba910e-e9384b4b": {
+    "id": "PIE_43ba910e-e9384b4b",
+    "type": "svg-ext-pipe",
+    "name": "pipe_14",
+    "property": {
+      "events": [],
+      "actions": [],
+      "options": {
+        "border": "#3F4964",
+        "borderWidth": 11,
+        "pipe": "#4484efff",
+        "pipeWidth": 6,
+        "content": "#DADADA",
+        "contentWidth": 6,
+        "contentSpace": 20
+      }
+    },
+    "label": "Pipe",
+    "hide": false,
+    "lock": false,
+    "customAttributes": {},
+    "svgTemplate": "<g id=\"PIE_43ba910e-e9384b4b\" type=\"svg-ext-pipe\">\n   <path stroke-width=\"11\" id=\"bPIE_a72f9047-a83f4198\" d=\"M234,390C234,390 270,390 270,390\" stroke=\"#3F4964\" fill=\"none\"/>\n   <path stroke-width=\"6\" id=\"pPIE_b1b8665c-58cb4229\" d=\"M234,390C234,390 270,390 270,390\" stroke=\"#4484efff\" fill=\"none\"/>\n   <path stroke-width=\"6\" stroke-dasharray=\"20 20\" id=\"cPIE_8cea1f2c-f6cd448a\" d=\"M234,390C234,390 270,390 270,390\" stroke=\"#DADADA\" fill=\"none\"/>\n  </g>"
+  }
+}

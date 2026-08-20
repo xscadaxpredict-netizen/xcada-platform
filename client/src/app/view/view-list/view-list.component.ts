@@ -18,6 +18,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { EditNameComponent, EditNameData } from '../../gui-helpers/edit-name/edit-name.component';
 import { CloneViewComponent } from '../clone-views-dialog/clone-views-dialog.component';
 import { ImportViewDialogComponent } from '../../editor/editor-views-list/import-view-dialog.component';
+import { AutomateDesignDialogComponent } from '../automate-design-dialog/automate-design-dialog.component';
 import { WindowRef } from '../../_helpers/windowref';
 import { ResourcesService } from '../../_services/resources.service';
 
@@ -39,6 +40,7 @@ export class ViewListComponent implements OnInit, OnDestroy{
     currentView: View;
     standardDesigns: string[] = [];
     @ViewChild('viewFileImportInput', {static: false}) viewFileImportInput: any;
+    @ViewChild('excelFileImportInput', {static: false}) excelFileImportInput: any;
     private destroy = new Subject<void>(); 
 
     constructor(
@@ -439,6 +441,33 @@ export class ViewListComponent implements OnInit, OnDestroy{
         });
     }
 
+    onAutomateDesign() {
+        let dialogRef = this.dialog.open(AutomateDesignDialogComponent, {
+            position: { top: '60px' },
+            width: '90vw',
+            maxWidth: '90vw',
+            height: '90vh'
+        });
+
+        dialogRef.afterClosed().subscribe(result => {
+            if (result && result.view) {
+                let view = result.view;
+                let idx = 1;
+                let startname = view.name;
+                let existView = null;
+                while (existView = this.hmi.views.find((v) => v.name === view.name)) {
+                    view.name = startname + '_' + idx++;
+                }
+                view.id = 'v_' + Utils.getShortGUID();
+                view.moduleType = this.viewModuleType;
+                if(!view.moduleType){ view.moduleType = ViewModuleType.design }
+                
+                this.hmi.views.push(view);
+                this.saveView(view);
+            }
+        });
+    }
+
     importBlueprint(view: any) {
         if (this.projectService.verifyView(view)) {
             let idx = 1;
@@ -484,6 +513,7 @@ export class ViewListComponent implements OnInit, OnDestroy{
         reader.readAsText(input.files[0]);
         this.viewFileImportInput.nativeElement.value = null;
     }
+
 }
 
 export interface CloneViewDialogData {

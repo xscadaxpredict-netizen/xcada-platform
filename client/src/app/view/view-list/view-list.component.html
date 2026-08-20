@@ -12,6 +12,7 @@
                 </button>
                 <mat-menu #newViewMenu="matMenu">
                     <button mat-menu-item (click)="onNewView()">Blank View</button>
+                    <button mat-menu-item (click)="onAutomateDesign()">Automate Design</button>
                     <button mat-menu-item *ngFor="let design of standardDesigns" (click)="onImportStandardDesign(design)">
                         Standard Design - {{ design }}
                     </button>
@@ -26,6 +27,7 @@
                     <button mat-menu-item *ngIf="isDesignModule()" (click)="onImportView()">Import</button>
                 </mat-menu>
                 <input type="file" #viewFileImportInput style="display: none" id="viewFileUpload" (change)="onViewFileChangeListener($event)" accept=".json" />
+
             </div>
         </header>
         <div class="status status--loading" *ngIf="isLoading">

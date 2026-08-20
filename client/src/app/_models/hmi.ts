@@ -21,6 +21,23 @@ export interface BOMItem{
     customAttributes?:{[key:string]:any};
 }
 
+export interface FlowDataBlock {
+    id: any;
+    name: string;
+    type?: string;
+    params?: any[];
+}
+
+export interface FlowDataStep {
+    stepId: string;
+    name: string;
+    blocks: FlowDataBlock[];
+}
+
+export interface FlowData {
+    steps: FlowDataStep[];
+}
+
 
 export class View {
     /** View id, random number */
@@ -43,6 +60,9 @@ export class View {
 
     /** Property with events of view like Open or Close */
     property: ViewProperty;
+
+    // Flow data for intelligence engine
+    flowData?: FlowData;
 
     // BOM material
     bom:BOMItem[]=[]; 
@@ -262,6 +282,7 @@ export class GaugeProperty {
     degradationScript?: string;
     predictionScript?: string;
     valueMappings?: { value: string; text: string }[];
+    analytics: any;
 }
 
 export interface PermissionRoles {

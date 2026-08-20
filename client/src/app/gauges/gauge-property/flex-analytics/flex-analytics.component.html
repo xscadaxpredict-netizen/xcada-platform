@@ -1,0 +1,106 @@
+<div class="flex-analytics-container" style="padding-top: 15px;">
+    <div class="my-form-field" style="margin-bottom: 20px;">
+        <span>Enable Analytics</span>
+        <mat-slide-toggle color="primary" [(ngModel)]="property.analytics.enabled" style="margin-left: 15px;"></mat-slide-toggle>
+    </div>
+
+    <ng-container *ngIf="property.analytics.enabled">
+        <div class="my-form-field block" style="margin-bottom: 20px;">
+            <span>Asset ID</span>
+            <input [(ngModel)]="property.analytics.assetId" type="text" placeholder="e.g. pump_001" style="width: 250px;">
+        </div>
+
+        <div class="my-form-field block" style="margin-bottom: 20px;">
+            <span>Asset Type</span>
+            <mat-select [(value)]="property.analytics.assetType" style="width: 250px;">
+                <mat-option value="centrifugal_pump">Centrifugal Pump</mat-option>
+                <mat-option value="induction_motor">Induction Motor</mat-option>
+                <mat-option value="compressor">Compressor</mat-option>
+            </mat-select>
+        </div>
+
+        <div class="separator">
+            <div class="separator-line" style="position:absolute;left: 0px"></div>
+            <div class="separator-text">Rated Specifications</div>
+            <div class="separator-line" style="position:absolute;right: 0px"></div>
+        </div>
+
+        <div class="specs-grid" *ngIf="property.analytics.assetType === 'centrifugal_pump'">
+            <div class="my-form-field">
+                <span>Rated Power (kW)</span>
+                <input numberOrNullOnly [(ngModel)]="property.analytics.specs.ratedPower_kW" type="text" style="width: 120px;">
+            </div>
+            <div class="my-form-field">
+                <span>Rated Flow (m³/h)</span>
+                <input numberOrNullOnly [(ngModel)]="property.analytics.specs.ratedFlow_m3h" type="text" style="width: 120px;">
+            </div>
+            <div class="my-form-field">
+                <span>Rated Head (m)</span>
+                <input numberOrNullOnly [(ngModel)]="property.analytics.specs.ratedHead_m" type="text" style="width: 120px;">
+            </div>
+            <div class="my-form-field">
+                <span>Rated Efficiency (%)</span>
+                <input numberOrNullOnly [(ngModel)]="property.analytics.specs.ratedEfficiency" type="text" style="width: 120px;">
+            </div>
+        </div>
+
+        <div class="separator" style="margin-top: 20px;">
+            <div class="separator-line" style="position:absolute;left: 0px"></div>
+            <div class="separator-text">Pump Curve (H-Q)</div>
+            <div class="separator-line" style="position:absolute;right: 0px"></div>
+        </div>
+        
+        <div *ngIf="property.analytics.assetType === 'centrifugal_pump'" style="margin-top: 15px;">
+            <p style="font-size: 12px; color: gray; margin-bottom: 10px;">Enter points from your pump's datasheet (Flow vs Head). This allows the engine to estimate values.</p>
+            <div *ngFor="let pt of property.analytics.specs.curve; let i = index" style="display: flex; gap: 10px; margin-bottom: 10px; align-items: center;">
+                <div class="my-form-field">
+                    <span>Flow (lpm)</span>
+                    <input numberOrNullOnly [(ngModel)]="pt.flow" type="text" style="width: 80px;">
+                </div>
+                <div class="my-form-field">
+                    <span>Head (m)</span>
+                    <input numberOrNullOnly [(ngModel)]="pt.head" type="text" style="width: 80px;">
+                </div>
+                <mat-icon (click)="removeCurvePoint(i)" style="cursor: pointer; color: #f44336; margin-top: 18px;">delete</mat-icon>
+            </div>
+            <button mat-button color="primary" (click)="addCurvePoint()" style="margin-top: 5px;">+ Add Curve Point</button>
+        </div>
+
+        <div class="separator" style="margin-top: 20px;">
+            <div class="separator-line" style="position:absolute;left: 0px"></div>
+            <div class="separator-text">Tag Mapping</div>
+            <div class="separator-line" style="position:absolute;right: 0px"></div>
+        </div>
+
+        <div class="mapping-grid" *ngIf="property.analytics.assetType === 'centrifugal_pump'">
+            <div class="my-form-field block mapping-row">
+                <span class="mapping-label">Flow Sensor</span>
+                <app-flex-device-tag [variableId]="property.analytics.tagMap.flow" (onchange)="onTagChanged('flow', $event)"></app-flex-device-tag>
+            </div>
+            <div class="my-form-field block mapping-row">
+                <span class="mapping-label">Discharge Press.</span>
+                <app-flex-device-tag [variableId]="property.analytics.tagMap.discharge_pressure" (onchange)="onTagChanged('discharge_pressure', $event)"></app-flex-device-tag>
+            </div>
+            <div class="my-form-field block mapping-row">
+                <span class="mapping-label">Suction Press.</span>
+                <app-flex-device-tag [variableId]="property.analytics.tagMap.suction_pressure" (onchange)="onTagChanged('suction_pressure', $event)"></app-flex-device-tag>
+            </div>
+            <div class="my-form-field block mapping-row">
+                <span class="mapping-label">Power Meter</span>
+                <app-flex-device-tag [variableId]="property.analytics.tagMap.power" (onchange)="onTagChanged('power', $event)"></app-flex-device-tag>
+            </div>
+            <div class="my-form-field block mapping-row">
+                <span class="mapping-label">Speed (RPM)</span>
+                <app-flex-device-tag [variableId]="property.analytics.tagMap.speed" (onchange)="onTagChanged('speed', $event)"></app-flex-device-tag>
+            </div>
+            <div class="my-form-field block mapping-row">
+                <span class="mapping-label">Vibration</span>
+                <app-flex-device-tag [variableId]="property.analytics.tagMap.vibration" (onchange)="onTagChanged('vibration', $event)"></app-flex-device-tag>
+            </div>
+            <div class="my-form-field block mapping-row">
+                <span class="mapping-label">Temperature</span>
+                <app-flex-device-tag [variableId]="property.analytics.tagMap.temperature" (onchange)="onTagChanged('temperature', $event)"></app-flex-device-tag>
+            </div>
+        </div>
+    </ng-container>
+</div>

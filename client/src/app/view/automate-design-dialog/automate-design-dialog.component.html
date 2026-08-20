@@ -1,0 +1,61 @@
+<h1 mat-dialog-title>Automate Design: Flow Editor</h1>
+
+<div mat-dialog-content class="canvas-container">
+    <!-- State 1: Upload -->
+    <div class="upload-state" *ngIf="state === 'upload'">
+        <p style="font-size: 14px; margin-bottom: 20px;">Upload an Excel file to parse the process diagram.</p>
+        <button mat-raised-button color="primary" (click)="fileInput.click()">Select Excel File</button>
+        <input type="file" #fileInput style="display: none" (change)="onFileChange($event)" accept=".xlsx, .xls" />
+    </div>
+
+    <!-- State 2: Canvas -->
+    <div class="editor-state" *ngIf="state === 'canvas'" #canvasArea (click)="onCanvasClick($event)">
+        <!-- SVG Connections -->
+        <svg class="connections-layer" [attr.width]="1500" [attr.height]="1500">
+            <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff5722" />
+                </marker>
+            </defs>
+            <path *ngFor="let conn of connections" 
+                  [attr.d]="getConnectionPath(conn)" 
+                  stroke="#ff5722" 
+                  stroke-width="4" 
+                  fill="transparent" 
+                  marker-end="url(#arrow)"
+                  class="connection-line"
+                  (click)="onLineClick($event, conn)"
+                  [class.selected]="selectedConnection === conn" />
+        </svg>
+
+        <!-- Draggable Blocks -->
+        <div class="block-card" 
+             *ngFor="let block of blocks; let i = index" 
+             ngDraggable 
+             [position]="{x: block.x, y: block.y}" 
+             (endOffset)="onDragStop($event, block)" 
+             (movingOffset)="onDragMove($event, block)"
+             [ngStyle]="{'width.px': 300}">
+             
+            <!-- Input Port -->
+            <div class="port port-in" (click)="onPortClick($event, block, 'in')" [class.active]="activePort?.block === block && activePort?.type === 'in'"></div>
+            <!-- Output Port -->
+            <div class="port port-out" (click)="onPortClick($event, block, 'out')" [class.active]="activePort?.block === block && activePort?.type === 'out'"></div>
+
+            <div class="block-header">
+                {{block.id}}. {{block.name}}
+            </div>
+            <div class="block-body">
+                <div class="param-row" *ngFor="let param of block.params">
+                    {{param.name}}: {{param.value}} {{param.unit}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div mat-dialog-actions style="float: right;">
+    <button mat-button (click)="onNoClick()">Close</button>
+    <button mat-raised-button color="warn" *ngIf="selectedConnection" (click)="deleteSelectedConnection()">Delete Selected Line</button>
+    <button mat-raised-button color="primary" *ngIf="state === 'canvas'" (click)="generateView()">Generate View</button>
+</div>

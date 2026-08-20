@@ -39,6 +39,7 @@ export class GaugePropertyComponent implements AfterViewInit {
     defaultValue: any;
     inputs: GaugeSettings[];
     scripts: Script[];
+    analyticsSupported = true;
     
 
     constructor(public dialog: MatDialog,

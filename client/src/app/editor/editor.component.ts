@@ -36,6 +36,7 @@ import { HtmlSwitchPropertyComponent } from '../gauges/controls/html-switch/html
 
 import { GridsterItem } from 'angular-gridster2';
 import { CardConfigComponent, CardConfigType } from './card-config/card-config.component';
+import { FlowDefinitionComponent } from './flow-definition/flow-definition.component';
 import { CardsViewComponent } from '../cards-view/cards-view.component';
 import { IElementPreview } from './svg-selector/svg-selector.component';
 import { TagIdRef, TagsIdsConfigComponent, TagsIdsData } from './tags-ids-config/tags-ids-config.component';
@@ -80,6 +81,8 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
     @ViewChild('sidePanel', {static: false}) sidePanel: MatDrawer;
     @ViewChild('svgSelectorPanel', {static: false}) svgSelectorPanel: MatDrawer;
     @ViewChild('referencePanel') referencePanel: MatDrawer;
+    @ViewChild('flowDefinitionPanel') flowDefinitionPanel: MatDrawer;
+    @ViewChild(FlowDefinitionComponent) flowDefinitionComponent: FlowDefinitionComponent;
     @ViewChild('svgpreview', {static: false}) svgPreview: ElementRef;
     @ViewChild('mapsView', {static: false}) mapsView: MapsViewComponent;
     @ViewChild('paletteMenuTrigger', {static: false}) paletteMenuTrigger: MatMenuTrigger;
@@ -197,6 +200,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
     currentModuleType: ViewModuleType;
     hmi: Hmi = new Hmi();// = {_id: '', name: '', networktype: '', ipaddress: '', maskaddress: '' };
     currentMode = '';
+    isFlowDefinitionActive = false;
     setModeParam: string | any;
     imagefile: string;
     ctrlInitParams: any;
@@ -1018,8 +1022,14 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
             }
         }
         this.checkSvgElementsMap(false);
-        if (this.sidePanel.opened) {
-            this.sidePanel.toggle();
+        if (this.isFlowDefinitionActive) {
+            if (this.selectedElement) {
+                this.flowDefinitionComponent.addBlock(this.selectedElement);
+            }
+        } else {
+            if (this.sidePanel.opened) {
+                this.sidePanel.toggle();
+            }
         }
     }
 
@@ -1178,8 +1188,28 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
      * align the selected element
      * @param letter align type (left,center,right,top,middle,bottom)
      */
-    onAlignSelected(letter: string) {
-        this.winRef.nativeWindow.svgEditor.alignSelectedElements(letter.charAt(0));
+    onOpenFlowDefinition() {
+        if (!this.currentView) return;
+        this.isFlowDefinitionActive = true;
+        this.setMode('select');
+        this.flowDefinitionPanel.open();
+    }
+
+    onCloseFlowDefinition() {
+        this.isFlowDefinitionActive = false;
+        this.flowDefinitionPanel.close();
+    }
+
+    onSaveFlowDefinition(flowData: any) {
+        if (this.currentView) {
+            this.currentView.flowData = flowData;
+            this.onViewPropertyChanged(this.currentView);
+        }
+        this.onCloseFlowDefinition();
+    }
+
+    onAlignSelected(align: string) {
+        this.winRef.nativeWindow.svgEditor.alignSelectedElements(align.charAt(0));
     }
 
     /**

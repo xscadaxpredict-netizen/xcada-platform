@@ -16,6 +16,7 @@ var plugins = require('./plugins');
 var utils = require('./utils');
 const daqstorage = require('./storage/daqstorage');
 var jobs = require('./jobs');
+var analytics = require('./analytics');
 
 var api;
 var settings
@@ -25,6 +26,7 @@ var alarmsMgr;
 var notificatorMgr;
 var scriptsMgr;
 var jobsMgr;
+var analyticsMgr;
 var tagsSubscription = new Map();
 var socketPool = new Map();
 var socketMutex = new Map();
@@ -72,6 +74,7 @@ function init(_io, _api, _settings, _log, eventsMain) {
     notificatorMgr = notificator.create(runtime);
     scriptsMgr = scripts.create(runtime);
     jobsMgr = jobs.create(runtime);
+    analyticsMgr = analytics.create(runtime);
     devices.init(runtime);
 
     events.on('project-device:change', updateDevice);
@@ -374,6 +377,13 @@ function start() {
                 logger.error('runtime.failed-to-start-jobs: ' + err);
                 reject();
             });
+            // start analytics manager
+            analyticsMgr.start().then(function () {
+                resolve(true);
+            }).catch(function (err) {
+                logger.error('runtime.failed-to-start-analytics: ' + err);
+                reject();
+            });
         }).catch(function (err) {
             logger.error('runtime.failed-to-start: ' + err);
             reject();
@@ -402,6 +412,10 @@ function stop() {
         jobsMgr.stop().then(function () {
         }).catch(function (err) {
             logger.error('runtime.failed-to-stop-jobsMgr: ' + err);
+        });
+        analyticsMgr.stop().then(function () {
+        }).catch(function (err) {
+            logger.error('runtime.failed-to-stop-analyticsMgr: ' + err);
         });
         resolve(true);
     });

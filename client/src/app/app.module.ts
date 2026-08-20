@@ -112,6 +112,7 @@ import { FlexHeadComponent } from './gauges/gauge-property/flex-head/flex-head.c
 import { FlexEventComponent } from './gauges/gauge-property/flex-event/flex-event.component';
 import { FlexActionComponent } from './gauges/gauge-property/flex-action/flex-action.component';
 import { FlexVariableComponent } from './gauges/gauge-property/flex-variable/flex-variable.component';
+import { FlexAnalyticsComponent } from './gauges/gauge-property/flex-analytics/flex-analytics.component';
 import { MatSelectSearchModule } from './gui-helpers/mat-select-search/mat-select-search.module';
 import { HtmlInputComponent } from './gauges/controls/html-input/html-input.component';
 import { HtmlButtonComponent } from './gauges/controls/html-button/html-button.component';
@@ -244,9 +245,11 @@ import { ReferenceViewerComponent } from './editor/Reference/reference.component
 import { NewProjectComponent } from './projects/new-project/new-project.component';
 import { ProjectsListComponent } from './projects/projects-list/projects-list.component';
 import { ViewListComponent } from './view/view-list/view-list.component';
+import { AutomateDesignDialogComponent } from './view/automate-design-dialog/automate-design-dialog.component';
 import { ModuleComponent } from './module/module.component';
 import { CloneViewComponent } from './view/clone-views-dialog/clone-views-dialog.component';
 import { AnalyticsDashboardComponent } from './analytics/analytics.component';
+import { FlowDefinitionComponent } from './editor/flow-definition/flow-definition.component';
 // import { MatToolbarModule } from '@angular/material/toolbar';
 
 
@@ -351,6 +354,7 @@ export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
         FlexVariablesMappingComponent,
         FlexVariableMapComponent,
         FlexWidgetPropertyComponent,
+        FlexAnalyticsComponent,
         ValueComponent,
         DialogDraggableDirective,
         EnumToArrayPipe,
@@ -438,7 +442,8 @@ export const myCustomTooltipDefaults: MatTooltipDefaultOptions = {
         AddCustomAttrDialogComponent,
         ExportViewDialogComponent,
         ImportViewDialogComponent,
-        NodeRedFlowsComponent
+        AutomateDesignDialogComponent,
+        FlowDefinitionComponent
     ],
     imports: [
         MatDialogModule,
