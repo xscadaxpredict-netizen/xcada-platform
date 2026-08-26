@@ -1,8 +1,10 @@
 <div class="header-panel" *ngIf="editorMode">
-    <button mat-button title="{{'header.save-project' | translate}}" [matMenuTriggerFor]="prjview" #prjviewtrigger="matMenuTrigger" class="main-btn" [disabled]="!headerPanel.savePanel">
+    <button mat-button title="{{'header.save-project' | translate}}" [matMenuTriggerFor]="prjview"
+        #prjviewtrigger="matMenuTrigger" class="main-btn" [disabled]="!headerPanel.savePanel">
         <mat-icon aria-label="Save Project">save</mat-icon>
     </button>
-    <button mat-button title="Navigate" [matMenuTriggerFor]="navigateMenu" class="main-btn" [disabled]="!headerPanel.savePanel">
+    <button mat-button title="Navigate" [matMenuTriggerFor]="navigateMenu" class="main-btn"
+        [disabled]="!headerPanel.savePanel">
         <mat-icon aria-label="Navigate">exit_to_app</mat-icon>
     </button>
     <button mat-button title="Logout" (click)="onLogout()" class="main-btn">
@@ -26,7 +28,8 @@
         <button mat-menu-item (click)="onRenameProject()">{{'header.rename-project' | translate}}</button>
         <!-- <input type="file" #fileImportInput style="display: none" id="projectFileUpload" (change)="onFileChangeListener($event)" accept=".json" /> -->
     </mat-menu>
-    <button mat-button title="{{'header.edit-project' | translate}}" class="main-btn" (click)="onSetup()" [disabled]="!headerPanel.editProjectPanel">
+    <button *ngIf="authService.isAdmin()" mat-button title="{{'header.edit-project' | translate}}" class="main-btn" (click)="onSetup()"
+        [disabled]="!headerPanel.editProjectPanel">
         <mat-icon aria-label="Edit Views">settings</mat-icon>
     </button>
 

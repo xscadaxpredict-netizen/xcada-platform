@@ -13763,16 +13763,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _app_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./app.component.html?ngResource */ 33383);
 /* harmony import */ var _app_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./app.component.css?ngResource */ 56715);
 /* harmony import */ var _app_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_app_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/core */ 61699);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/common */ 26575);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/router */ 27947);
-/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @ngx-translate/core */ 21916);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 7835);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 59016);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 13738);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! rxjs */ 81891);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! rxjs */ 13379);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs/operators */ 74520);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/common */ 26575);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/router */ 27947);
+/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @ngx-translate/core */ 21916);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 7835);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 59016);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! rxjs */ 13738);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! rxjs */ 81891);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! rxjs */ 13379);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs/operators */ 74520);
 /* harmony import */ var _environments_environment__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../environments/environment */ 20553);
 /* harmony import */ var _services_project_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./_services/project.service */ 57610);
 /* harmony import */ var _services_settings_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./_services/settings.service */ 22044);
@@ -13780,6 +13780,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _services_app_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./_services/app.service */ 49982);
 /* harmony import */ var _services_heartbeat_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./_services/heartbeat.service */ 6159);
 /* harmony import */ var _sidenav_sidenav_component__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./sidenav/sidenav.component */ 79839);
+/* harmony import */ var _services_auth_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./_services/auth.service */ 48333);
 var __decorate = undefined && undefined.__decorate || function (decorators, target, key, desc) {
   var c = arguments.length,
     r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc,
@@ -13805,6 +13806,7 @@ var __metadata = undefined && undefined.__metadata || function (k, v) {
 
 
 
+
 let AppComponent = class AppComponent {
   document;
   router;
@@ -13814,6 +13816,7 @@ let AppComponent = class AppComponent {
   translateService;
   heartbeatService;
   cdr;
+  authService;
   title = 'app';
   location;
   showdev = false;
@@ -13822,7 +13825,7 @@ let AppComponent = class AppComponent {
   sidenavComponent;
   subscriptionLoad;
   subscriptionShowLoading;
-  constructor(document, router, appService, projectService, settingsService, translateService, heartbeatService, cdr, location) {
+  constructor(document, router, appService, projectService, settingsService, translateService, heartbeatService, cdr, authService, location) {
     this.document = document;
     this.router = router;
     this.appService = appService;
@@ -13831,13 +13834,14 @@ let AppComponent = class AppComponent {
     this.translateService = translateService;
     this.heartbeatService = heartbeatService;
     this.cdr = cdr;
+    this.authService = authService;
     this.location = location;
   }
   ngOnInit() {
     console.log(`XSCADA v${_environments_environment__WEBPACK_IMPORTED_MODULE_2__.environment.version}`);
     this.heartbeatService.startHeartbeatPolling();
     // Add/remove 'analytics-page' class on body for dark-theme override
-    this.router.events.pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_9__.filter)(e => e instanceof _angular_router__WEBPACK_IMPORTED_MODULE_10__.NavigationEnd)).subscribe(e => {
+    this.router.events.pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_10__.filter)(e => e instanceof _angular_router__WEBPACK_IMPORTED_MODULE_11__.NavigationEnd)).subscribe(e => {
       if (e.urlAfterRedirects.startsWith('/analytics')) {
         this.document.body.classList.add('analytics-page');
       } else {
@@ -13850,8 +13854,8 @@ let AppComponent = class AppComponent {
     }
     // capture events for the token refresh
     const inactivityDuration = 1 * 60 * 1000;
-    const activity$ = (0,rxjs__WEBPACK_IMPORTED_MODULE_11__.merge)((0,rxjs__WEBPACK_IMPORTED_MODULE_12__.fromEvent)(document, 'click'), (0,rxjs__WEBPACK_IMPORTED_MODULE_12__.fromEvent)(document, 'touchstart'));
-    activity$.pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_13__.tap)(() => this.heartbeatService.setActivity(true)), (0,rxjs__WEBPACK_IMPORTED_MODULE_14__.switchMap)(() => (0,rxjs__WEBPACK_IMPORTED_MODULE_15__.interval)(inactivityDuration))).subscribe(() => {
+    const activity$ = (0,rxjs__WEBPACK_IMPORTED_MODULE_12__.merge)((0,rxjs__WEBPACK_IMPORTED_MODULE_13__.fromEvent)(document, 'click'), (0,rxjs__WEBPACK_IMPORTED_MODULE_13__.fromEvent)(document, 'touchstart'));
+    activity$.pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_14__.tap)(() => this.heartbeatService.setActivity(true)), (0,rxjs__WEBPACK_IMPORTED_MODULE_15__.switchMap)(() => (0,rxjs__WEBPACK_IMPORTED_MODULE_16__.interval)(inactivityDuration))).subscribe(() => {
       this.heartbeatService.setActivity(false);
     });
   }
@@ -13958,6 +13962,9 @@ let AppComponent = class AppComponent {
       case 'lab':
         this.router.navigate(['/lab']);
         break;
+      case 'reports':
+        this.router.navigate(['/reports']);
+        break;
       case 'simulationpage':
         this.router.navigate(['/simulationpage']);
         break;
@@ -13969,11 +13976,11 @@ let AppComponent = class AppComponent {
   static ctorParameters = () => [{
     type: Document,
     decorators: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_16__.Inject,
-      args: [_angular_common__WEBPACK_IMPORTED_MODULE_17__.DOCUMENT]
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_17__.Inject,
+      args: [_angular_common__WEBPACK_IMPORTED_MODULE_18__.DOCUMENT]
     }]
   }, {
-    type: _angular_router__WEBPACK_IMPORTED_MODULE_10__.Router
+    type: _angular_router__WEBPACK_IMPORTED_MODULE_11__.Router
   }, {
     type: _services_app_service__WEBPACK_IMPORTED_MODULE_6__.AppService
   }, {
@@ -13981,34 +13988,36 @@ let AppComponent = class AppComponent {
   }, {
     type: _services_settings_service__WEBPACK_IMPORTED_MODULE_4__.SettingsService
   }, {
-    type: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_18__.TranslateService
+    type: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_19__.TranslateService
   }, {
     type: _services_heartbeat_service__WEBPACK_IMPORTED_MODULE_7__.HeartbeatService
   }, {
-    type: _angular_core__WEBPACK_IMPORTED_MODULE_16__.ChangeDetectorRef
+    type: _angular_core__WEBPACK_IMPORTED_MODULE_17__.ChangeDetectorRef
   }, {
-    type: _angular_common__WEBPACK_IMPORTED_MODULE_17__.Location
+    type: _services_auth_service__WEBPACK_IMPORTED_MODULE_9__.AuthService
+  }, {
+    type: _angular_common__WEBPACK_IMPORTED_MODULE_18__.Location
   }];
   static propDecorators = {
     fabmenu: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_16__.ViewChild,
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_17__.ViewChild,
       args: ['fabmenu', {
         static: false
       }]
     }],
     sidenavComponent: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_16__.ViewChild,
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_17__.ViewChild,
       args: [_sidenav_sidenav_component__WEBPACK_IMPORTED_MODULE_8__.SidenavComponent, {
         static: false
       }]
     }]
   };
 };
-AppComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_16__.Component)({
+AppComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_17__.Component)({
   selector: 'app-root',
   template: _app_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
   styles: [(_app_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default())]
-}), __metadata("design:paramtypes", [Document, _angular_router__WEBPACK_IMPORTED_MODULE_10__.Router, _services_app_service__WEBPACK_IMPORTED_MODULE_6__.AppService, _services_project_service__WEBPACK_IMPORTED_MODULE_3__.ProjectService, _services_settings_service__WEBPACK_IMPORTED_MODULE_4__.SettingsService, _ngx_translate_core__WEBPACK_IMPORTED_MODULE_18__.TranslateService, _services_heartbeat_service__WEBPACK_IMPORTED_MODULE_7__.HeartbeatService, _angular_core__WEBPACK_IMPORTED_MODULE_16__.ChangeDetectorRef, _angular_common__WEBPACK_IMPORTED_MODULE_17__.Location])], AppComponent);
+}), __metadata("design:paramtypes", [Document, _angular_router__WEBPACK_IMPORTED_MODULE_11__.Router, _services_app_service__WEBPACK_IMPORTED_MODULE_6__.AppService, _services_project_service__WEBPACK_IMPORTED_MODULE_3__.ProjectService, _services_settings_service__WEBPACK_IMPORTED_MODULE_4__.SettingsService, _ngx_translate_core__WEBPACK_IMPORTED_MODULE_19__.TranslateService, _services_heartbeat_service__WEBPACK_IMPORTED_MODULE_7__.HeartbeatService, _angular_core__WEBPACK_IMPORTED_MODULE_17__.ChangeDetectorRef, _services_auth_service__WEBPACK_IMPORTED_MODULE_9__.AuthService, _angular_common__WEBPACK_IMPORTED_MODULE_18__.Location])], AppComponent);
 
 
 /***/ }),
@@ -52381,14 +52390,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _report_list_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./report-list.component.html?ngResource */ 52372);
 /* harmony import */ var _report_list_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./report-list.component.css?ngResource */ 74989);
 /* harmony import */ var _report_list_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_report_list_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _angular_animations__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/animations */ 12501);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/core */ 61699);
-/* harmony import */ var _angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/material/legacy-dialog */ 51035);
-/* harmony import */ var _angular_material_sort__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/material/sort */ 87963);
-/* harmony import */ var _angular_material_legacy_table__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/material/legacy-table */ 49000);
-/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @ngx-translate/core */ 21916);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 39877);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 89378);
+/* harmony import */ var _angular_animations__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/animations */ 12501);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/core */ 61699);
+/* harmony import */ var _angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/legacy-dialog */ 51035);
+/* harmony import */ var _angular_material_sort__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/sort */ 87963);
+/* harmony import */ var _angular_material_legacy_table__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/material/legacy-table */ 49000);
+/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ngx-translate/core */ 21916);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 39877);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 89378);
 /* harmony import */ var _helpers_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../_helpers/utils */ 91019);
 /* harmony import */ var _models_report__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../_models/report */ 90440);
 /* harmony import */ var _services_command_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../_services/command.service */ 80470);
@@ -52398,6 +52407,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_7__);
 /* harmony import */ var _services_reports_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../_services/reports.service */ 7839);
 /* harmony import */ var _gui_helpers_confirm_dialog_confirm_dialog_component__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../gui-helpers/confirm-dialog/confirm-dialog.component */ 38620);
+/* harmony import */ var _services_auth_service__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../_services/auth.service */ 48333);
 var __decorate = undefined && undefined.__decorate || function (decorators, target, key, desc) {
   var c = arguments.length,
     r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc,
@@ -52425,25 +52435,28 @@ var __metadata = undefined && undefined.__metadata || function (k, v) {
 
 
 
+
 let ReportListComponent = class ReportListComponent {
   dialog;
   translateService;
   projectService;
   commandService;
+  authService;
   reportsService;
   displayedColumns = ['select', 'name', 'receiver', 'scheduling', 'type', 'expand', 'create', 'remove'];
-  dataSource = new _angular_material_legacy_table__WEBPACK_IMPORTED_MODULE_10__.MatLegacyTableDataSource([]);
+  dataSource = new _angular_material_legacy_table__WEBPACK_IMPORTED_MODULE_11__.MatLegacyTableDataSource([]);
   subscriptionLoad;
   schedulingType = _models_report__WEBPACK_IMPORTED_MODULE_3__.ReportSchedulingType;
   expandedElement;
   currentDetails;
   table;
   sort;
-  constructor(dialog, translateService, projectService, commandService, reportsService) {
+  constructor(dialog, translateService, projectService, commandService, authService, reportsService) {
     this.dialog = dialog;
     this.translateService = translateService;
     this.projectService = projectService;
     this.commandService = commandService;
+    this.authService = authService;
     this.reportsService = reportsService;
   }
   ngOnInit() {
@@ -52477,7 +52490,7 @@ let ReportListComponent = class ReportListComponent {
     this.editReport(report, 0);
   }
   onStartReport(report) {
-    this.reportsService.buildReport(report).pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_11__.concatMap)(() => (0,rxjs__WEBPACK_IMPORTED_MODULE_12__.timer)(5000))).subscribe(() => {
+    this.reportsService.buildReport(report).pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_12__.concatMap)(() => (0,rxjs__WEBPACK_IMPORTED_MODULE_13__.timer)(5000))).subscribe(() => {
       this.loadDetails(report);
     });
   }
@@ -52551,49 +52564,51 @@ let ReportListComponent = class ReportListComponent {
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.reportsService.removeReportFile(file).pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_11__.concatMap)(() => (0,rxjs__WEBPACK_IMPORTED_MODULE_12__.timer)(2000))).subscribe(() => {
+        this.reportsService.removeReportFile(file).pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_12__.concatMap)(() => (0,rxjs__WEBPACK_IMPORTED_MODULE_13__.timer)(2000))).subscribe(() => {
           this.loadDetails(report);
         });
       }
     });
   }
   static ctorParameters = () => [{
-    type: _angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_13__.MatLegacyDialog
+    type: _angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_14__.MatLegacyDialog
   }, {
-    type: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_14__.TranslateService
+    type: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_15__.TranslateService
   }, {
     type: _services_project_service__WEBPACK_IMPORTED_MODULE_5__.ProjectService
   }, {
     type: _services_command_service__WEBPACK_IMPORTED_MODULE_4__.CommandService
   }, {
+    type: _services_auth_service__WEBPACK_IMPORTED_MODULE_10__.AuthService
+  }, {
     type: _services_reports_service__WEBPACK_IMPORTED_MODULE_8__.ReportsService
   }];
   static propDecorators = {
     table: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_15__.ViewChild,
-      args: [_angular_material_legacy_table__WEBPACK_IMPORTED_MODULE_10__.MatLegacyTable, {
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_16__.ViewChild,
+      args: [_angular_material_legacy_table__WEBPACK_IMPORTED_MODULE_11__.MatLegacyTable, {
         static: false
       }]
     }],
     sort: [{
-      type: _angular_core__WEBPACK_IMPORTED_MODULE_15__.ViewChild,
-      args: [_angular_material_sort__WEBPACK_IMPORTED_MODULE_16__.MatSort, {
+      type: _angular_core__WEBPACK_IMPORTED_MODULE_16__.ViewChild,
+      args: [_angular_material_sort__WEBPACK_IMPORTED_MODULE_17__.MatSort, {
         static: false
       }]
     }]
   };
 };
-ReportListComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_15__.Component)({
+ReportListComponent = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_16__.Component)({
   selector: 'app-report-list',
   template: _report_list_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
-  animations: [(0,_angular_animations__WEBPACK_IMPORTED_MODULE_17__.trigger)('detailExpand', [(0,_angular_animations__WEBPACK_IMPORTED_MODULE_17__.state)('collapsed', (0,_angular_animations__WEBPACK_IMPORTED_MODULE_17__.style)({
+  animations: [(0,_angular_animations__WEBPACK_IMPORTED_MODULE_18__.trigger)('detailExpand', [(0,_angular_animations__WEBPACK_IMPORTED_MODULE_18__.state)('collapsed', (0,_angular_animations__WEBPACK_IMPORTED_MODULE_18__.style)({
     height: '0px',
     minHeight: '0'
-  })), (0,_angular_animations__WEBPACK_IMPORTED_MODULE_17__.state)('expanded', (0,_angular_animations__WEBPACK_IMPORTED_MODULE_17__.style)({
+  })), (0,_angular_animations__WEBPACK_IMPORTED_MODULE_18__.state)('expanded', (0,_angular_animations__WEBPACK_IMPORTED_MODULE_18__.style)({
     height: '*'
-  })), (0,_angular_animations__WEBPACK_IMPORTED_MODULE_17__.transition)('expanded <=> collapsed', (0,_angular_animations__WEBPACK_IMPORTED_MODULE_17__.animate)('225ms cubic-bezier(0.4, 0.0, 0.2, 1)'))])],
+  })), (0,_angular_animations__WEBPACK_IMPORTED_MODULE_18__.transition)('expanded <=> collapsed', (0,_angular_animations__WEBPACK_IMPORTED_MODULE_18__.animate)('225ms cubic-bezier(0.4, 0.0, 0.2, 1)'))])],
   styles: [(_report_list_component_css_ngResource__WEBPACK_IMPORTED_MODULE_1___default())]
-}), __metadata("design:paramtypes", [_angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_13__.MatLegacyDialog, _ngx_translate_core__WEBPACK_IMPORTED_MODULE_14__.TranslateService, _services_project_service__WEBPACK_IMPORTED_MODULE_5__.ProjectService, _services_command_service__WEBPACK_IMPORTED_MODULE_4__.CommandService, _services_reports_service__WEBPACK_IMPORTED_MODULE_8__.ReportsService])], ReportListComponent);
+}), __metadata("design:paramtypes", [_angular_material_legacy_dialog__WEBPACK_IMPORTED_MODULE_14__.MatLegacyDialog, _ngx_translate_core__WEBPACK_IMPORTED_MODULE_15__.TranslateService, _services_project_service__WEBPACK_IMPORTED_MODULE_5__.ProjectService, _services_command_service__WEBPACK_IMPORTED_MODULE_4__.CommandService, _services_auth_service__WEBPACK_IMPORTED_MODULE_10__.AuthService, _services_reports_service__WEBPACK_IMPORTED_MODULE_8__.ReportsService])], ReportListComponent);
 
 
 /***/ }),
@@ -71117,7 +71132,7 @@ module.exports = "<div class=\"data-explorer\">\r\n\r\n  <!-- ══════
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<div id=\"main-container\" class=\"mat-app-background mat-typography container\">\r\n  <mat-progress-bar *ngIf=\"isLoading\" mode=\"indeterminate\" color=\"warn\"\r\n    style=\"position: absolute; top: 0; left: 0; right: 0; z-index: 99999;\">\r\n  </mat-progress-bar>\r\n\r\n  <!-- Show header only when not landing -->\r\n  <app-header class=\"header\" [class.hidden]=\"isHidden()\"></app-header>\r\n\r\n  <div [ngClass]=\"getClass()\">\r\n    <router-outlet></router-outlet>\r\n\r\n    <!-- Hide floating menu on landing -->\r\n    <ngx-fab-button *ngIf=\" showDevNavigation()\" #fabmenu\r\n        icon=\"menu\" iconOpen=\"menu\" class=\"fab-button\"\r\n        color=\"rgba(68,138,255, 1)\">\r\n      <ngx-fab-item-button color=\"rgba(68,138,255, 1)\" content=\"{{'app.editor' | translate}}\" \r\n          (click)=\"onGoTo('editor')\" (touchend)=\"onGoTo('editor')\"></ngx-fab-item-button>\r\n      <ngx-fab-item-button color=\"rgba(68,138,255, 1)\" content=\"{{'app.lab' | translate}}\" \r\n          (click)=\"onGoTo('lab')\" (touchend)=\"onGoTo('lab')\"></ngx-fab-item-button>\r\n      <ngx-fab-item-button color=\"rgba(68,138,255, 1)\" content=\"{{'app.home' | translate}}\" \r\n          (click)=\"onGoTo('home')\" (touchend)=\"onGoTo('home')\"></ngx-fab-item-button>\r\n    </ngx-fab-button>\r\n  </div>\r\n</div>\r\n";
+module.exports = "<div id=\"main-container\" class=\"mat-app-background mat-typography container\">\r\n  <mat-progress-bar *ngIf=\"isLoading\" mode=\"indeterminate\" color=\"warn\"\r\n    style=\"position: absolute; top: 0; left: 0; right: 0; z-index: 99999;\">\r\n  </mat-progress-bar>\r\n\r\n  <!-- Show header only when not landing -->\r\n  <app-header class=\"header\" [class.hidden]=\"isHidden()\"></app-header>\r\n\r\n  <div [ngClass]=\"getClass()\">\r\n    <router-outlet></router-outlet>\r\n\r\n    <!-- Hide floating menu on landing -->\r\n    <ngx-fab-button *ngIf=\" showDevNavigation()\" #fabmenu icon=\"menu\" iconOpen=\"menu\" class=\"fab-button\"\r\n      color=\"rgba(68,138,255, 1)\">\r\n      <ngx-fab-item-button *ngIf=\"authService.isAdmin()\" color=\"rgba(68,138,255, 1)\" content=\"{{'app.editor' | translate}}\" (click)=\"onGoTo('editor')\"\r\n        (touchend)=\"onGoTo('editor')\"></ngx-fab-item-button>\r\n      <ngx-fab-item-button *ngIf=\"authService.isAdmin()\" color=\"rgba(68,138,255, 1)\" content=\"{{'app.lab' | translate}}\" (click)=\"onGoTo('lab')\"\r\n        (touchend)=\"onGoTo('lab')\"></ngx-fab-item-button>\r\n      <ngx-fab-item-button color=\"rgba(68,138,255, 1)\" content=\"{{'app.home' | translate}}\" (click)=\"onGoTo('home')\"\r\n        (touchend)=\"onGoTo('home')\"></ngx-fab-item-button>\r\n      <ngx-fab-item-button *ngIf=\"!authService.isAdmin()\" color=\"rgba(68,138,255, 1)\" content=\"{{'dlg.setup-reports' | translate}}\" (click)=\"onGoTo('reports')\"\r\n        (touchend)=\"onGoTo('reports')\"></ngx-fab-item-button>\r\n    </ngx-fab-button>\r\n  </div>\r\n</div>";
 
 /***/ }),
 
@@ -72371,7 +72386,7 @@ module.exports = "<div>\r\n    <link rel=\"stylesheet\" href=\"//unpkg.byted-sta
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<div class=\"header-panel\" *ngIf=\"editorMode\">\r\n    <button mat-button title=\"{{'header.save-project' | translate}}\" [matMenuTriggerFor]=\"prjview\" #prjviewtrigger=\"matMenuTrigger\" class=\"main-btn\" [disabled]=\"!headerPanel.savePanel\">\r\n        <mat-icon aria-label=\"Save Project\">save</mat-icon>\r\n    </button>\r\n    <button mat-button title=\"Navigate\" [matMenuTriggerFor]=\"navigateMenu\" class=\"main-btn\" [disabled]=\"!headerPanel.savePanel\">\r\n        <mat-icon aria-label=\"Navigate\">exit_to_app</mat-icon>\r\n    </button>\r\n    <button mat-button title=\"Logout\" (click)=\"onLogout()\" class=\"main-btn\">\r\n        <mat-icon aria-label=\"Logout\">power_settings_new</mat-icon>\r\n    </button>\r\n    <mat-menu #navigateMenu=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n        <button mat-menu-item *ngIf=\"canSwitchModules()\" (click)=\"onNavigateToModule()\">Select Module</button>\r\n        <button mat-menu-item (click)=\"onNavigateToProject()\">Select Project</button>\r\n        <button mat-menu-item (click)=\"onNavigateToAnalytics()\">Analytics</button>\r\n    </mat-menu>\r\n    <mat-menu #prjview=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n        <mat-divider class=\"menu-separator\"></mat-divider>\r\n        <!-- <button mat-menu-item (click)=\"onNewProject()\">{{'header.new-project' | translate}}</button> -->\r\n        <!-- <mat-divider class=\"menu-separator\"></mat-divider> -->\r\n        <button mat-menu-item (click)=\"onSaveProject()\">{{'header.save-project' | translate}}</button>\r\n        <mat-divider class=\"menu-separator\"></mat-divider>\r\n        <!-- <button mat-menu-item (click)=\"onSaveProjectAs()\">{{'header.saveas-project' | translate}}</button> -->\r\n        <mat-divider class=\"menu-separator\"></mat-divider>\r\n        <!-- <button mat-menu-item (click)=\"onOpenProject();$event.stopPropagation()\">{{'header.open-project' | translate}}</button>\r\n        <mat-divider class=\"menu-separator\"></mat-divider> -->\r\n        <button mat-menu-item (click)=\"onRenameProject()\">{{'header.rename-project' | translate}}</button>\r\n        <!-- <input type=\"file\" #fileImportInput style=\"display: none\" id=\"projectFileUpload\" (change)=\"onFileChangeListener($event)\" accept=\".json\" /> -->\r\n    </mat-menu>\r\n    <button mat-button title=\"{{'header.edit-project' | translate}}\" class=\"main-btn\" (click)=\"onSetup()\" [disabled]=\"!headerPanel.editProjectPanel\">\r\n        <mat-icon aria-label=\"Edit Views\">settings</mat-icon>\r\n    </button>\r\n\r\n</div>\r\n\r\n<!-- <div class=\"header-right\" *ngIf=\"editorMode\">\r\n    <div class=\"header-help\">\r\n        <button mat-button title=\"{{'header.help' | translate}}\" [matMenuTriggerFor]=\"helpmenu\" class=\"main-btn\">\r\n            <mat-icon aria-label=\"HELP\">help_outline</mat-icon>\r\n        </button>\r\n        <mat-menu #helpmenu=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n            <button mat-menu-item (click)=\"onShowHelp('help')\">{{'header.help-tutorial' | translate}}</button>\r\n            <mat-divider class=\"menu-separator\"></mat-divider>\r\n            <button mat-menu-item (click)=\"onShowHelp('info')\">{{'header.help-info' | translate}}</button>\r\n            <mat-divider class=\"menu-separator\"></mat-divider>\r\n            <button mat-menu-item (click)=\"onChangeTheme()\">{{'header.change-thema' | translate}}</button>\r\n        </mat-menu>\r\n    </div>\r\n</div> -->\r\n<app-tutorial #tutorial></app-tutorial>\r\n";
+module.exports = "<div class=\"header-panel\" *ngIf=\"editorMode\">\r\n    <button mat-button title=\"{{'header.save-project' | translate}}\" [matMenuTriggerFor]=\"prjview\"\r\n        #prjviewtrigger=\"matMenuTrigger\" class=\"main-btn\" [disabled]=\"!headerPanel.savePanel\">\r\n        <mat-icon aria-label=\"Save Project\">save</mat-icon>\r\n    </button>\r\n    <button mat-button title=\"Navigate\" [matMenuTriggerFor]=\"navigateMenu\" class=\"main-btn\"\r\n        [disabled]=\"!headerPanel.savePanel\">\r\n        <mat-icon aria-label=\"Navigate\">exit_to_app</mat-icon>\r\n    </button>\r\n    <button mat-button title=\"Logout\" (click)=\"onLogout()\" class=\"main-btn\">\r\n        <mat-icon aria-label=\"Logout\">power_settings_new</mat-icon>\r\n    </button>\r\n    <mat-menu #navigateMenu=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n        <button mat-menu-item *ngIf=\"canSwitchModules()\" (click)=\"onNavigateToModule()\">Select Module</button>\r\n        <button mat-menu-item (click)=\"onNavigateToProject()\">Select Project</button>\r\n        <button mat-menu-item (click)=\"onNavigateToAnalytics()\">Analytics</button>\r\n    </mat-menu>\r\n    <mat-menu #prjview=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n        <mat-divider class=\"menu-separator\"></mat-divider>\r\n        <!-- <button mat-menu-item (click)=\"onNewProject()\">{{'header.new-project' | translate}}</button> -->\r\n        <!-- <mat-divider class=\"menu-separator\"></mat-divider> -->\r\n        <button mat-menu-item (click)=\"onSaveProject()\">{{'header.save-project' | translate}}</button>\r\n        <mat-divider class=\"menu-separator\"></mat-divider>\r\n        <!-- <button mat-menu-item (click)=\"onSaveProjectAs()\">{{'header.saveas-project' | translate}}</button> -->\r\n        <mat-divider class=\"menu-separator\"></mat-divider>\r\n        <!-- <button mat-menu-item (click)=\"onOpenProject();$event.stopPropagation()\">{{'header.open-project' | translate}}</button>\r\n        <mat-divider class=\"menu-separator\"></mat-divider> -->\r\n        <button mat-menu-item (click)=\"onRenameProject()\">{{'header.rename-project' | translate}}</button>\r\n        <!-- <input type=\"file\" #fileImportInput style=\"display: none\" id=\"projectFileUpload\" (change)=\"onFileChangeListener($event)\" accept=\".json\" /> -->\r\n    </mat-menu>\r\n    <button *ngIf=\"authService.isAdmin()\" mat-button title=\"{{'header.edit-project' | translate}}\" class=\"main-btn\" (click)=\"onSetup()\"\r\n        [disabled]=\"!headerPanel.editProjectPanel\">\r\n        <mat-icon aria-label=\"Edit Views\">settings</mat-icon>\r\n    </button>\r\n\r\n</div>\r\n\r\n<!-- <div class=\"header-right\" *ngIf=\"editorMode\">\r\n    <div class=\"header-help\">\r\n        <button mat-button title=\"{{'header.help' | translate}}\" [matMenuTriggerFor]=\"helpmenu\" class=\"main-btn\">\r\n            <mat-icon aria-label=\"HELP\">help_outline</mat-icon>\r\n        </button>\r\n        <mat-menu #helpmenu=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n            <button mat-menu-item (click)=\"onShowHelp('help')\">{{'header.help-tutorial' | translate}}</button>\r\n            <mat-divider class=\"menu-separator\"></mat-divider>\r\n            <button mat-menu-item (click)=\"onShowHelp('info')\">{{'header.help-info' | translate}}</button>\r\n            <mat-divider class=\"menu-separator\"></mat-divider>\r\n            <button mat-menu-item (click)=\"onChangeTheme()\">{{'header.change-thema' | translate}}</button>\r\n        </mat-menu>\r\n    </div>\r\n</div> -->\r\n<app-tutorial #tutorial></app-tutorial>";
 
 /***/ }),
 
@@ -72437,7 +72452,7 @@ module.exports = "<iframe width=\"100%\" height=\"100%\" frameBorder=\"0\" [src]
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<div class=\"header-panel\">\r\n    <mat-icon svgIcon=\"nodered-flows\" style=\"width: 40px;\"></mat-icon>\r\n    {{'dlg.setup-node-red-flows' | translate}}\r\n</div>\r\n<div class=\"work-panel\">\r\n    <iframe width=\"100%\" height=\"100%\" frameBorder=\"0\" [src]=\"urlSafe\"></iframe>\r\n</div>";
+module.exports = "<div class=\"header-panel\">\r\n    <mat-icon style=\"width: 40px; height: 40px; font-size: 40px;\">settings_input_component</mat-icon>\r\n    {{'dlg.setup-node-red-flows' | translate}}\r\n</div>\r\n<div class=\"work-panel\">\r\n    <iframe width=\"100%\" height=\"100%\" frameBorder=\"0\" [src]=\"urlSafe\"></iframe>\r\n</div>";
 
 /***/ }),
 
@@ -72690,7 +72705,7 @@ module.exports = "<div>\r\n    <h1 mat-dialog-title style=\"display:inline-block
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<div class=\"header-panel\">\r\n    <mat-icon>content_paste</mat-icon>\r\n    {{'reports.list-title' | translate}}\r\n</div>\r\n<div class=\"work-panel\">\r\n    <div class=\"container\">\r\n        <table mat-table #table [dataSource]=\"dataSource\" multiTemplateDataRows matSort>\r\n            <!-- Checkbox Column -->\r\n            <ng-container matColumnDef=\"select\">\r\n                <th mat-header-cell *matHeaderCellDef [ngClass]=\"'selectidthClass'\">\r\n                    <button mat-icon-button (click)=\"$event.stopPropagation();onAddReport()\" class=\"remove\">\r\n                        <mat-icon>add</mat-icon>\r\n                    </button>\r\n                </th>\r\n                <td mat-cell *matCellDef=\"let element\" [ngClass]=\"'selectidthClass'\">\r\n                    <button mat-icon-button (click)=\"$event.stopPropagation();onEditReport(element)\" class=\"remove\">\r\n                        <mat-icon>edit</mat-icon>\r\n                    </button>\r\n                </td>\r\n            </ng-container>\r\n\r\n            <!-- Name Column -->\r\n            <ng-container matColumnDef=\"name\">\r\n                <th mat-header-cell *matHeaderCellDef mat-sort-header> {{'reports.list-name' | translate}} </th>\r\n                <td mat-cell *matCellDef=\"let element\"> {{element.name}} </td>\r\n            </ng-container>\r\n            <!-- Receiver Column -->\r\n            <ng-container matColumnDef=\"receiver\">\r\n                <th mat-header-cell *matHeaderCellDef mat-sort-header> {{'reports.list-receiver' | translate}} </th>\r\n                <td mat-cell *matCellDef=\"let element\"> {{element.receiver}} </td>\r\n            </ng-container>\r\n            <!-- Interval Column -->\r\n            <ng-container matColumnDef=\"scheduling\">\r\n                <th mat-header-cell *matHeaderCellDef mat-sort-header> {{'reports.list-scheduling' | translate}} </th>\r\n                <td mat-cell *matCellDef=\"let element\"> {{getScheduling(element.scheduling)}} </td>\r\n            </ng-container>\r\n            <!-- Type Column -->\r\n            <ng-container matColumnDef=\"type\">\r\n                <th mat-header-cell *matHeaderCellDef mat-sort-header> {{'reports.list-type' | translate}} </th>\r\n                <td mat-cell *matCellDef=\"let element\"> {{element.type}} </td>\r\n            </ng-container>\r\n            <!-- Button expand Column -->\r\n            <ng-container matColumnDef=\"expand\">\r\n                <th mat-header-cell *matHeaderCellDef> </th>\r\n                <td mat-cell *matCellDef=\"let element\">\r\n                    <button mat-icon-button (click)=\"$event.stopPropagation();toogleDetails(element)\" class=\"remove\">\r\n                        <mat-icon *ngIf=\"element !== expandedElement\">expand_more</mat-icon>\r\n                        <mat-icon *ngIf=\"element === expandedElement\">expand_less</mat-icon>\r\n                    </button>\r\n                </td>\r\n            </ng-container>\r\n            <!-- Button create Column -->\r\n            <ng-container matColumnDef=\"create\">\r\n                <th mat-header-cell *matHeaderCellDef> </th>\r\n                <td mat-cell *matCellDef=\"let element\">\r\n                    <button mat-icon-button (click)=\"$event.stopPropagation();onStartReport(element)\">\r\n                        <mat-icon>play_arrow</mat-icon>\r\n                    </button>\r\n                </td>\r\n            </ng-container>\r\n            <!-- Button remove Column -->\r\n            <ng-container matColumnDef=\"remove\">\r\n                <th mat-header-cell *matHeaderCellDef> </th>\r\n                <td mat-cell *matCellDef=\"let element\">\r\n                    <button mat-icon-button (click)=\"$event.stopPropagation();onRemoveReport(element)\" class=\"remove\">\r\n                        <mat-icon>clear</mat-icon>\r\n                    </button>\r\n                </td>\r\n            </ng-container>\r\n\r\n            <ng-container matColumnDef=\"detailColumns\">\r\n                <td mat-cell *matCellDef=\"let details; let element\" [attr.colspan]=\"displayedColumns.length\" class=\"details-container\">\r\n                    <div class=\"report-details\" [@detailExpand]=\"details === expandedElement ? 'expanded' : 'collapsed'\">\r\n                        <div class=\"details-description\">\r\n                            <div *ngFor=\"let file of currentDetails\" class=\"report-detail\">\r\n                                <div>{{file}}</div>\r\n                                <button mat-icon-button (click)=\"$event.stopPropagation();onDownloadDetail(file)\">\r\n                                    <mat-icon>download</mat-icon>\r\n                                </button>\r\n                                <button mat-icon-button (click)=\"$event.stopPropagation();onRemoveFile(file, element)\">\r\n                                    <mat-icon>delete_forever</mat-icon>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </td>\r\n            </ng-container>\r\n\r\n            <tr mat-header-row *matHeaderRowDef=\"displayedColumns\"></tr>\r\n            <tr mat-row *matRowDef=\"let element; columns: displayedColumns;\" class=\"my-mat-row\"\r\n                (click)=\"toogleDetails(element)\">\r\n            </tr>\r\n            <tr mat-row *matRowDef=\"let row; columns: ['detailColumns']\" class=\"detail-row\"></tr>\r\n        </table>\r\n    </div>\r\n</div>\r\n<button mat-fab color=\"primary\" (click)=\"onAddReport()\" class=\"fab-add\">\r\n    <mat-icon class=\"\">add</mat-icon>\r\n</button>";
+module.exports = "<div class=\"header-panel\">\r\n    <mat-icon>content_paste</mat-icon>\r\n    {{'reports.list-title' | translate}}\r\n</div>\r\n<div class=\"work-panel\">\r\n    <div class=\"container\">\r\n        <table mat-table #table [dataSource]=\"dataSource\" multiTemplateDataRows matSort>\r\n            <!-- Checkbox Column -->\r\n            <ng-container matColumnDef=\"select\">\r\n                <th mat-header-cell *matHeaderCellDef [ngClass]=\"'selectidthClass'\">\r\n                    <button *ngIf=\"authService.isAdmin()\" mat-icon-button (click)=\"$event.stopPropagation();onAddReport()\" class=\"remove\">\r\n                        <mat-icon>add</mat-icon>\r\n                    </button>\r\n                </th>\r\n                <td mat-cell *matCellDef=\"let element\" [ngClass]=\"'selectidthClass'\">\r\n                    <button *ngIf=\"authService.isAdmin()\" mat-icon-button (click)=\"$event.stopPropagation();onEditReport(element)\" class=\"remove\">\r\n                        <mat-icon>edit</mat-icon>\r\n                    </button>\r\n                </td>\r\n            </ng-container>\r\n\r\n            <!-- Name Column -->\r\n            <ng-container matColumnDef=\"name\">\r\n                <th mat-header-cell *matHeaderCellDef mat-sort-header> {{'reports.list-name' | translate}} </th>\r\n                <td mat-cell *matCellDef=\"let element\"> {{element.name}} </td>\r\n            </ng-container>\r\n            <!-- Receiver Column -->\r\n            <ng-container matColumnDef=\"receiver\">\r\n                <th mat-header-cell *matHeaderCellDef mat-sort-header> {{'reports.list-receiver' | translate}} </th>\r\n                <td mat-cell *matCellDef=\"let element\"> {{element.receiver}} </td>\r\n            </ng-container>\r\n            <!-- Interval Column -->\r\n            <ng-container matColumnDef=\"scheduling\">\r\n                <th mat-header-cell *matHeaderCellDef mat-sort-header> {{'reports.list-scheduling' | translate}} </th>\r\n                <td mat-cell *matCellDef=\"let element\"> {{getScheduling(element.scheduling)}} </td>\r\n            </ng-container>\r\n            <!-- Type Column -->\r\n            <ng-container matColumnDef=\"type\">\r\n                <th mat-header-cell *matHeaderCellDef mat-sort-header> {{'reports.list-type' | translate}} </th>\r\n                <td mat-cell *matCellDef=\"let element\"> {{element.type}} </td>\r\n            </ng-container>\r\n            <!-- Button expand Column -->\r\n            <ng-container matColumnDef=\"expand\">\r\n                <th mat-header-cell *matHeaderCellDef> </th>\r\n                <td mat-cell *matCellDef=\"let element\">\r\n                    <button mat-icon-button (click)=\"$event.stopPropagation();toogleDetails(element)\" class=\"remove\">\r\n                        <mat-icon *ngIf=\"element !== expandedElement\">expand_more</mat-icon>\r\n                        <mat-icon *ngIf=\"element === expandedElement\">expand_less</mat-icon>\r\n                    </button>\r\n                </td>\r\n            </ng-container>\r\n            <!-- Button create Column -->\r\n            <ng-container matColumnDef=\"create\">\r\n                <th mat-header-cell *matHeaderCellDef> </th>\r\n                <td mat-cell *matCellDef=\"let element\">\r\n                    <button *ngIf=\"authService.isAdmin()\" mat-icon-button (click)=\"$event.stopPropagation();onStartReport(element)\">\r\n                        <mat-icon>play_arrow</mat-icon>\r\n                    </button>\r\n                </td>\r\n            </ng-container>\r\n            <!-- Button remove Column -->\r\n            <ng-container matColumnDef=\"remove\">\r\n                <th mat-header-cell *matHeaderCellDef> </th>\r\n                <td mat-cell *matCellDef=\"let element\">\r\n                    <button *ngIf=\"authService.isAdmin()\" mat-icon-button (click)=\"$event.stopPropagation();onRemoveReport(element)\" class=\"remove\">\r\n                        <mat-icon>clear</mat-icon>\r\n                    </button>\r\n                </td>\r\n            </ng-container>\r\n\r\n            <ng-container matColumnDef=\"detailColumns\">\r\n                <td mat-cell *matCellDef=\"let details; let element\" [attr.colspan]=\"displayedColumns.length\"\r\n                    class=\"details-container\">\r\n                    <div class=\"report-details\"\r\n                        [@detailExpand]=\"details === expandedElement ? 'expanded' : 'collapsed'\">\r\n                        <div class=\"details-description\">\r\n                            <div *ngFor=\"let file of currentDetails\" class=\"report-detail\">\r\n                                <div>{{file}}</div>\r\n                                <button mat-icon-button (click)=\"$event.stopPropagation();onDownloadDetail(file)\">\r\n                                    <mat-icon>download</mat-icon>\r\n                                </button>\r\n                                <button *ngIf=\"authService.isAdmin()\" mat-icon-button (click)=\"$event.stopPropagation();onRemoveFile(file, element)\">\r\n                                    <mat-icon>delete_forever</mat-icon>\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </td>\r\n            </ng-container>\r\n\r\n            <tr mat-header-row *matHeaderRowDef=\"displayedColumns\"></tr>\r\n            <tr mat-row *matRowDef=\"let element; columns: displayedColumns;\" class=\"my-mat-row\"\r\n                (click)=\"toogleDetails(element)\">\r\n            </tr>\r\n            <tr mat-row *matRowDef=\"let row; columns: ['detailColumns']\" class=\"detail-row\"></tr>\r\n        </table>\r\n    </div>\r\n</div>\r\n<button *ngIf=\"authService.isAdmin()\" mat-fab color=\"primary\" (click)=\"onAddReport()\" class=\"fab-add\">\r\n    <mat-icon class=\"\">add</mat-icon>\r\n</button>";
 
 /***/ }),
 
@@ -72888,7 +72903,7 @@ module.exports = "<div>\r\n  <h1 mat-dialog-title style=\"display:inline-block; 
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<div class=\"views-outer-container\">\r\n    <div class=\"views-container leave-header-area\">\r\n        <header class=\"views-header\">\r\n            <h1 class=\"views-title\">\r\n                <mat-icon class=\"views-title__icon\">view_list</mat-icon>\r\n                <span>{{ 'viewList.views-title' | translate }}</span>\r\n            </h1>\r\n            <div class=\"views-actions\">\r\n                <button mat-raised-button color=\"primary\" [matMenuTriggerFor]=\"newViewMenu\">\r\n                    <mat-icon style=\"margin-right: 4px;\">add</mat-icon>\r\n                    <span>{{ 'viewList-views-new-view' | translate }}</span>\r\n                </button>\r\n                <mat-menu #newViewMenu=\"matMenu\">\r\n                    <button mat-menu-item (click)=\"onNewView()\">Blank View</button>\r\n                    <button mat-menu-item (click)=\"onAutomateDesign()\">Automate Design</button>\r\n                    <button mat-menu-item *ngFor=\"let design of standardDesigns\" (click)=\"onImportStandardDesign(design)\">\r\n                        Standard Design - {{ design }}\r\n                    </button>\r\n                </mat-menu>\r\n                <button mat-icon-button title=\"{{ 'viewList.views-more-options' | translate }}\" [matMenuTriggerFor]=\"mainmenu\" #mainmenutrigger=\"matMenuTrigger\" class=\"more-options\">\r\n                    <mat-icon>more_vert</mat-icon>\r\n                </button>\r\n                <mat-menu #mainmenu=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n                    <button mat-menu-item (click)=\"onProjects()\">{{ 'viewList-views-projects' | translate }}</button>\r\n                    <button mat-menu-item (click)=\"onSelectModule()\">{{ 'viewList.views-module-selection' | translate }}</button>\r\n                    <button mat-menu-item *ngIf=\"!isDesignModule()\" (click)=\"onSelectCloneView()\">Clone View</button>\r\n                    <button mat-menu-item *ngIf=\"isDesignModule()\" (click)=\"onImportView()\">Import</button>\r\n                </mat-menu>\r\n                <input type=\"file\" #viewFileImportInput style=\"display: none\" id=\"viewFileUpload\" (change)=\"onViewFileChangeListener($event)\" accept=\".json\" />\r\n\r\n            </div>\r\n        </header>\r\n        <div class=\"status status--loading\" *ngIf=\"isLoading\">\r\n            <mat-progress-spinner diameter=\"28\" mode=\"indeterminate\">{{ 'viewList-views-Loading' | translate }}</mat-progress-spinner>\r\n        </div>\r\n        <div class=\"status status--error\" *ngIf=\"!isLoading && errorMsg\">\r\n            <mat-icon>error_outline</mat-icon>\r\n            <span>{{ errorMsg }}</span>\r\n        </div>\r\n        <section class=\"cards\" *ngIf=\"!isLoading && !errorMsg && viewList.length\">\r\n            <mat-card class=\"card\" *ngFor=\"let v of viewList\" [matTooltip]=\"v.name\">\r\n                <div class=\"card__header\">\r\n                    <div class=\"card__avatar\">\r\n                        <mat-icon>web_asset</mat-icon>\r\n                    </div>\r\n                    <div class=\"card__title\">\r\n                        <div class=\"card__name truncate\">{{ v.name }}</div>\r\n                    </div>\r\n\r\n                    <button mat-icon-button [matMenuTriggerFor]=\"viewmenu\" [matMenuTriggerData]=\"{ view: v }\" class=\"card__menu\" aria-label=\"More actions\">\r\n                        <mat-icon>more_vert</mat-icon>\r\n                    </button>\r\n                </div>\r\n\r\n                <div class=\"card__thumb\">\r\n                    <div class=\"card__thumb-inner\" [innerHTML]=\"onGetSvgContent(v)\"></div>\r\n                </div>\r\n                <div class=\"card__actions\">\r\n                    <button mat-raised-button color=\"primary\" (click)=\"onOpenView(v)\">\r\n                            <mat-icon style=\"margin-right: 5px;\">launch</mat-icon>\r\n                            <span>{{ 'viewList-views-open' | translate }}</span>\r\n                    </button>\r\n                    <button mat-raised-button (click)=\"onDeleteView(v)\">\r\n                        <mat-icon style=\"margin-right: 4px;\" color=\"warn\">delete_outline</mat-icon>\r\n                        <span>{{ 'viewList-views-delete' | translate }}</span>\r\n                    </button>\r\n                </div>\r\n            </mat-card>\r\n        </section>\r\n        <mat-menu #viewmenu=\"matMenu\" class=\"leftbar-item-menu view-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n            <ng-template matMenuContent let-view=\"view\">\r\n                <button mat-menu-item (click)=\"onRenameView(view)\">\r\n                    {{ 'viewList-views-rename' | translate }}\r\n                </button>\r\n            </ng-template>\r\n        </mat-menu>\r\n    </div>\r\n</div>";
+module.exports = "<div class=\"views-outer-container\">\r\n    <div class=\"views-container leave-header-area\">\r\n        <header class=\"views-header\">\r\n            <h1 class=\"views-title\">\r\n                <mat-icon class=\"views-title__icon\">view_list</mat-icon>\r\n                <span>{{ 'viewList.views-title' | translate }}</span>\r\n            </h1>\r\n            <div class=\"views-actions\">\r\n                <button mat-raised-button color=\"primary\" [matMenuTriggerFor]=\"newViewMenu\">\r\n                    <mat-icon style=\"margin-right: 4px;\">add</mat-icon>\r\n                    <span>{{ 'viewList-views-new-view' | translate }}</span>\r\n                </button>\r\n                <mat-menu #newViewMenu=\"matMenu\">\r\n                    <button mat-menu-item (click)=\"onNewView()\">Blank View</button>\r\n                    <button mat-menu-item (click)=\"onAutomateDesign()\">Automate Design</button>\r\n                    <button mat-menu-item *ngFor=\"let design of standardDesigns\" (click)=\"onImportStandardDesign(design)\">\r\n                        Standard Design - {{ design }}\r\n                    </button>\r\n                </mat-menu>\r\n                <button mat-icon-button title=\"{{ 'viewList.views-more-options' | translate }}\" [matMenuTriggerFor]=\"mainmenu\" #mainmenutrigger=\"matMenuTrigger\" class=\"more-options\">\r\n                    <mat-icon>more_vert</mat-icon>\r\n                </button>\r\n                <mat-menu #mainmenu=\"matMenu\" class=\"leftbar-item-menu header-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n                    <button mat-menu-item (click)=\"onProjects()\">{{ 'viewList-views-projects' | translate }}</button>\r\n                    <button mat-menu-item (click)=\"onSelectModule()\">{{ 'viewList.views-module-selection' | translate }}</button>\r\n                    <button mat-menu-item *ngIf=\"!isDesignModule()\" (click)=\"onSelectCloneView()\">Clone View</button>\r\n                    <button mat-menu-item *ngIf=\"isDesignModule()\" (click)=\"onImportView()\">Import</button>\r\n                </mat-menu>\r\n                <input type=\"file\" #viewFileImportInput style=\"display: none\" id=\"viewFileUpload\" (change)=\"onViewFileChangeListener($event)\" accept=\".json\" />\r\n\r\n            </div>\r\n        </header>\r\n        <div class=\"status status--loading\" *ngIf=\"isLoading\">\r\n            <mat-progress-spinner diameter=\"28\" mode=\"indeterminate\">{{ 'viewList-views-Loading' | translate }}</mat-progress-spinner>\r\n        </div>\r\n        <div class=\"status status--error\" *ngIf=\"!isLoading && errorMsg\">\r\n            <mat-icon>error_outline</mat-icon>\r\n            <span>{{ errorMsg }}</span>\r\n        </div>\r\n        <section class=\"cards\" *ngIf=\"!isLoading && !errorMsg && viewList.length\">\r\n            <mat-card class=\"card\" *ngFor=\"let v of viewList\" [matTooltip]=\"v.name\">\r\n                <div class=\"card__header\">\r\n                    <div class=\"card__avatar\">\r\n                        <mat-icon>web_asset</mat-icon>\r\n                    </div>\r\n                    <div class=\"card__title\">\r\n                        <div class=\"card__name truncate\">{{ v.name }}</div>\r\n                    </div>\r\n\r\n                    <button mat-icon-button [matMenuTriggerFor]=\"viewmenu\" [matMenuTriggerData]=\"{ view: v }\" class=\"card__menu\" aria-label=\"More actions\">\r\n                        <mat-icon>more_vert</mat-icon>\r\n                    </button>\r\n                </div>\r\n\r\n                <div class=\"card__thumb\">\r\n                    <div class=\"card__thumb-inner\" [innerHTML]=\"onGetSvgContent(v)\"></div>\r\n                </div>\r\n                <div class=\"card__actions\">\r\n                    <button mat-raised-button color=\"primary\" (click)=\"onOpenView(v)\">\r\n                            <mat-icon style=\"margin-right: 5px;\">launch</mat-icon>\r\n                            <span>{{ 'viewList-views-open' | translate }}</span>\r\n                    </button>\r\n                </div>\r\n            </mat-card>\r\n        </section>\r\n        <mat-menu #viewmenu=\"matMenu\" class=\"leftbar-item-menu view-menu\" yPosition=\"below\" [overlapTrigger]=\"false\">\r\n            <ng-template matMenuContent let-view=\"view\">\r\n                <button mat-menu-item (click)=\"onRenameView(view)\">\r\n                    {{ 'viewList-views-rename' | translate }}\r\n                </button>\r\n                <button mat-menu-item (click)=\"onDeleteView(view)\">\r\n                    {{ 'viewList-views-delete' | translate }}\r\n                </button>\r\n            </ng-template>\r\n        </mat-menu>\r\n    </div>\r\n</div>";
 
 /***/ }),
 

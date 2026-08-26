@@ -13,6 +13,7 @@ import { ReportEditorComponent, ReportEditorData } from '../report-editor/report
 import * as FileSaver from 'file-saver';
 import { ReportsService } from '../../_services/reports.service';
 import { ConfirmDialogComponent, ConfirmDialogData } from '../../gui-helpers/confirm-dialog/confirm-dialog.component';
+import { AuthService } from '../../_services/auth.service';
 
 @Component({
     selector: 'app-report-list',
@@ -20,11 +21,11 @@ import { ConfirmDialogComponent, ConfirmDialogData } from '../../gui-helpers/con
     styleUrls: ['./report-list.component.css'],
     animations: [
         trigger('detailExpand', [
-          state('collapsed', style({height: '0px', minHeight: '0'})),
-          state('expanded', style({height: '*'})),
-          transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+            state('collapsed', style({ height: '0px', minHeight: '0' })),
+            state('expanded', style({ height: '*' })),
+            transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
         ]),
-      ],
+    ],
 })
 export class ReportListComponent implements OnInit, AfterViewInit, OnDestroy {
 
@@ -36,13 +37,14 @@ export class ReportListComponent implements OnInit, AfterViewInit, OnDestroy {
     expandedElement: Report | null;
     currentDetails: string[];
 
-    @ViewChild(MatTable, {static: false}) table: MatTable<any>;
-    @ViewChild(MatSort, {static: false}) sort: MatSort;
+    @ViewChild(MatTable, { static: false }) table: MatTable<any>;
+    @ViewChild(MatSort, { static: false }) sort: MatSort;
 
     constructor(public dialog: MatDialog,
         private translateService: TranslateService,
         private projectService: ProjectService,
         private commandService: CommandService,
+        public authService: AuthService,
         private reportsService: ReportsService) { }
 
     ngOnInit() {
@@ -95,9 +97,9 @@ export class ReportListComponent implements OnInit, AfterViewInit, OnDestroy {
 
     editReport(report: Report, toAdd: number) {
         let dlgwidth = (toAdd < 0) ? 'auto' : '80%';
-		let mreport: Report = JSON.parse(JSON.stringify(report));
+        let mreport: Report = JSON.parse(JSON.stringify(report));
         let dialogRef = this.dialog.open(ReportEditorComponent, {
-            data: <ReportEditorData> {
+            data: <ReportEditorData>{
                 report: mreport,
                 editmode: toAdd
             },
@@ -110,7 +112,7 @@ export class ReportListComponent implements OnInit, AfterViewInit, OnDestroy {
                     this.projectService.removeReport(result).subscribe(result => {
                         this.loadReports();
                     });
-				} else {
+                } else {
                     this.projectService.setReport(result, report).subscribe(() => {
                         this.loadReports();
                     });
@@ -151,7 +153,7 @@ export class ReportListComponent implements OnInit, AfterViewInit, OnDestroy {
     onRemoveFile(file: string, report: Report) {
         let dialogRef = this.dialog.open(ConfirmDialogComponent, {
             position: { top: '60px' },
-            data: <ConfirmDialogData> { msg: this.translateService.instant('msg.file-remove', { value: file }) }
+            data: <ConfirmDialogData>{ msg: this.translateService.instant('msg.file-remove', { value: file }) }
         });
 
         dialogRef.afterClosed().subscribe((result) => {

@@ -13,6 +13,7 @@ import { UserGroups } from './_models/user';
 import { AppService } from './_services/app.service';
 import { HeartbeatService } from './_services/heartbeat.service';
 import { SidenavComponent } from './sidenav/sidenav.component';
+import { AuthService } from './_services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -40,6 +41,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     private translateService: TranslateService,
     private heartbeatService: HeartbeatService,
     private cdr: ChangeDetectorRef,
+    public authService: AuthService,
     location: Location
   ) {
     this.location = location;
@@ -156,8 +158,8 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     const urlEnd = this.location.path();
     return !urlEnd || urlEnd.startsWith('/home') || urlEnd === '/lab';
   }
-  isLandingPage(){
-    return this.router.url ==='/'|| this.router.url.startsWith('/landing');
+  isLandingPage() {
+    return this.router.url === '/' || this.router.url.startsWith('/landing');
 
   }
 
@@ -196,6 +198,9 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
         break;
       case 'lab':
         this.router.navigate(['/lab']);
+        break;
+      case 'reports':
+        this.router.navigate(['/reports']);
         break;
       case 'simulationpage':
         this.router.navigate(['/simulationpage']);
