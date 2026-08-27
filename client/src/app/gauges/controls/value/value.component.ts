@@ -88,8 +88,11 @@ export class ValueComponent extends GaugeBaseComponent {
                             let match = null;
                             if (ga.property.valueMappings && ga.property.valueMappings.length > 0) {
                                 match = ga.property.valueMappings.find(
-                                    m => m.value !== '' && (String(parseFloat(m.value)) === String(parseFloat(sig.value))
-                                        || m.value === String(sig.value))
+                                    m => m.value !== '' && (
+                                        (!isNaN(parseFloat(m.value)) && !isNaN(parseFloat(val)) && parseFloat(m.value) === parseFloat(val))
+                                        || m.value === String(val)
+                                        || m.value === String(sig.value)
+                                    )
                                 );
                                 if (match) {
                                     displayVal = match.text;
